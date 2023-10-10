@@ -1,0 +1,16 @@
+﻿TYPE "DUT_SystemMISO"
+VERSION : 0.1
+   STRUCT
+      SystemInitializing : Bool;
+      SystemHp : Bool;
+      SystemError : Bool;
+      SystemWarning : Bool;
+      EmgOk : Bool;
+      PnOk : Bool;
+      SystemMsg : String;
+      OperatingMode : Int;
+      Spare : Array[0..4] of Int;
+   END_STRUCT;
+
+END_TYPE
+

@@ -1,0 +1,6 @@
+Operating modes
+0 - Manual
+1 - Automatic - Nece uci u autmoatiku ako nema pneumatiku i to, vise ja to ne proveravam!
+100 - Alarm (E-STOP)
+
+Na prvoj stanici se nalaze senzori koji gledaju koja je varijanta DUT-a

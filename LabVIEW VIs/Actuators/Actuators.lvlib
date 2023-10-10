@@ -4,6 +4,7 @@
 	<Property Name="NI.Lib.SourceVersion" Type="Int">536903680</Property>
 	<Property Name="NI.Lib.Version" Type="Str">1.0.0.0</Property>
 	<Item Name="Check if Actuator has Error.vi" Type="VI" URL="../Check if Actuator has Error.vi"/>
+	<Item Name="Check if Actuator is in Target position.vi" Type="VI" URL="../Check if Actuator is in Target position.vi"/>
 	<Item Name="Check if Actuator is Ready.vi" Type="VI" URL="../Check if Actuator is Ready.vi"/>
 	<Item Name="Check if the all actuators are in Home Position.vi" Type="VI" URL="../Check if the all actuators are in Home Position.vi"/>
 	<Item Name="Check Result of the actuation.vi" Type="VI" URL="../Check Result of the actuation.vi"/>

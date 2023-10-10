@@ -1,0 +1,10 @@
+﻿TYPE "DUT_UnitMOSI"
+VERSION : 0.1
+   STRUCT
+      Execute : Bool;
+      Reset : Bool;
+      Target : Int;
+   END_STRUCT;
+
+END_TYPE
+

@@ -1,0 +1,21 @@
+﻿TYPE "DUT_UnitMISO"
+VERSION : 0.1
+   STRUCT
+      Ready : Bool;
+      Running : Bool;
+      Error : Bool;
+      AtHP : Bool;
+      AtWP1 : Bool;
+      AtWP2 : Bool;
+      AtWP3 : Bool;
+      AtWP4 : Bool;
+      AtWP5 : Bool;
+      ErrorCode : Int;
+      ErrorMsg : String;
+      Result : Int;
+      NumberOfWorkPositions : Int;
+      Measurements : String;
+   END_STRUCT;
+
+END_TYPE
+

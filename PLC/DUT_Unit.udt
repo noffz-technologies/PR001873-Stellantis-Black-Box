@@ -1,0 +1,9 @@
+﻿TYPE "DUT_Unit"
+VERSION : 0.1
+   STRUCT
+      MOSI { S7_SetPoint := 'False'} : "DUT_UnitMOSI";   // Ts to PLC
+      MISO { S7_SetPoint := 'False'} : "DUT_UnitMISO";   // PLC to Ts
+   END_STRUCT;
+
+END_TYPE
+

@@ -1,0 +1,59 @@
+ST1_LEFT_DOOR
+Ako padnu oba uredjaja da li na pritisak NOK tastera trebaju da se otvore oba odjednom, ili
+leva pa desni recimo. Ako padne jeand odgovarajuca vrata ostaju zatvorena i ceka se pritisak
+NOK tastera
+ST1_RIGHT_DOOR
+
+ST1_LEFT_NEST_UNLOCKER
+To su stipaljke za zakljucavanje DUTa; Radna pozicija Otkljucaj; Home je zakljucaj, to se radi nakon sto stisne start i nakon sto su vrata zatvorena
+ST1_RIGHT_NEST_UNLOCKER
+
+ST1_TRUN_TABLE
+Proveriti pre execute, kako bi izbelgi gresku, interlock-ove
+ST1_LEFT_NEST_CONTACT_BLOCK
+Kontakt blok za masinu/stanicu i DUT NEST; Ovim se kontaktiraju i povezuju senzori za prisustvo duta, kod dut nesta... bez ovog nema tih signala, kada se zavrse potrebne provere
+uvek se dekontaktira
+ST1_RIGHT_NEST_CONTACT_BLOCK
+
+ST2_LEFT_NEST_PRESS
+Kontakt blok za DUT, opet ima senzor da li je Kaseta  gurnuta lepo u presu(Zbog servisiranja
+postoji ova mogucnost vadjenja i menjanja pinova napolju), proveriti taj senzor pre execute-a work postiona target 101
+ST2_RIGHT_NEST_PRESS
+
+ST3_LEFT_NEST_PRESS
+
+ST3_RIGHT_NEST_PRESS
+
+ST4_LEFT_NEST_PRESS
+
+ST4_RIGHT_NEST_PRESS
+
+ST5_LINEAR_AXIS
+Ovo je sada spare, uvucena je funkcionalnost u kameru
+ST5_CAMERA
+
+ST6_LEFT_NEST_UNLOCKER
+Isto kao i za stanicu 1, moram da otkljucam kako bi robot uzeo dut i posle da zakljucam
+ST6_RIGHT_NEST_UNLOCKER
+
+ST6_SCARA_ROBOT
+AtHp - Vracanje u pocetnu poziciju
+AtWp1 - Levi Dut Nest
+AtWp2 - Desni Dut Nest
+Atwp3 - Labeling position
+ST6_GRIPPE
+100 - Resetovanje, odnosno samo gasi vakum generatur i gasi se ejection (produvavanje)
+101 Grip the part
+102 Reales the part, gasi vakum generatur i malo ga produva nadole
+ST6_OK_PART_PRINTER
+Dogovreno
+ST6_LEFT_NEST_CONTACT_BLOCK
+I sto kao i za stanicu 1, samo sto mi ovde kod DUT NESTA nije potreban, odnosno nema ga
+ST6_RIGHT_NEST_CONTACT_BLOCK
+
+
+MAX_UNITS
+
+
+
+PORUKU O FAILU NEKOG UNITA SE DRZI 10s
