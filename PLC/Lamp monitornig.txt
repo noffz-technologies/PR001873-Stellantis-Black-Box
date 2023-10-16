@@ -1,0 +1,10 @@
+Lamp monitornig
+0 - nema lampe, sve tri ugasene
+1 - crveno kontinualno
+2 - zuto konitnualno
+3 - zeleno kontinualno
+4 - crveno trepcuce
+5 - zuto trepcuce 
+6 - zeleno trepcuce
+7 - sve upaljeno
+8 - sve upaljeno sve trepti
