@@ -9,9 +9,11 @@
 
 </Property>
 	<Item Name="DUTinfo.ctl" Type="VI" URL="../DUTinfo.ctl"/>
+	<Item Name="DUTResult.ctl" Type="VI" URL="../DUTResult.ctl"/>
+	<Item Name="Queue Priority.ctl" Type="VI" URL="../Queue Priority.ctl"/>
 	<Item Name="Create QUEUE.vi" Type="VI" URL="../Create QUEUE.vi"/>
 	<Item Name="Destroy QUEUE.vi" Type="VI" URL="../Destroy QUEUE.vi"/>
 	<Item Name="Get element from QUEUE.vi" Type="VI" URL="../Get element from QUEUE.vi"/>
 	<Item Name="Insert element in QUEUE.vi" Type="VI" URL="../Insert element in QUEUE.vi"/>
-	<Item Name="DUTResult.ctl" Type="VI" URL="../DUTResult.ctl"/>
+	<Item Name="Removes all elements from a queue.vi" Type="VI" URL="../Removes all elements from a queue.vi"/>
 </Library>
