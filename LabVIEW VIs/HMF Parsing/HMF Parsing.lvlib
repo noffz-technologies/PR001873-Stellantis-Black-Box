@@ -10,6 +10,11 @@
 	<Item Name="Get array of bytes numeric from array of bytes in string.vi" Type="VI" URL="../Get array of bytes numeric from array of bytes in string.vi"/>
 	<Item Name="Get BHTC Part Number to Print.vi" Type="VI" URL="../Get BHTC Part Number to Print.vi"/>
 	<Item Name="Get Field to Print.vi" Type="VI" URL="../Get Field to Print.vi"/>
+	<Item Name="Get frame Data for command.vi" Type="VI" URL="../Get frame Data for command.vi"/>
+	<Item Name="Get Frame Data for writing to certain NVM index.vi" Type="VI" URL="../Get Frame Data for writing to certain NVM index.vi"/>
 	<Item Name="Get Parsed Section.vi" Type="VI" URL="../Get Parsed Section.vi"/>
+	<Item Name="Get path to HMF.vi" Type="VI" URL="../Get path to HMF.vi"/>
+	<Item Name="Index7_Fill with ASCII ECU SerialNumber.vi" Type="VI" URL="../Index7_Fill with ASCII ECU SerialNumber.vi"/>
 	<Item Name="Search for Indexes and Corresponding Bytes.vi" Type="VI" URL="../Search for Indexes and Corresponding Bytes.vi"/>
+	<Item Name="Search for one Index and Corresponding Bytes.vi" Type="VI" URL="../Search for one Index and Corresponding Bytes.vi"/>
 </Library>
