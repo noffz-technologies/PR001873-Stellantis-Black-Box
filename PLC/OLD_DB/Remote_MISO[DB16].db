@@ -1,0 +1,1119 @@
+﻿DATA_BLOCK "Remote_MISO"
+{ S7_Optimized_Access := 'FALSE' }
+VERSION : 0.1
+NON_RETAIN
+STRUCT 
+    System { S7_SetPoint := 'False'} : STRUCT
+		MISO { S7_SetPoint := 'False'} : STRUCT
+			SystemInitializing : Bool;
+			SystemHp : Bool;
+			SystemError : Bool;
+			SystemWarning : Bool;
+			EmgOk : Bool;
+			PnOk : Bool;
+			SystemMsg : String;
+			OperatingMode : Int;
+			Spare : Array[0..3] of Int;
+		END_STRUCT;  
+	END_STRUCT;
+    Units : STRUCT
+		ST1_LEFT_DOOR : STRUCT
+			MISO { S7_SetPoint := 'False'} : STRUCT
+				ST1_LEFT_DOOR_Ready : Bool;
+				ST1_LEFT_DOOR_Running : Bool;
+				ST1_LEFT_DOOR_Error : Bool;
+				ST1_LEFT_DOOR_AtHP : Bool;
+				ST1_LEFT_DOOR_AtWP1 : Bool;
+				ST1_LEFT_DOOR_AtWP2 : Bool;
+				ST1_LEFT_DOOR_AtWP3 : Bool;
+				ST1_LEFT_DOOR_AtWP4 : Bool;
+				ST1_LEFT_DOOR_AtWP5 : Bool;
+				ST1_LEFT_DOOR_ErrorCode : Int;
+				ST1_LEFT_DOOR_ErrorMsg : String;
+				ST1_LEFT_DOOR_Result : Int;
+				ST1_LEFT_DOOR_NumberOfWorkPositions : Int;
+				ST1_LEFT_DOOR_Measurements : String;
+			END_STRUCT;
+		END_STRUCT
+		ST1_RIGHT_DOOR : STRUCT
+			MISO { S7_SetPoint := 'False'} : STRUCT
+				ST1_RIGHT_DOOR_Ready : Bool;
+				ST1_RIGHT_DOOR_Running : Bool;
+				ST1_RIGHT_DOOR_Error : Bool;
+				ST1_RIGHT_DOOR_AtHP : Bool;
+				ST1_RIGHT_DOOR_AtWP1 : Bool;
+				ST1_RIGHT_DOOR_AtWP2 : Bool;
+				ST1_RIGHT_DOOR_AtWP3 : Bool;
+				ST1_RIGHT_DOOR_AtWP4 : Bool;
+				ST1_RIGHT_DOOR_AtWP5 : Bool;
+				ST1_RIGHT_DOOR_ErrorCode : Int;
+				ST1_RIGHT_DOOR_ErrorMsg : String;
+				ST1_RIGHT_DOOR_Result : Int;
+				ST1_RIGHT_DOOR_NumberOfWorkPositions : Int;
+				ST1_RIGHT_DOOR_Measurements : String;
+			END_STRUCT;
+		END_STRUCT
+		ST1_LEFT_NEST_UNLOCKER : STRUCT
+			MISO { S7_SetPoint := 'False'} : STRUCT
+				ST1_LEFT_NEST_UNLOCKER_Ready : Bool;
+				ST1_LEFT_NEST_UNLOCKER_Running : Bool;
+				ST1_LEFT_NEST_UNLOCKER_Error : Bool;
+				ST1_LEFT_NEST_UNLOCKER_AtHP : Bool;
+				ST1_LEFT_NEST_UNLOCKER_AtWP1 : Bool;
+				ST1_LEFT_NEST_UNLOCKER_AtWP2 : Bool;
+				ST1_LEFT_NEST_UNLOCKER_AtWP3 : Bool;
+				ST1_LEFT_NEST_UNLOCKER_AtWP4 : Bool;
+				ST1_LEFT_NEST_UNLOCKER_AtWP5 : Bool;
+				ST1_LEFT_NEST_UNLOCKER_ErrorCode : Int;
+				ST1_LEFT_NEST_UNLOCKER_ErrorMsg : String;
+				ST1_LEFT_NEST_UNLOCKER_Result : Int;
+				ST1_LEFT_NEST_UNLOCKER_NumberOfWorkPositions : Int;
+				ST1_LEFT_NEST_UNLOCKER_Measurements : String;
+			END_STRUCT;
+		END_STRUCT
+		ST1_RIGHT_NEST_UNLOCKER : STRUCT
+			MISO { S7_SetPoint := 'False'} : STRUCT
+				ST1_RIGHT_NEST_UNLOCKER_Ready : Bool;
+				ST1_RIGHT_NEST_UNLOCKER_Running : Bool;
+				ST1_RIGHT_NEST_UNLOCKER_Error : Bool;
+				ST1_RIGHT_NEST_UNLOCKER_AtHP : Bool;
+				ST1_RIGHT_NEST_UNLOCKER_AtWP1 : Bool;
+				ST1_RIGHT_NEST_UNLOCKER_AtWP2 : Bool;
+				ST1_RIGHT_NEST_UNLOCKER_AtWP3 : Bool;
+				ST1_RIGHT_NEST_UNLOCKER_AtWP4 : Bool;
+				ST1_RIGHT_NEST_UNLOCKER_AtWP5 : Bool;
+				ST1_RIGHT_NEST_UNLOCKER_ErrorCode : Int;
+				ST1_RIGHT_NEST_UNLOCKER_ErrorMsg : String;
+				ST1_RIGHT_NEST_UNLOCKER_Result : Int;
+				ST1_RIGHT_NEST_UNLOCKER_NumberOfWorkPositions : Int;
+				ST1_RIGHT_NEST_UNLOCKER_Measurements : String;
+			END_STRUCT;
+		END_STRUCT
+		ST1_TURN_TABLE : STRUCT
+			MISO { S7_SetPoint := 'False'} : STRUCT
+				ST1_TURN_TABLE_Ready : Bool;
+				ST1_TURN_TABLE_Running : Bool;
+				ST1_TURN_TABLE_Error : Bool;
+				ST1_TURN_TABLE_AtHP : Bool;
+				ST1_TURN_TABLE_AtWP1 : Bool;
+				ST1_TURN_TABLE_AtWP2 : Bool;
+				ST1_TURN_TABLE_AtWP3 : Bool;
+				ST1_TURN_TABLE_AtWP4 : Bool;
+				ST1_TURN_TABLE_AtWP5 : Bool;
+				ST1_TURN_TABLE_ErrorCode : Int;
+				ST1_TURN_TABLE_ErrorMsg : String;
+				ST1_TURN_TABLE_Result : Int;
+				ST1_TURN_TABLE_NumberOfWorkPositions : Int;
+				ST1_TURN_TABLE_Measurements : String;
+			END_STRUCT;
+		END_STRUCT
+		ST1_LEFT_NEST_CONTACT_BLOCK : STRUCT
+			MISO { S7_SetPoint := 'False'} : STRUCT
+				ST1_LEFT_NEST_CONTACT_BLOCK_Ready : Bool;
+				ST1_LEFT_NEST_CONTACT_BLOCK_Running : Bool;
+				ST1_LEFT_NEST_CONTACT_BLOCK_Error : Bool;
+				ST1_LEFT_NEST_CONTACT_BLOCK_AtHP : Bool;
+				ST1_LEFT_NEST_CONTACT_BLOCK_AtWP1 : Bool;
+				ST1_LEFT_NEST_CONTACT_BLOCK_AtWP2 : Bool;
+				ST1_LEFT_NEST_CONTACT_BLOCK_AtWP3 : Bool;
+				ST1_LEFT_NEST_CONTACT_BLOCK_AtWP4 : Bool;
+				ST1_LEFT_NEST_CONTACT_BLOCK_AtWP5 : Bool;
+				ST1_LEFT_NEST_CONTACT_BLOCK_ErrorCode : Int;
+				ST1_LEFT_NEST_CONTACT_BLOCK_ErrorMsg : String;
+				ST1_LEFT_NEST_CONTACT_BLOCK_Result : Int;
+				ST1_LEFT_NEST_CONTACT_BLOCK_NumberOfWorkPositions : Int;
+				ST1_LEFT_NEST_CONTACT_BLOCK_Measurements : String;
+			END_STRUCT;
+		END_STRUCT
+		ST1_RIGHT_NEST_CONTACT_BLOCK : STRUCT
+			MISO { S7_SetPoint := 'False'} : STRUCT
+				ST1_RIGHT_NEST_CONTACT_BLOCK_Ready : Bool;
+				ST1_RIGHT_NEST_CONTACT_BLOCK_Running : Bool;
+				ST1_RIGHT_NEST_CONTACT_BLOCK_Error : Bool;
+				ST1_RIGHT_NEST_CONTACT_BLOCK_AtHP : Bool;
+				ST1_RIGHT_NEST_CONTACT_BLOCK_AtWP1 : Bool;
+				ST1_RIGHT_NEST_CONTACT_BLOCK_AtWP2 : Bool;
+				ST1_RIGHT_NEST_CONTACT_BLOCK_AtWP3 : Bool;
+				ST1_RIGHT_NEST_CONTACT_BLOCK_AtWP4 : Bool;
+				ST1_RIGHT_NEST_CONTACT_BLOCK_AtWP5 : Bool;
+				ST1_RIGHT_NEST_CONTACT_BLOCK_ErrorCode : Int;
+				ST1_RIGHT_NEST_CONTACT_BLOCK_ErrorMsg : String;
+				ST1_RIGHT_NEST_CONTACT_BLOCK_Result : Int;
+				ST1_RIGHT_NEST_CONTACT_BLOCK_NumberOfWorkPositions : Int;
+				ST1_RIGHT_NEST_CONTACT_BLOCK_Measurements : String;
+				END_STRUCT;
+		END_STRUCT
+		ST2_LEFT_NEST_PRESS : STRUCT
+			MISO { S7_SetPoint := 'False'} : STRUCT
+			ST2_LEFT_NEST_PRESS_Ready : Bool;
+				ST2_LEFT_NEST_PRESS_Running : Bool;
+				ST2_LEFT_NEST_PRESS_Error : Bool;
+				ST2_LEFT_NEST_PRESS_AtHP : Bool;
+				ST2_LEFT_NEST_PRESS_AtWP1 : Bool;
+				ST2_LEFT_NEST_PRESS_AtWP2 : Bool;
+				ST2_LEFT_NEST_PRESS_AtWP3 : Bool;
+				ST2_LEFT_NEST_PRESS_AtWP4 : Bool;
+				ST2_LEFT_NEST_PRESS_AtWP5 : Bool;
+				ST2_LEFT_NEST_PRESS_ErrorCode : Int;
+				ST2_LEFT_NEST_PRESS_ErrorMsg : String;
+				ST2_LEFT_NEST_PRESS_Result : Int;
+				ST2_LEFT_NEST_PRESS_NumberOfWorkPositions : Int;
+				ST2_LEFT_NEST_PRESS_Measurements : String;
+			END_STRUCT;
+		END_STRUCT
+		ST2_RIGHT_NEST_PRESS : STRUCT
+			MISO { S7_SetPoint := 'False'} : STRUCT
+				ST2_RIGHT_NEST_PRESS_Ready : Bool;
+				ST2_RIGHT_NEST_PRESS_Running : Bool;
+				ST2_RIGHT_NEST_PRESS_Error : Bool;
+				ST2_RIGHT_NEST_PRESS_AtHP : Bool;
+				ST2_RIGHT_NEST_PRESS_AtWP1 : Bool;
+				ST2_RIGHT_NEST_PRESS_AtWP2 : Bool;
+				ST2_RIGHT_NEST_PRESS_AtWP3 : Bool;
+				ST2_RIGHT_NEST_PRESS_AtWP4 : Bool;
+				ST2_RIGHT_NEST_PRESS_AtWP5 : Bool;
+				ST2_RIGHT_NEST_PRESS_ErrorCode : Int;
+				ST2_RIGHT_NEST_PRESS_ErrorMsg : String;
+				ST2_RIGHT_NEST_PRESS_Result : Int;
+				ST2_RIGHT_NEST_PRESS_NumberOfWorkPositions : Int;
+				ST2_RIGHT_NEST_PRESS_Measurements : String;
+			END_STRUCT;
+		END_STRUCT
+		ST3_LEFT_NEST_PRESS : STRUCT
+			MISO { S7_SetPoint := 'False'} : STRUCT
+				ST3_LEFT_NEST_PRESS_Ready : Bool;
+				ST3_LEFT_NEST_PRESS_Running : Bool;
+				ST3_LEFT_NEST_PRESS_Error : Bool;
+				ST3_LEFT_NEST_PRESS_AtHP : Bool;
+				ST3_LEFT_NEST_PRESS_AtWP1 : Bool;
+				ST3_LEFT_NEST_PRESS_AtWP2 : Bool;
+				ST3_LEFT_NEST_PRESS_AtWP3 : Bool;
+				ST3_LEFT_NEST_PRESS_AtWP4 : Bool;
+				ST3_LEFT_NEST_PRESS_AtWP5 : Bool;
+				ST3_LEFT_NEST_PRESS_ErrorCode : Int;
+				ST3_LEFT_NEST_PRESS_ErrorMsg : String;
+				ST3_LEFT_NEST_PRESS_Result : Int;
+				ST3_LEFT_NEST_PRESS_NumberOfWorkPositions : Int;
+				ST3_LEFT_NEST_PRESS_Measurements : String;
+			END_STRUCT;
+		END_STRUCT
+		ST3_RIGHT_NEST_PRESS : STRUCT
+			MISO { S7_SetPoint := 'False'} : STRUCT
+				ST3_RIGHT_NEST_PRESS_Ready : Bool;
+				ST3_RIGHT_NEST_PRESS_Running : Bool;
+				ST3_RIGHT_NEST_PRESS_Error : Bool;
+				ST3_RIGHT_NEST_PRESS_AtHP : Bool;
+				ST3_RIGHT_NEST_PRESS_AtWP1 : Bool;
+				ST3_RIGHT_NEST_PRESS_AtWP2 : Bool;
+				ST3_RIGHT_NEST_PRESS_AtWP3 : Bool;
+				ST3_RIGHT_NEST_PRESS_AtWP4 : Bool;
+				ST3_RIGHT_NEST_PRESS_AtWP5 : Bool;
+				ST3_RIGHT_NEST_PRESS_ErrorCode : Int;
+				ST3_RIGHT_NEST_PRESS_ErrorMsg : String;
+				ST3_RIGHT_NEST_PRESS_Result : Int;
+				ST3_RIGHT_NEST_PRESS_NumberOfWorkPositions : Int;
+				ST3_RIGHT_NEST_PRESS_Measurements : String;
+			END_STRUCT;
+		END_STRUCT
+		ST4_LEFT_NEST_PRESS : STRUCT
+			MISO { S7_SetPoint := 'False'} : STRUCT
+				ST4_LEFT_NEST_PRESS_Ready : Bool;
+				ST4_LEFT_NEST_PRESS_Running : Bool;
+				ST4_LEFT_NEST_PRESS_Error : Bool;
+				ST4_LEFT_NEST_PRESS_AtHP : Bool;
+				ST4_LEFT_NEST_PRESS_AtWP1 : Bool;
+				ST4_LEFT_NEST_PRESS_AtWP2 : Bool;
+				ST4_LEFT_NEST_PRESS_AtWP3 : Bool;
+				ST4_LEFT_NEST_PRESS_AtWP4 : Bool;
+				ST4_LEFT_NEST_PRESS_AtWP5 : Bool;
+				ST4_LEFT_NEST_PRESS_ErrorCode : Int;
+				ST4_LEFT_NEST_PRESS_ErrorMsg : String;
+				ST4_LEFT_NEST_PRESS_Result : Int;
+				ST4_LEFT_NEST_PRESS_NumberOfWorkPositions : Int;
+				ST4_LEFT_NEST_PRESS_Measurements : String;
+				END_STRUCT;
+			END_STRUCT
+		ST4_RIGHT_NEST_PRESS : STRUCT
+			MISO { S7_SetPoint := 'False'} : STRUCT
+				ST4_RIGHT_NEST_PRESS_Ready : Bool;
+				ST4_RIGHT_NEST_PRESS_Running : Bool;
+				ST4_RIGHT_NEST_PRESS_Error : Bool;
+				ST4_RIGHT_NEST_PRESS_AtHP : Bool;
+				ST4_RIGHT_NEST_PRESS_AtWP1 : Bool;
+				ST4_RIGHT_NEST_PRESS_AtWP2 : Bool;
+				ST4_RIGHT_NEST_PRESS_AtWP3 : Bool;
+				ST4_RIGHT_NEST_PRESS_AtWP4 : Bool;
+				ST4_RIGHT_NEST_PRESS_AtWP5 : Bool;
+				ST4_RIGHT_NEST_PRESS_ErrorCode : Int;
+				ST4_RIGHT_NEST_PRESS_ErrorMsg : String;
+				ST4_RIGHT_NEST_PRESS_Result : Int;
+				ST4_RIGHT_NEST_PRESS_NumberOfWorkPositions : Int;
+				ST4_RIGHT_NEST_PRESS_Measurements : String;
+			END_STRUCT;
+		END_STRUCT
+		ST5_LINEAR_AXIS : STRUCT
+			MISO { S7_SetPoint := 'False'} : STRUCT
+				ST5_LINEAR_AXIS_Ready : Bool;
+				ST5_LINEAR_AXIS_Running : Bool;
+				ST5_LINEAR_AXIS_Error : Bool;
+				ST5_LINEAR_AXIS_AtHP : Bool;
+				ST5_LINEAR_AXIS_AtWP1 : Bool;
+				ST5_LINEAR_AXIS_AtWP2 : Bool;
+				ST5_LINEAR_AXIS_AtWP3 : Bool;
+				ST5_LINEAR_AXIS_AtWP4 : Bool;
+				ST5_LINEAR_AXIS_AtWP5 : Bool;
+				ST5_LINEAR_AXIS_ErrorCode : Int;
+				ST5_LINEAR_AXIS_ErrorMsg : String;
+				ST5_LINEAR_AXIS_Result : Int;
+				ST5_LINEAR_AXIS_NumberOfWorkPositions : Int;
+				ST5_LINEAR_AXIS_Measurements : String;
+			END_STRUCT;
+		END_STRUCT
+		ST5_CAMERA : STRUCT
+			MISO { S7_SetPoint := 'False'} : STRUCT
+				ST5_CAMERA_Ready : Bool;
+				ST5_CAMERA_Running : Bool;
+				ST5_CAMERA_Error : Bool;
+				ST5_CAMERA_AtHP : Bool;
+				ST5_CAMERA_AtWP1 : Bool;
+				ST5_CAMERA_AtWP2 : Bool;
+				ST5_CAMERA_AtWP3 : Bool;
+				ST5_CAMERA_AtWP4 : Bool;
+				ST5_CAMERA_AtWP5 : Bool;
+				ST5_CAMERA_ErrorCode : Int;
+				ST5_CAMERA_ErrorMsg : String;
+				ST5_CAMERA_Result : Int;
+				ST5_CAMERA_NumberOfWorkPositions : Int;
+				ST5_CAMERA_Measurements : String;
+			END_STRUCT;
+		END_STRUCT
+		ST6_LEFT_NEST_UNLOCKER : STRUCT
+			MISO { S7_SetPoint := 'False'} : STRUCT
+				ST6_LEFT_NEST_UNLOCKER_Ready : Bool;
+				ST6_LEFT_NEST_UNLOCKER_Running : Bool;
+				ST6_LEFT_NEST_UNLOCKER_Error : Bool;
+				ST6_LEFT_NEST_UNLOCKER_AtHP : Bool;
+				ST6_LEFT_NEST_UNLOCKER_AtWP1 : Bool;
+				ST6_LEFT_NEST_UNLOCKER_AtWP2 : Bool;
+				ST6_LEFT_NEST_UNLOCKER_AtWP3 : Bool;
+				ST6_LEFT_NEST_UNLOCKER_AtWP4 : Bool;
+				ST6_LEFT_NEST_UNLOCKER_AtWP5 : Bool;
+				ST6_LEFT_NEST_UNLOCKER_ErrorCode : Int;
+				ST6_LEFT_NEST_UNLOCKER_ErrorMsg : String;
+				ST6_LEFT_NEST_UNLOCKER_Result : Int;
+				ST6_LEFT_NEST_UNLOCKER_NumberOfWorkPositions : Int;
+				ST6_LEFT_NEST_UNLOCKER_Measurements : String;
+			END_STRUCT;
+		END_STRUCT
+		ST6_RIGHT_NEST_UNLOCKER : STRUCT
+			MISO { S7_SetPoint := 'False'} : STRUCT
+				ST6_RIGHT_NEST_UNLOCKER_Ready : Bool;
+				ST6_RIGHT_NEST_UNLOCKER_Running : Bool;
+				ST6_RIGHT_NEST_UNLOCKER_Error : Bool;
+				ST6_RIGHT_NEST_UNLOCKER_AtHP : Bool;
+				ST6_RIGHT_NEST_UNLOCKER_AtWP1 : Bool;
+				ST6_RIGHT_NEST_UNLOCKER_AtWP2 : Bool;
+				ST6_RIGHT_NEST_UNLOCKER_AtWP3 : Bool;
+				ST6_RIGHT_NEST_UNLOCKER_AtWP4 : Bool;
+				ST6_RIGHT_NEST_UNLOCKER_AtWP5 : Bool;
+				ST6_RIGHT_NEST_UNLOCKER_ErrorCode : Int;
+				ST6_RIGHT_NEST_UNLOCKER_ErrorMsg : String;
+				ST6_RIGHT_NEST_UNLOCKER_Result : Int;
+				ST6_RIGHT_NEST_UNLOCKER_NumberOfWorkPositions : Int;
+				ST6_RIGHT_NEST_UNLOCKER_Measurements : String;
+			END_STRUCT;
+		END_STRUCT
+		ST6_SCARA_ROBOT : STRUCT
+			MISO { S7_SetPoint := 'False'} : STRUCT
+				ST6_SCARA_ROBOT_Ready : Bool;
+				ST6_SCARA_ROBOT_Running : Bool;
+				ST6_SCARA_ROBOT_Error : Bool;
+				ST6_SCARA_ROBOT_AtHP : Bool;
+				ST6_SCARA_ROBOT_AtWP1 : Bool;
+				ST6_SCARA_ROBOT_AtWP2 : Bool;
+				ST6_SCARA_ROBOT_AtWP3 : Bool;
+				ST6_SCARA_ROBOT_AtWP4 : Bool;
+				ST6_SCARA_ROBOT_AtWP5 : Bool;
+				ST6_SCARA_ROBOT_ErrorCode : Int;
+				ST6_SCARA_ROBOT_ErrorMsg : String;
+				ST6_SCARA_ROBOT_Result : Int;
+				ST6_SCARA_ROBOT_NumberOfWorkPositions : Int;
+				ST6_SCARA_ROBOT_Measurements : String;
+			END_STRUCT;
+		END_STRUCT
+		ST6_GRIPPER : STRUCT
+			MISO { S7_SetPoint := 'False'} : STRUCT
+				ST6_GRIPPER_Ready : Bool;
+				ST6_GRIPPER_Running : Bool;
+				ST6_GRIPPER_Error : Bool;
+				ST6_GRIPPER_AtHP : Bool;
+				ST6_GRIPPER_AtWP1 : Bool;
+				ST6_GRIPPER_AtWP2 : Bool;
+				ST6_GRIPPER_AtWP3 : Bool;
+				ST6_GRIPPER_AtWP4 : Bool;
+				ST6_GRIPPER_AtWP5 : Bool;
+				ST6_GRIPPER_ErrorCode : Int;
+				ST6_GRIPPER_ErrorMsg : String;
+				ST6_GRIPPER_Result : Int;
+				ST6_GRIPPER_NumberOfWorkPositions : Int;
+				ST6_GRIPPER_Measurements : String;
+			END_STRUCT;
+		END_STRUCT
+		ST6_OK_PART_PRINTER : STRUCT
+			MISO { S7_SetPoint := 'False'} : STRUCT
+				ST6_OK_PART_PRINTER_Ready : Bool;
+				ST6_OK_PART_PRINTER_Running : Bool;
+				ST6_OK_PART_PRINTER_Error : Bool;
+				ST6_OK_PART_PRINTER_AtHP : Bool;
+				ST6_OK_PART_PRINTER_AtWP1 : Bool;
+				ST6_OK_PART_PRINTER_AtWP2 : Bool;
+				ST6_OK_PART_PRINTER_AtWP3 : Bool;
+				ST6_OK_PART_PRINTER_AtWP4 : Bool;
+				ST6_OK_PART_PRINTER_AtWP5 : Bool;
+				ST6_OK_PART_PRINTER_ErrorCode : Int;
+				ST6_OK_PART_PRINTER_ErrorMsg : String;
+				ST6_OK_PART_PRINTER_Result : Int;
+				ST6_OK_PART_PRINTER_NumberOfWorkPositions : Int;
+				ST6_OK_PART_PRINTER_Measurements : String;
+			END_STRUCT;
+		END_STRUCT
+		ST6_LEFT_NEST_CONTACT_BLOCK : STRUCT
+			MISO { S7_SetPoint := 'False'} : STRUCT
+				ST6_LEFT_NEST_CONTACT_BLOCK_Ready : Bool;
+				ST6_LEFT_NEST_CONTACT_BLOCK_Running : Bool;
+				ST6_LEFT_NEST_CONTACT_BLOCK_Error : Bool;
+				ST6_LEFT_NEST_CONTACT_BLOCK_AtHP : Bool;
+				ST6_LEFT_NEST_CONTACT_BLOCK_AtWP1 : Bool;
+				ST6_LEFT_NEST_CONTACT_BLOCK_AtWP2 : Bool;
+				ST6_LEFT_NEST_CONTACT_BLOCK_AtWP3 : Bool;
+				ST6_LEFT_NEST_CONTACT_BLOCK_AtWP4 : Bool;
+				ST6_LEFT_NEST_CONTACT_BLOCK_AtWP5 : Bool;
+				ST6_LEFT_NEST_CONTACT_BLOCK_ErrorCode : Int;
+				ST6_LEFT_NEST_CONTACT_BLOCK_ErrorMsg : String;
+				ST6_LEFT_NEST_CONTACT_BLOCK_Result : Int;
+				ST6_LEFT_NEST_CONTACT_BLOCK_NumberOfWorkPositions : Int;
+				ST6_LEFT_NEST_CONTACT_BLOCK_Measurements : String;
+			END_STRUCT;
+		END_STRUCT
+		ST6_RIGHT_NEST_CONTACT_BLOCK : STRUCT
+			MISO { S7_SetPoint := 'False'} : STRUCT
+				ST6_RIGHT_NEST_CONTACT_BLOCK_Ready : Bool;
+				ST6_RIGHT_NEST_CONTACT_BLOCK_Running : Bool;
+				ST6_RIGHT_NEST_CONTACT_BLOCK_Error : Bool;
+				ST6_RIGHT_NEST_CONTACT_BLOCK_AtHP : Bool;
+				ST6_RIGHT_NEST_CONTACT_BLOCK_AtWP1 : Bool;
+				ST6_RIGHT_NEST_CONTACT_BLOCK_AtWP2 : Bool;
+				ST6_RIGHT_NEST_CONTACT_BLOCK_AtWP3 : Bool;
+				ST6_RIGHT_NEST_CONTACT_BLOCK_AtWP4 : Bool;
+				ST6_RIGHT_NEST_CONTACT_BLOCK_AtWP5 : Bool;
+				ST6_RIGHT_NEST_CONTACT_BLOCK_ErrorCode : Int;
+				ST6_RIGHT_NEST_CONTACT_BLOCK_ErrorMsg : String;
+				ST6_RIGHT_NEST_CONTACT_BLOCK_Result : Int;
+				ST6_RIGHT_NEST_CONTACT_BLOCK_NumberOfWorkPositions : Int;
+				ST6_RIGHT_NEST_CONTACT_BLOCK_Measurements : String;
+			END_STRUCT;
+		END_STRUCT
+		SPARE : STRUCT
+			MISO { S7_SetPoint := 'False'} : STRUCT
+				SPARE_Ready : Bool;
+				SPARE_Running : Bool;
+				SPARE_Error : Bool;
+				SPARE_AtHP : Bool;
+				SPARE_AtWP1 : Bool;
+				SPARE_AtWP2 : Bool;
+				SPARE_AtWP3 : Bool;
+				SPARE_AtWP4 : Bool;
+				SPARE_AtWP5 : Bool;
+				SPARE_ErrorCode : Int;
+				SPARE_ErrorMsg : String;
+				SPARE_Result : Int;
+				SPARE_NumberOfWorkPositions : Int;
+				SPARE_Measurements : String;
+			END_STRUCT;
+		END_STRUCT
+	END_STRUCT
+		IOs : STRUCT
+			DI : STRUCT
+				ST1 : STRUCT
+					ST1_Pb : STRUCT
+						ControlUnitOn : Bool;
+						ControlUnitOff : Bool;
+						InterferenceAck : Bool;
+						HomePos : Bool;
+						AutoOn : Bool;
+						AutoOff : Bool;
+						Start : Bool;
+						AckNokPart : Bool;
+						Dummy1 : Bool;
+						Dummy2 : Bool;
+						Dummy3 : Bool;
+						Dummy4 : Bool;
+						Dummy5 : Bool;
+						Dummy6 : Bool;
+						Dummy7 : Bool;
+						Dummy8 : Bool;
+					END_STRUCT;
+				    ST1_LeftDutNest : Struct
+					   ContactBlockCylHP : Bool;
+					   ContactBlockCylWP : Bool;
+					   ClampsLocked : Bool;
+					   UnlockingCylHP : Bool;
+					   UnlockingCylWP : Bool;
+					   PartPresentVar1 : Bool;
+					   PartPresentVar2 : Bool;
+					   Present : Bool;
+					   CodeBit0 : Bool;
+					   CodeBit1 : Bool;
+					   Dummy1 : Bool;
+					   Dummy2 : Bool;
+					   Dummy3 : Bool;
+					   Dummy4 : Bool;
+					   Dummy5 : Bool;
+					   Dummy6 : Bool;
+				    END_STRUCT;
+				    ST1_RightDutNest : Struct
+				 	   ContactBlockCylHP : Bool;
+					   ContactBlockCylWP : Bool;
+					   ClampsLocked : Bool;
+					   UnlockingCylHP : Bool;
+					   UnlockingCylWP : Bool;
+					   PartPresentVar1 : Bool;
+					   PartPresentVar2 : Bool;
+					   Present : Bool;
+					   CodeBit0 : Bool;
+					   CodeBit1 : Bool;
+					   Dummy1 : Bool;
+					   Dummy2 : Bool;
+				       Dummy3 : Bool;
+					   Dummy4 : Bool;
+					   Dummy5 : Bool;
+					   Dummy6 : Bool;
+				    END_STRUCT;
+				    ST1_TurnTable : Struct
+					   GearboxInPos : Bool;
+					   TableInPos : Bool;
+					   Dummy1 : Bool;
+					   Dummy2 : Bool;
+				       Dummy3 : Bool;
+					   Dummy4 : Bool;
+					   Dummy5 : Bool;
+					   Dummy6 : Bool;
+					   Dummy7 : Bool;
+					   Dummy8 : Bool;
+				       Dummy9 : Bool;
+					   Dummy10 : Bool;
+					   Dummy11 : Bool;
+					   Dummy12 : Bool;
+					   Dummy13 : Bool;
+					   Dummy14 : Bool;
+				    END_STRUCT;
+				    ST1_SlidingDoors : Struct
+					   ST1_SlidingDoors_Left : Struct
+						  HP : Bool;
+						  WP : Bool;
+						  Dummy1 : Bool;
+						  Dummy2 : Bool;
+						  Dummy3 : Bool;
+					      Dummy4 : Bool;
+					      Dummy5 : Bool;
+					      Dummy6 : Bool;
+					      Dummy7 : Bool;
+					      Dummy8 : Bool;
+				          Dummy9 : Bool;
+					      Dummy10 : Bool;
+					      Dummy11 : Bool;
+					      Dummy12 : Bool;
+					      Dummy13 : Bool;
+					      Dummy14 : Bool;
+					   END_STRUCT;
+					   ST1_SlidingDoors_Right : Struct
+						  HP : Bool;
+						  WP : Bool;
+						  Dummy1 : Bool;
+						  Dummy2 : Bool;
+				          Dummy3 : Bool;
+					      Dummy4 : Bool;
+					      Dummy5 : Bool;
+					      Dummy6 : Bool;
+					      Dummy7 : Bool;
+					      Dummy8 : Bool;
+				          Dummy9 : Bool;
+					      Dummy10 : Bool;
+					      Dummy11 : Bool;
+					      Dummy12 : Bool;
+					      Dummy13 : Bool;
+					      Dummy14 : Bool;
+					   END_STRUCT;
+				    END_STRUCT;
+				    ST1_Misc : Struct
+					   PnOk : Bool;
+					   NokPartDrawer : Bool;
+					   Dummy1 : Bool;
+					   Dummy2 : Bool;
+				       Dummy3 : Bool;
+					   Dummy4 : Bool;
+					   Dummy5 : Bool;
+					   Dummy6 : Bool;
+					   Dummy7 : Bool;
+					   Dummy8 : Bool;
+				       Dummy9 : Bool;
+					   Dummy10 : Bool;
+					   Dummy11 : Bool;
+					   Dummy12 : Bool;
+					   Dummy13 : Bool;
+					   Dummy14 : Bool;
+				    END_STRUCT;
+				END_STRUCT;
+				ST2 : Struct
+					ST2_LeftDutNest : Struct
+						PressCylHP : Bool;
+						PressCylWP : Bool;
+						CassetteLocked : Bool;
+						Dummy1 : Bool;
+					    Dummy2 : Bool;
+				        Dummy3 : Bool;
+					    Dummy4 : Bool;
+					    Dummy5 : Bool;
+					    Dummy6 : Bool;
+					    Dummy7 : Bool;
+					    Dummy8 : Bool;
+				        Dummy9 : Bool;
+					    Dummy10 : Bool;
+					    Dummy11 : Bool;
+					    Dummy12 : Bool;
+					    Dummy13 : Bool;
+					END_STRUCT;
+					ST2_RightDutNest : Struct
+						PressCylHP : Bool;
+						PressCylWP : Bool;
+						CassetteLocked : Bool;
+						Dummy1 : Bool;
+					    Dummy2 : Bool;
+				        Dummy3 : Bool;
+					    Dummy4 : Bool;
+					    Dummy5 : Bool;
+					    Dummy6 : Bool;
+					    Dummy7 : Bool;
+					    Dummy8 : Bool;
+				        Dummy9 : Bool;
+					    Dummy10 : Bool;
+					    Dummy11 : Bool;
+					    Dummy12 : Bool;
+					    Dummy13 : Bool;
+					END_STRUCT;
+				END_STRUCT;
+				ST3 : Struct
+					ST3_LeftDutNest : Struct
+						PressCylHP : Bool;
+						PressCylWP : Bool;
+						CassetteLocked : Bool;
+						Dummy1 : Bool;
+					    Dummy2 : Bool;
+				        Dummy3 : Bool;
+					    Dummy4 : Bool;
+					    Dummy5 : Bool;
+					    Dummy6 : Bool;
+					    Dummy7 : Bool;
+					    Dummy8 : Bool;
+				        Dummy9 : Bool;
+					    Dummy10 : Bool;
+					    Dummy11 : Bool;
+					    Dummy12 : Bool;
+					    Dummy13 : Bool;
+					END_STRUCT;
+					ST3_RightDutNest : Struct
+						PressCylHP : Bool;
+						PressCylWP : Bool;
+						CassetteLocked : Bool;
+						Dummy1 : Bool;
+					    Dummy2 : Bool;
+				        Dummy3 : Bool;
+					    Dummy4 : Bool;
+					    Dummy5 : Bool;
+					    Dummy6 : Bool;
+					    Dummy7 : Bool;
+					    Dummy8 : Bool;
+				        Dummy9 : Bool;
+					    Dummy10 : Bool;
+					    Dummy11 : Bool;
+					    Dummy12 : Bool;
+					    Dummy13 : Bool;
+					END_STRUCT;
+				END_STRUCT;
+				ST4 : Struct
+					ST4_LeftDutNest : Struct
+						PressCylHP : Bool;
+						PressCylWP : Bool;
+						CassetteLocked : Bool;
+						Dummy1 : Bool;
+					    Dummy2 : Bool;
+				        Dummy3 : Bool;
+					    Dummy4 : Bool;
+					    Dummy5 : Bool;
+					    Dummy6 : Bool;
+					    Dummy7 : Bool;
+					    Dummy8 : Bool;
+				        Dummy9 : Bool;
+					    Dummy10 : Bool;
+					    Dummy11 : Bool;
+					    Dummy12 : Bool;
+					    Dummy13 : Bool;
+					END_STRUCT;
+					ST4_RightDutNest : Struct
+						PressCylHP : Bool;
+						PressCylWP : Bool;
+						CassetteLocked : Bool;
+						Dummy1 : Bool;
+					    Dummy2 : Bool;
+				        Dummy3 : Bool;
+					    Dummy4 : Bool;
+					    Dummy5 : Bool;
+					    Dummy6 : Bool;
+					    Dummy7 : Bool;
+					    Dummy8 : Bool;
+				        Dummy9 : Bool;
+					    Dummy10 : Bool;
+					    Dummy11 : Bool;
+					    Dummy12 : Bool;
+					    Dummy13 : Bool;
+					END_STRUCT;
+				END_STRUCT;
+				ST5 : Struct
+					Dummy1 : Bool;
+					Dummy2 : Bool;
+				    Dummy3 : Bool;
+					Dummy4 : Bool;
+					Dummy5 : Bool;
+					Dummy6 : Bool;
+					Dummy7 : Bool;
+					Dummy8 : Bool;
+				    Dummy9 : Bool;
+					Dummy10 : Bool;
+					Dummy11 : Bool;
+					Dummy12 : Bool;
+					Dummy13 : Bool;
+					Dummy14 : Bool;
+					Dummy15 : Bool;
+					Dummy16 : Bool;
+				END_STRUCT;
+				ST6 : Struct
+					ST6_LeftDutNest : Struct
+						ContactBlockCylHP : Bool;
+						ContactBlockCylWP : Bool;
+						ClampsLocked : Bool;
+						UnlockingCylHp : Bool;
+						UnlockingCylWP : Bool;
+						PartPresentV1 : Bool;
+						PartPresentV2 : Bool;
+						DutNestPresent : Bool;
+						Dummy1 : Bool;
+						Dummy2 : Bool;
+						Dummy3 : Bool;
+						Dummy4 : Bool;
+						Dummy5 : Bool;
+						Dummy6 : Bool;
+						Dummy7 : Bool;
+						Dummy8 : Bool;
+					END_STRUCT;
+					ST6_RightDutNest : Struct
+						ContactBlockCylHP : Bool;
+						ContactBlockCylWP : Bool;
+						ClampsLocked : Bool;
+						UnlockingCylHp : Bool;
+						UnlockingCylWP : Bool;
+						PartPresentV1 : Bool;
+						PartPresentV2 : Bool;
+						DutNestPresent : Bool;
+						Dummy1 : Bool;
+						Dummy2 : Bool;
+						Dummy3 : Bool;
+						Dummy4 : Bool;
+						Dummy5 : Bool;
+						Dummy6 : Bool;
+						Dummy7 : Bool;
+						Dummy8 : Bool;
+					END_STRUCT;
+					ST6_Gripper : Struct
+						PbOpen : Bool;
+						Vacuum : Bool;
+						Dummy1 : Bool;
+						Dummy2 : Bool;
+						Dummy3 : Bool;
+						Dummy4 : Bool;
+						Dummy5 : Bool;
+						Dummy6 : Bool;
+						Dummy7 : Bool;
+						Dummy8 : Bool;
+						Dummy9 : Bool;
+						Dummy10 : Bool;
+						Dummy11 : Bool;
+						Dummy12 : Bool;
+						Dummy13 : Bool;
+						Dummy14 : Bool;
+					END_STRUCT;
+					ST6_CabPrinter : Struct
+						InWP : Bool;
+						MEDERR : Bool;
+						READY : Bool;
+						ENDPOS : Bool;
+						HOMEPOS : Bool;
+						JOBRDY : Bool;
+						FEEDON : Bool;
+						Dummy1 : Bool;
+						Dummy2 : Bool;
+						Dummy3 : Bool;
+						Dummy4 : Bool;
+						Dummy5 : Bool;
+						Dummy6 : Bool;
+						Dummy7 : Bool;
+						Dummy8 : Bool;
+						Dummy9 : Bool;
+					END_STRUCT;
+				END_STRUCT;
+			END_STRUCT;
+			DQ : Struct
+				ST1 : Struct
+					ST1_Tower : Struct
+						RD : Bool;
+						YE : Bool;
+						GN : Bool;
+						BUZZER : Bool;
+						Dummy1 : Bool;
+					    Dummy2 : Bool;
+				        Dummy3 : Bool;
+					    Dummy4 : Bool;
+					    Dummy5 : Bool;
+					    Dummy6 : Bool;
+					    Dummy7 : Bool;
+					    Dummy8 : Bool;
+				        Dummy9 : Bool;
+					    Dummy10 : Bool;
+					    Dummy11 : Bool;
+					    Dummy12 : Bool;
+					END_STRUCT;
+					ST1_Lamp : Struct
+						Interference : Bool;
+						AutomaticMode : Bool;
+						ControlUnit : Bool;
+						Dummy1 : Bool;
+					    Dummy2 : Bool;
+				        Dummy3 : Bool;
+					    Dummy4 : Bool;
+					    Dummy5 : Bool;
+					    Dummy6 : Bool;
+					    Dummy7 : Bool;
+					    Dummy8 : Bool;
+				        Dummy9 : Bool;
+					    Dummy10 : Bool;
+					    Dummy11 : Bool;
+					    Dummy12 : Bool;
+					    Dummy13 : Bool;
+					END_STRUCT;
+					ST1_Misc : Struct
+						UnlockServiceDoors : Bool;
+						ResetSafetyBumperControllers : Bool;
+						Dummy1 : Bool;
+					    Dummy2 : Bool;
+				        Dummy3 : Bool;
+					    Dummy4 : Bool;
+					    Dummy5 : Bool;
+					    Dummy6 : Bool;
+					    Dummy7 : Bool;
+					    Dummy8 : Bool;
+				        Dummy9 : Bool;
+					    Dummy10 : Bool;
+					    Dummy11 : Bool;
+					    Dummy12 : Bool;
+					    Dummy13 : Bool;
+					    Dummy14 : Bool;
+					END_STRUCT;
+					ST1_LeftDutNest : Struct
+						ContactBlockCylGoHP : Bool;
+						ContactBlockCylGoWP : Bool;
+						UnlockingCylGoHp : Bool;
+						UnlockingCylGoWP : Bool;
+						Pwr : Bool;			
+						Dummy1 : Bool;
+					    Dummy2 : Bool;
+				        Dummy3 : Bool;
+					    Dummy4 : Bool;
+					    Dummy5 : Bool;
+					    Dummy6 : Bool;
+					    Dummy7 : Bool;
+					    Dummy8 : Bool;
+				        Dummy9 : Bool;
+					    Dummy10 : Bool;
+					    Dummy11 : Bool;
+					END_STRUCT;
+					ST1_RightDutNest : Struct
+						ContactBlockCylGoHP : Bool;
+						ContactBlockCylGoWP : Bool;
+						UnlockingCylGoHp : Bool;
+						UnlockingCylGoWP : Bool;
+						Pwr : Bool;						
+						Dummy1 : Bool;
+					    Dummy2 : Bool;
+				        Dummy3 : Bool;
+					    Dummy4 : Bool;
+					    Dummy5 : Bool;
+					    Dummy6 : Bool;
+					    Dummy7 : Bool;
+					    Dummy8 : Bool;
+				        Dummy9 : Bool;
+					    Dummy10 : Bool;
+					    Dummy11 : Bool;
+					END_STRUCT;
+					ST1_SlidingDoors : Struct
+						ST1_SlidingDoors_Left : Struct
+							GoWP : Bool;
+							Dummy1 : Bool;
+							Dummy2 : Bool;
+							Dummy3 : Bool;
+							Dummy4 : Bool;
+							Dummy5 : Bool;
+							Dummy6 : Bool;
+							Dummy7 : Bool;
+							Dummy8 : Bool;
+							Dummy9 : Bool;
+							Dummy10 : Bool;
+							Dummy11 : Bool;
+							Dummy12 : Bool;
+							Dummy13 : Bool;
+							Dummy14 : Bool;
+							Dummy15 : Bool;
+						END_STRUCT;
+						ST1_SlidingDoors_Right : Struct
+							GoWP : Bool;
+							Dummy1 : Bool;
+							Dummy2 : Bool;
+							Dummy3 : Bool;
+							Dummy4 : Bool;
+							Dummy5 : Bool;
+							Dummy6 : Bool;
+							Dummy7 : Bool;
+							Dummy8 : Bool;
+							Dummy9 : Bool;
+							Dummy10 : Bool;
+							Dummy11 : Bool;
+							Dummy12 : Bool;
+							Dummy13 : Bool;
+							Dummy14 : Bool;
+							Dummy15 : Bool;
+						END_STRUCT;
+					END_STRUCT;
+				END_STRUCT;
+				ST2 : Struct
+					ST2_LeftDutNest : Struct
+						PressCylGoHP : Bool;
+						PressCylGoWP : Bool;
+						Dummy1 : Bool;
+						Dummy2 : Bool;
+						Dummy3 : Bool;
+						Dummy4 : Bool;
+						Dummy5 : Bool;
+						Dummy6 : Bool;
+						Dummy7 : Bool;
+						Dummy8 : Bool;
+						Dummy9 : Bool;
+						Dummy10 : Bool;
+						Dummy11 : Bool;
+						Dummy12 : Bool;
+						Dummy13 : Bool;
+						Dummy14 : Bool;
+					END_STRUCT;
+					ST2_RightDutNest : Struct
+						PressCylGoHP : Bool;
+						PressCylGoWP : Bool;
+						Dummy1 : Bool;
+						Dummy2 : Bool;
+						Dummy3 : Bool;
+						Dummy4 : Bool;
+						Dummy5 : Bool;
+						Dummy6 : Bool;
+						Dummy7 : Bool;
+						Dummy8 : Bool;
+						Dummy9 : Bool;
+						Dummy10 : Bool;
+						Dummy11 : Bool;
+						Dummy12 : Bool;
+						Dummy13 : Bool;
+						Dummy14 : Bool;
+					END_STRUCT;
+				END_STRUCT;
+				ST3 : Struct
+					ST3_LeftDutNest : Struct
+						PressCylGoHP : Bool;
+						PressCylGoWP : Bool;
+						Dummy1 : Bool;
+						Dummy2 : Bool;
+						Dummy3 : Bool;
+						Dummy4 : Bool;
+						Dummy5 : Bool;
+						Dummy6 : Bool;
+						Dummy7 : Bool;
+						Dummy8 : Bool;
+						Dummy9 : Bool;
+						Dummy10 : Bool;
+						Dummy11 : Bool;
+						Dummy12 : Bool;
+						Dummy13 : Bool;
+						Dummy14 : Bool;
+					END_STRUCT;
+					ST3_RightDutNest : Struct
+						PressCylGoHP : Bool;
+						PressCylGoWP : Bool;
+						Dummy1 : Bool;
+						Dummy2 : Bool;
+						Dummy3 : Bool;
+						Dummy4 : Bool;
+						Dummy5 : Bool;
+						Dummy6 : Bool;
+						Dummy7 : Bool;
+						Dummy8 : Bool;
+						Dummy9 : Bool;
+						Dummy10 : Bool;
+						Dummy11 : Bool;
+						Dummy12 : Bool;
+						Dummy13 : Bool;
+						Dummy14 : Bool;
+					END_STRUCT;
+				END_STRUCT;
+				ST4 : Struct
+					ST4_LeftDutNest : Struct
+						PressCylGoHP : Bool;
+						PressCylGoWP : Bool;
+						Dummy1 : Bool;
+						Dummy2 : Bool;
+						Dummy3 : Bool;
+						Dummy4 : Bool;
+						Dummy5 : Bool;
+						Dummy6 : Bool;
+						Dummy7 : Bool;
+						Dummy8 : Bool;
+						Dummy9 : Bool;
+						Dummy10 : Bool;
+						Dummy11 : Bool;
+						Dummy12 : Bool;
+						Dummy13 : Bool;
+						Dummy14 : Bool;
+					END_STRUCT;
+					ST4_RightDutNest : Struct
+						PressCylGoHP : Bool;
+						PressCylGoWP : Bool;
+						Dummy1 : Bool;
+						Dummy2 : Bool;
+						Dummy3 : Bool;
+						Dummy4 : Bool;
+						Dummy5 : Bool;
+						Dummy6 : Bool;
+						Dummy7 : Bool;
+						Dummy8 : Bool;
+						Dummy9 : Bool;
+						Dummy10 : Bool;
+						Dummy11 : Bool;
+						Dummy12 : Bool;
+						Dummy13 : Bool;
+						Dummy14 : Bool;
+					END_STRUCT;
+				END_STRUCT;
+				ST5 : Struct
+					Dummy1 : Bool;
+					Dummy2 : Bool;
+					Dummy3 : Bool;
+					Dummy4 : Bool;
+					Dummy5 : Bool;
+					Dummy6 : Bool;
+					Dummy7 : Bool;
+					Dummy8 : Bool;
+					Dummy9 : Bool;
+					Dummy10 : Bool;
+					Dummy11 : Bool;
+					Dummy12 : Bool;
+					Dummy13 : Bool;
+					Dummy14 : Bool;
+					Dummy15 : Bool;
+					Dummy16 : Bool;
+				END_STRUCT;
+				ST6 : Struct
+					ST6_LeftDutNest : Struct
+						ContactBlockCylGoHP : Bool;
+						ContactBlockCylGoWP : Bool;
+						UnlockingCylGoHp : Bool;
+						UnlockingCylGoWP : Bool;
+						Pwr : Bool;
+						Dummy1 : Bool;
+						Dummy2 : Bool;
+						Dummy3 : Bool;
+						Dummy4 : Bool;
+						Dummy5 : Bool;
+						Dummy6 : Bool;
+						Dummy7 : Bool;
+						Dummy8 : Bool;
+						Dummy9 : Bool;
+						Dummy10 : Bool;
+						Dummy11 : Bool;
+					END_STRUCT;
+					ST6_RightDutNest : Struct
+						ContactBlockCylGoHP : Bool;
+						ContactBlockCylGoWP : Bool;
+						UnlockingCylGoHp : Bool;
+						UnlockingCylGoWP : Bool;
+						Pwr : Bool;
+						Dummy1 : Bool;
+						Dummy2 : Bool;
+						Dummy3 : Bool;
+						Dummy4 : Bool;
+						Dummy5 : Bool;
+						Dummy6 : Bool;
+						Dummy7 : Bool;
+						Dummy8 : Bool;
+						Dummy9 : Bool;
+						Dummy10 : Bool;
+						Dummy11 : Bool;
+					END_STRUCT;
+					ST6_Gripper : Struct
+						Suction : Bool;
+						Eject : Bool;
+						Dummy1 : Bool;
+						Dummy2 : Bool;
+						Dummy3 : Bool;
+						Dummy4 : Bool;
+						Dummy5 : Bool;
+						Dummy6 : Bool;
+						Dummy7 : Bool;
+						Dummy8 : Bool;
+						Dummy9 : Bool;
+						Dummy10 : Bool;
+						Dummy11 : Bool;
+						Dummy12 : Bool;
+						Dummy13 : Bool;
+						Dummy14 : Bool;
+					END_STRUCT;
+					ST6_CabPrinter : Struct
+						START : Bool;
+						RSTERR : Bool;
+						REPRINT : Bool;
+						JOBDEL : Bool;
+						Dummy1 : Bool;
+						Dummy2 : Bool;
+						Dummy3 : Bool;
+						Dummy4 : Bool;
+						Dummy5 : Bool;
+						Dummy6 : Bool;
+						Dummy7 : Bool;
+						Dummy8 : Bool;
+						Dummy9 : Bool;
+						Dummy10 : Bool;
+						Dummy11 : Bool;
+						Dummy12 : Bool;
+					END_STRUCT;
+				END_STRUCT;
+			END_STRUCT;
+		END_STRUCT;
+   END_STRUCT;
+
+
+BEGIN
+
+END_DATA_BLOCK
+

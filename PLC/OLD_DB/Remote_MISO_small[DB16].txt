@@ -1,0 +1,26 @@
+﻿DATA_BLOCK "Remote_MISO"
+{ S7_Optimized_Access := 'FALSE' }
+VERSION : 0.1
+NON_RETAIN
+STRUCT 
+    System { S7_SetPoint := 'False'} : STRUCT
+		MISO { S7_SetPoint := 'False'} : STRUCT
+			SystemInitializing : Bool;
+			SystemHp : Bool;
+			SystemError : Bool;
+			SystemWarning : Bool;
+			EmgOk : Bool;
+			PnOk : Bool;
+			SystemMsg : String;
+			OperatingMode : Int;
+			ProjectLanguage : Int;
+			Spare : Array[0..3] of Int;
+		END_STRUCT;  
+	END_STRUCT;
+END_STRUCT;
+
+
+BEGIN
+
+END_DATA_BLOCK
+

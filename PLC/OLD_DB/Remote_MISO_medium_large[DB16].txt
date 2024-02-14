@@ -1,0 +1,155 @@
+﻿DATA_BLOCK "Remote_MISO"
+{ S7_Optimized_Access := 'FALSE' }
+VERSION : 0.1
+NON_RETAIN
+STRUCT 
+    System { S7_SetPoint := 'False'} : STRUCT
+		MISO { S7_SetPoint := 'False'} : STRUCT
+			SystemInitializing : Bool;
+			SystemHp : Bool;
+			SystemError : Bool;
+			SystemWarning : Bool;
+			EmgOk : Bool;
+			PnOk : Bool;
+			SystemMsg : String;
+			OperatingMode : Int;
+			ProjectLanguage : Int;
+			Spare : Array[0..3] of Int;
+		END_STRUCT;  
+	END_STRUCT;
+    Units : STRUCT
+		ST1_LEFT_DOOR : STRUCT
+			MISO { S7_SetPoint := 'False'} : STRUCT
+				ST1_LEFT_DOOR_Ready : Bool;
+				ST1_LEFT_DOOR_Running : Bool;
+				ST1_LEFT_DOOR_Error : Bool;
+				ST1_LEFT_DOOR_AtHP : Bool;
+				ST1_LEFT_DOOR_AtWP1 : Bool;
+				ST1_LEFT_DOOR_AtWP2 : Bool;
+				ST1_LEFT_DOOR_AtWP3 : Bool;
+				ST1_LEFT_DOOR_AtWP4 : Bool;
+				ST1_LEFT_DOOR_AtWP5 : Bool;
+				ST1_LEFT_DOOR_ErrorCode : Int;
+				ST1_LEFT_DOOR_ErrorMsg : String;
+				ST1_LEFT_DOOR_Result : Int;
+				ST1_LEFT_DOOR_NumberOfWorkPositions : Int;
+				ST1_LEFT_DOOR_Measurements : String;
+			END_STRUCT;
+		END_STRUCT
+		ST1_RIGHT_DOOR : STRUCT
+			MISO { S7_SetPoint := 'False'} : STRUCT
+				ST1_RIGHT_DOOR_Ready : Bool;
+				ST1_RIGHT_DOOR_Running : Bool;
+				ST1_RIGHT_DOOR_Error : Bool;
+				ST1_RIGHT_DOOR_AtHP : Bool;
+				ST1_RIGHT_DOOR_AtWP1 : Bool;
+				ST1_RIGHT_DOOR_AtWP2 : Bool;
+				ST1_RIGHT_DOOR_AtWP3 : Bool;
+				ST1_RIGHT_DOOR_AtWP4 : Bool;
+				ST1_RIGHT_DOOR_AtWP5 : Bool;
+				ST1_RIGHT_DOOR_ErrorCode : Int;
+				ST1_RIGHT_DOOR_ErrorMsg : String;
+				ST1_RIGHT_DOOR_Result : Int;
+				ST1_RIGHT_DOOR_NumberOfWorkPositions : Int;
+				ST1_RIGHT_DOOR_Measurements : String;
+			END_STRUCT;
+		END_STRUCT
+		ST1_LEFT_NEST_UNLOCKER : STRUCT
+			MISO { S7_SetPoint := 'False'} : STRUCT
+				ST1_LEFT_NEST_UNLOCKER_Ready : Bool;
+				ST1_LEFT_NEST_UNLOCKER_Running : Bool;
+				ST1_LEFT_NEST_UNLOCKER_Error : Bool;
+				ST1_LEFT_NEST_UNLOCKER_AtHP : Bool;
+				ST1_LEFT_NEST_UNLOCKER_AtWP1 : Bool;
+				ST1_LEFT_NEST_UNLOCKER_AtWP2 : Bool;
+				ST1_LEFT_NEST_UNLOCKER_AtWP3 : Bool;
+				ST1_LEFT_NEST_UNLOCKER_AtWP4 : Bool;
+				ST1_LEFT_NEST_UNLOCKER_AtWP5 : Bool;
+				ST1_LEFT_NEST_UNLOCKER_ErrorCode : Int;
+				ST1_LEFT_NEST_UNLOCKER_ErrorMsg : String;
+				ST1_LEFT_NEST_UNLOCKER_Result : Int;
+				ST1_LEFT_NEST_UNLOCKER_NumberOfWorkPositions : Int;
+				ST1_LEFT_NEST_UNLOCKER_Measurements : String;
+			END_STRUCT;
+		END_STRUCT
+		ST1_RIGHT_NEST_UNLOCKER : STRUCT
+			MISO { S7_SetPoint := 'False'} : STRUCT
+				ST1_RIGHT_NEST_UNLOCKER_Ready : Bool;
+				ST1_RIGHT_NEST_UNLOCKER_Running : Bool;
+				ST1_RIGHT_NEST_UNLOCKER_Error : Bool;
+				ST1_RIGHT_NEST_UNLOCKER_AtHP : Bool;
+				ST1_RIGHT_NEST_UNLOCKER_AtWP1 : Bool;
+				ST1_RIGHT_NEST_UNLOCKER_AtWP2 : Bool;
+				ST1_RIGHT_NEST_UNLOCKER_AtWP3 : Bool;
+				ST1_RIGHT_NEST_UNLOCKER_AtWP4 : Bool;
+				ST1_RIGHT_NEST_UNLOCKER_AtWP5 : Bool;
+				ST1_RIGHT_NEST_UNLOCKER_ErrorCode : Int;
+				ST1_RIGHT_NEST_UNLOCKER_ErrorMsg : String;
+				ST1_RIGHT_NEST_UNLOCKER_Result : Int;
+				ST1_RIGHT_NEST_UNLOCKER_NumberOfWorkPositions : Int;
+				ST1_RIGHT_NEST_UNLOCKER_Measurements : String;
+			END_STRUCT;
+		END_STRUCT
+		ST1_TURN_TABLE : STRUCT
+			MISO { S7_SetPoint := 'False'} : STRUCT
+				ST1_TURN_TABLE_Ready : Bool;
+				ST1_TURN_TABLE_Running : Bool;
+				ST1_TURN_TABLE_Error : Bool;
+				ST1_TURN_TABLE_AtHP : Bool;
+				ST1_TURN_TABLE_AtWP1 : Bool;
+				ST1_TURN_TABLE_AtWP2 : Bool;
+				ST1_TURN_TABLE_AtWP3 : Bool;
+				ST1_TURN_TABLE_AtWP4 : Bool;
+				ST1_TURN_TABLE_AtWP5 : Bool;
+				ST1_TURN_TABLE_ErrorCode : Int;
+				ST1_TURN_TABLE_ErrorMsg : String;
+				ST1_TURN_TABLE_Result : Int;
+				ST1_TURN_TABLE_NumberOfWorkPositions : Int;
+				ST1_TURN_TABLE_Measurements : String;
+			END_STRUCT;
+		END_STRUCT
+		ST1_LEFT_NEST_CONTACT_BLOCK : STRUCT
+			MISO { S7_SetPoint := 'False'} : STRUCT
+				ST1_LEFT_NEST_CONTACT_BLOCK_Ready : Bool;
+				ST1_LEFT_NEST_CONTACT_BLOCK_Running : Bool;
+				ST1_LEFT_NEST_CONTACT_BLOCK_Error : Bool;
+				ST1_LEFT_NEST_CONTACT_BLOCK_AtHP : Bool;
+				ST1_LEFT_NEST_CONTACT_BLOCK_AtWP1 : Bool;
+				ST1_LEFT_NEST_CONTACT_BLOCK_AtWP2 : Bool;
+				ST1_LEFT_NEST_CONTACT_BLOCK_AtWP3 : Bool;
+				ST1_LEFT_NEST_CONTACT_BLOCK_AtWP4 : Bool;
+				ST1_LEFT_NEST_CONTACT_BLOCK_AtWP5 : Bool;
+				ST1_LEFT_NEST_CONTACT_BLOCK_ErrorCode : Int;
+				ST1_LEFT_NEST_CONTACT_BLOCK_ErrorMsg : String;
+				ST1_LEFT_NEST_CONTACT_BLOCK_Result : Int;
+				ST1_LEFT_NEST_CONTACT_BLOCK_NumberOfWorkPositions : Int;
+				ST1_LEFT_NEST_CONTACT_BLOCK_Measurements : String;
+			END_STRUCT;
+		END_STRUCT
+		ST1_RIGHT_NEST_CONTACT_BLOCK : STRUCT
+			MISO { S7_SetPoint := 'False'} : STRUCT
+				ST1_RIGHT_NEST_CONTACT_BLOCK_Ready : Bool;
+				ST1_RIGHT_NEST_CONTACT_BLOCK_Running : Bool;
+				ST1_RIGHT_NEST_CONTACT_BLOCK_Error : Bool;
+				ST1_RIGHT_NEST_CONTACT_BLOCK_AtHP : Bool;
+				ST1_RIGHT_NEST_CONTACT_BLOCK_AtWP1 : Bool;
+				ST1_RIGHT_NEST_CONTACT_BLOCK_AtWP2 : Bool;
+				ST1_RIGHT_NEST_CONTACT_BLOCK_AtWP3 : Bool;
+				ST1_RIGHT_NEST_CONTACT_BLOCK_AtWP4 : Bool;
+				ST1_RIGHT_NEST_CONTACT_BLOCK_AtWP5 : Bool;
+				ST1_RIGHT_NEST_CONTACT_BLOCK_ErrorCode : Int;
+				ST1_RIGHT_NEST_CONTACT_BLOCK_ErrorMsg : String;
+				ST1_RIGHT_NEST_CONTACT_BLOCK_Result : Int;
+				ST1_RIGHT_NEST_CONTACT_BLOCK_NumberOfWorkPositions : Int;
+				ST1_RIGHT_NEST_CONTACT_BLOCK_Measurements : String;
+				END_STRUCT;
+		END_STRUCT
+		
+	END_STRUCT;
+END_STRUCT;
+
+
+BEGIN
+
+END_DATA_BLOCK
+
