@@ -10,6 +10,8 @@
 
 </Property>
 	<Item Name="CAN COMMUNICATION ENGINE.vi" Type="VI" URL="../CAN COMMUNICATION ENGINE.vi"/>
+	<Item Name="Create Queue for COM ENGINE.vi" Type="VI" URL="../Create Queue for COM ENGINE.vi"/>
+	<Item Name="Destroy Queue for COM ENGINE.vi" Type="VI" URL="../Destroy Queue for COM ENGINE.vi"/>
 	<Item Name="DUT Command.ctl" Type="VI" URL="../DUT Command.ctl"/>
 	<Item Name="DUT Response.ctl" Type="VI" URL="../DUT Response.ctl"/>
 	<Item Name="Increase CC.vi" Type="VI" URL="../Increase CC.vi"/>

@@ -90,6 +90,8 @@ NoffzUTP_TEF_Model_TestSocket_GetTestSocketName = StepType
 NoffzUTP_TEF_Model_Station_GetOperationMode = StepType
 NoffzUTP_IOPoolClose = StepType
 NoffzUTP_IOResourceReset = StepType
+NoffzUTP_IOResourceRecover = StepType
+NoffzUTP_IOResourceDeinit = StepType
 
 [DEF, SF]
 Seq = Objs
@@ -2046,7 +2048,7 @@ FailureAction = Num
 %FLG: Locals = 4194304
 %HI: Main = [123]
 %FLG: Main = 4194304
-%HI: Setup = [0]
+%HI: Setup = [4]
 %FLG: Setup = 4194304
 %HI: Cleanup = [4]
 %FLG: Cleanup = 4194304
@@ -4654,19 +4656,25 @@ Mode = "Skip"
 
 [DEF, SF.Seq[1].Setup]
 %[0] = Step
-%TYPE: %[0] = "NoffzUTP_TEF_Model_Station_GetOperationMode"
+%TYPE: %[0] = "NoffzUTP_IOResourceRecover"
+%[1] = Step
+%TYPE: %[1] = "NoffzUTP_IOResourceRecover"
+%[2] = Step
+%TYPE: %[2] = "NoffzUTP_IOResourceRecover"
+%[3] = Step
+%TYPE: %[3] = "NoffzUTP_IOResourceRecover"
+%[4] = Step
+%TYPE: %[4] = "NoffzUTP_TEF_Model_Station_GetOperationMode"
 
 [SF.Seq[1].Setup[0].TS]
-Id = "ID#:LyzP+drB7hG309Qli0T1uC"
-Mode = "Skip"
+Id = "ID#:BYx4c9TQ7hGcwzAvHim4wD"
 
 [DEF, SF.Seq[1].Setup[0].TS]
 SData = "TYPE, SeqCallStepAdditions"
 
 [SF.Seq[1].Setup[0].TS.SData]
-SFPath = "Noffz.UTP.TEF.API.seq"
-SeqName = "Model.Station.GetOperationMode"
-CustomThreadAffinity = "-1"
+SFPath = "Noffz.UTP.IO.seq"
+SeqName = "UTP.IO.Resource.Recover"
 Trace = "Off"
 
 [DEF, SF.Seq[1].Setup[0].TS.SData]
@@ -4674,20 +4682,174 @@ ActualArgs = Arguments
 Prototype = Obj
 
 [DEF, SF.Seq[1].Setup[0].TS.SData.ActualArgs]
+ResourceName = "TYPE, SequenceArgument"
+AffectedItems = "TYPE, SequenceArgument"
+
+[SF.Seq[1].Setup[0].TS.SData.ActualArgs.ResourceName]
+UseDef = False
+Expr = "\"CAN CARD EOLA RIGHT\""
+ParamType = 2
+Flags = 0
+
+[SF.Seq[1].Setup[0].TS.SData.ActualArgs.AffectedItems]
+ParamType = 256
+
+[DEF, SF.Seq[1].Setup[0].TS.SData.Prototype]
+ResourceName = Str
+AffectedItems = Strs
+
+[SF.Seq[1].Setup[0].TS.SData.Prototype]
+%FLG: AffectedItems = 4
+
+[DEF, SF.Seq[1].Setup[0]]
+%NAME = "RECOVER CAN1"
+
+[SF.Seq[1].Setup[1].TS]
+Id = "ID#:Box4c9TQ7hGcwzAvHim4wD"
+
+[DEF, SF.Seq[1].Setup[1].TS]
+SData = "TYPE, SeqCallStepAdditions"
+
+[SF.Seq[1].Setup[1].TS.SData]
+SFPath = "Noffz.UTP.IO.seq"
+SeqName = "UTP.IO.Resource.Recover"
+Trace = "Off"
+
+[DEF, SF.Seq[1].Setup[1].TS.SData]
+ActualArgs = Arguments
+Prototype = Obj
+
+[DEF, SF.Seq[1].Setup[1].TS.SData.ActualArgs]
+ResourceName = "TYPE, SequenceArgument"
+AffectedItems = "TYPE, SequenceArgument"
+
+[SF.Seq[1].Setup[1].TS.SData.ActualArgs.ResourceName]
+UseDef = False
+Expr = "\"CAN CARD EOLA LEFT\""
+ParamType = 2
+Flags = 0
+
+[SF.Seq[1].Setup[1].TS.SData.ActualArgs.AffectedItems]
+ParamType = 256
+
+[DEF, SF.Seq[1].Setup[1].TS.SData.Prototype]
+ResourceName = Str
+AffectedItems = Strs
+
+[SF.Seq[1].Setup[1].TS.SData.Prototype]
+%FLG: AffectedItems = 4
+
+[DEF, SF.Seq[1].Setup[1]]
+%NAME = "RECOVER CAN2"
+
+[SF.Seq[1].Setup[2].TS]
+Id = "ID#:B4x4c9TQ7hGcwzAvHim4wD"
+
+[DEF, SF.Seq[1].Setup[2].TS]
+SData = "TYPE, SeqCallStepAdditions"
+
+[SF.Seq[1].Setup[2].TS.SData]
+SFPath = "Noffz.UTP.IO.seq"
+SeqName = "UTP.IO.Resource.Recover"
+Trace = "Off"
+
+[DEF, SF.Seq[1].Setup[2].TS.SData]
+ActualArgs = Arguments
+Prototype = Obj
+
+[DEF, SF.Seq[1].Setup[2].TS.SData.ActualArgs]
+ResourceName = "TYPE, SequenceArgument"
+AffectedItems = "TYPE, SequenceArgument"
+
+[SF.Seq[1].Setup[2].TS.SData.ActualArgs.ResourceName]
+UseDef = False
+Expr = "\"CAN CARD EOLB RIGHT\""
+ParamType = 2
+Flags = 0
+
+[SF.Seq[1].Setup[2].TS.SData.ActualArgs.AffectedItems]
+ParamType = 256
+
+[DEF, SF.Seq[1].Setup[2].TS.SData.Prototype]
+ResourceName = Str
+AffectedItems = Strs
+
+[SF.Seq[1].Setup[2].TS.SData.Prototype]
+%FLG: AffectedItems = 4
+
+[DEF, SF.Seq[1].Setup[2]]
+%NAME = "RECOVER CAN3"
+
+[SF.Seq[1].Setup[3].TS]
+Id = "ID#:CIx4c9TQ7hGcwzAvHim4wD"
+
+[DEF, SF.Seq[1].Setup[3].TS]
+SData = "TYPE, SeqCallStepAdditions"
+
+[SF.Seq[1].Setup[3].TS.SData]
+SFPath = "Noffz.UTP.IO.seq"
+SeqName = "UTP.IO.Resource.Recover"
+Trace = "Off"
+
+[DEF, SF.Seq[1].Setup[3].TS.SData]
+ActualArgs = Arguments
+Prototype = Obj
+
+[DEF, SF.Seq[1].Setup[3].TS.SData.ActualArgs]
+ResourceName = "TYPE, SequenceArgument"
+AffectedItems = "TYPE, SequenceArgument"
+
+[SF.Seq[1].Setup[3].TS.SData.ActualArgs.ResourceName]
+UseDef = False
+Expr = "\"CAN CARD EOLB LEFT\""
+ParamType = 2
+Flags = 0
+
+[SF.Seq[1].Setup[3].TS.SData.ActualArgs.AffectedItems]
+ParamType = 256
+
+[DEF, SF.Seq[1].Setup[3].TS.SData.Prototype]
+ResourceName = Str
+AffectedItems = Strs
+
+[SF.Seq[1].Setup[3].TS.SData.Prototype]
+%FLG: AffectedItems = 4
+
+[DEF, SF.Seq[1].Setup[3]]
+%NAME = "RECOVER CAN4"
+
+[SF.Seq[1].Setup[4].TS]
+Id = "ID#:LyzP+drB7hG309Qli0T1uC"
+Mode = "Skip"
+
+[DEF, SF.Seq[1].Setup[4].TS]
+SData = "TYPE, SeqCallStepAdditions"
+
+[SF.Seq[1].Setup[4].TS.SData]
+SFPath = "Noffz.UTP.TEF.API.seq"
+SeqName = "Model.Station.GetOperationMode"
+CustomThreadAffinity = "-1"
+Trace = "Off"
+
+[DEF, SF.Seq[1].Setup[4].TS.SData]
+ActualArgs = Arguments
+Prototype = Obj
+
+[DEF, SF.Seq[1].Setup[4].TS.SData.ActualArgs]
 OperationMode = "TYPE, SequenceArgument"
 
-[SF.Seq[1].Setup[0].TS.SData.ActualArgs.OperationMode]
+[SF.Seq[1].Setup[4].TS.SData.ActualArgs.OperationMode]
 UseDef = False
 Expr = "FileGlobals.OperationMode"
 ParamType = 2
 
-[DEF, SF.Seq[1].Setup[0].TS.SData.Prototype]
+[DEF, SF.Seq[1].Setup[4].TS.SData.Prototype]
 OperationMode = Str
 
-[SF.Seq[1].Setup[0].TS.SData.Prototype]
+[SF.Seq[1].Setup[4].TS.SData.Prototype]
 %FLG: OperationMode = 4
 
-[DEF, SF.Seq[1].Setup[0]]
+[DEF, SF.Seq[1].Setup[4]]
 %NAME = "Model.Station.GetOperationMode"
 
 [DEF, SF.Seq[1].Cleanup]
@@ -4809,7 +4971,7 @@ FailureAction = Num
 %FLG: Locals = 4194304
 %HI: Main = [14]
 %FLG: Main = 4194304
-%HI: Setup = [1]
+%HI: Setup = [5]
 %FLG: Setup = 4194304
 %FLG: Cleanup = 4194304
 %FLG: RecordResults = 4194312
@@ -5134,7 +5296,15 @@ Mode = "Skip"
 %[0] = Step
 %TYPE: %[0] = "NoffzUTP_IOResourceReset"
 %[1] = Step
-%TYPE: %[1] = "Statement"
+%TYPE: %[1] = "NoffzUTP_IOResourceDeinit"
+%[2] = Step
+%TYPE: %[2] = "NoffzUTP_IOResourceDeinit"
+%[3] = Step
+%TYPE: %[3] = "NoffzUTP_IOResourceDeinit"
+%[4] = Step
+%TYPE: %[4] = "NoffzUTP_IOResourceDeinit"
+%[5] = Step
+%TYPE: %[5] = "Statement"
 
 [SF.Seq[2].Setup[0].TS]
 Id = "ID#:DEe786zQ7hGcwzAvHim4wD"
@@ -5167,11 +5337,167 @@ ConfigFilePath = Str
 %NAME = "RESET SCU"
 
 [SF.Seq[2].Setup[1].TS]
+Id = "ID#:DTB20dTQ7hGcwzAvHim4wD"
+
+[DEF, SF.Seq[2].Setup[1].TS]
+SData = "TYPE, SeqCallStepAdditions"
+
+[SF.Seq[2].Setup[1].TS.SData]
+SFPath = "Noffz.UTP.IO.seq"
+SeqName = "UTP.IO.Resource.Deinitialize"
+CustomThreadAffinity = "-1"
+Trace = "Off"
+
+[DEF, SF.Seq[2].Setup[1].TS.SData]
+ActualArgs = Arguments
+Prototype = Obj
+
+[DEF, SF.Seq[2].Setup[1].TS.SData.ActualArgs]
+ResourceName = "TYPE, SequenceArgument"
+AffectedItems = "TYPE, SequenceArgument"
+
+[SF.Seq[2].Setup[1].TS.SData.ActualArgs.ResourceName]
+UseDef = False
+Expr = "\"CAN CARD EOLA RIGHT\""
+ParamType = 2
+Flags = 0
+
+[SF.Seq[2].Setup[1].TS.SData.ActualArgs.AffectedItems]
+ParamType = 256
+
+[DEF, SF.Seq[2].Setup[1].TS.SData.Prototype]
+ResourceName = Str
+AffectedItems = Strs
+
+[SF.Seq[2].Setup[1].TS.SData.Prototype]
+%FLG: AffectedItems = 4
+
+[DEF, SF.Seq[2].Setup[1]]
+%NAME = "DEINITIALIZE CAN1"
+
+[SF.Seq[2].Setup[2].TS]
+Id = "ID#:DjB20dTQ7hGcwzAvHim4wD"
+
+[DEF, SF.Seq[2].Setup[2].TS]
+SData = "TYPE, SeqCallStepAdditions"
+
+[SF.Seq[2].Setup[2].TS.SData]
+SFPath = "Noffz.UTP.IO.seq"
+SeqName = "UTP.IO.Resource.Deinitialize"
+CustomThreadAffinity = "-1"
+Trace = "Off"
+
+[DEF, SF.Seq[2].Setup[2].TS.SData]
+ActualArgs = Arguments
+Prototype = Obj
+
+[DEF, SF.Seq[2].Setup[2].TS.SData.ActualArgs]
+ResourceName = "TYPE, SequenceArgument"
+AffectedItems = "TYPE, SequenceArgument"
+
+[SF.Seq[2].Setup[2].TS.SData.ActualArgs.ResourceName]
+UseDef = False
+Expr = "\"CAN CARD EOLA LEFT\""
+ParamType = 2
+Flags = 0
+
+[SF.Seq[2].Setup[2].TS.SData.ActualArgs.AffectedItems]
+ParamType = 256
+
+[DEF, SF.Seq[2].Setup[2].TS.SData.Prototype]
+ResourceName = Str
+AffectedItems = Strs
+
+[SF.Seq[2].Setup[2].TS.SData.Prototype]
+%FLG: AffectedItems = 4
+
+[DEF, SF.Seq[2].Setup[2]]
+%NAME = "DEINITIALIZE CAN2"
+
+[SF.Seq[2].Setup[3].TS]
+Id = "ID#:DzB20dTQ7hGcwzAvHim4wD"
+
+[DEF, SF.Seq[2].Setup[3].TS]
+SData = "TYPE, SeqCallStepAdditions"
+
+[SF.Seq[2].Setup[3].TS.SData]
+SFPath = "Noffz.UTP.IO.seq"
+SeqName = "UTP.IO.Resource.Deinitialize"
+CustomThreadAffinity = "-1"
+Trace = "Off"
+
+[DEF, SF.Seq[2].Setup[3].TS.SData]
+ActualArgs = Arguments
+Prototype = Obj
+
+[DEF, SF.Seq[2].Setup[3].TS.SData.ActualArgs]
+ResourceName = "TYPE, SequenceArgument"
+AffectedItems = "TYPE, SequenceArgument"
+
+[SF.Seq[2].Setup[3].TS.SData.ActualArgs.ResourceName]
+UseDef = False
+Expr = "\"CAN CARD EOLB RIGHT\""
+ParamType = 2
+Flags = 0
+
+[SF.Seq[2].Setup[3].TS.SData.ActualArgs.AffectedItems]
+ParamType = 256
+
+[DEF, SF.Seq[2].Setup[3].TS.SData.Prototype]
+ResourceName = Str
+AffectedItems = Strs
+
+[SF.Seq[2].Setup[3].TS.SData.Prototype]
+%FLG: AffectedItems = 4
+
+[DEF, SF.Seq[2].Setup[3]]
+%NAME = "DEINITIALIZE CAN3"
+
+[SF.Seq[2].Setup[4].TS]
+Id = "ID#:EDB20dTQ7hGcwzAvHim4wD"
+
+[DEF, SF.Seq[2].Setup[4].TS]
+SData = "TYPE, SeqCallStepAdditions"
+
+[SF.Seq[2].Setup[4].TS.SData]
+SFPath = "Noffz.UTP.IO.seq"
+SeqName = "UTP.IO.Resource.Deinitialize"
+CustomThreadAffinity = "-1"
+Trace = "Off"
+
+[DEF, SF.Seq[2].Setup[4].TS.SData]
+ActualArgs = Arguments
+Prototype = Obj
+
+[DEF, SF.Seq[2].Setup[4].TS.SData.ActualArgs]
+ResourceName = "TYPE, SequenceArgument"
+AffectedItems = "TYPE, SequenceArgument"
+
+[SF.Seq[2].Setup[4].TS.SData.ActualArgs.ResourceName]
+UseDef = False
+Expr = "\"CAN CARD EOLB LEFT\""
+ParamType = 2
+Flags = 0
+
+[SF.Seq[2].Setup[4].TS.SData.ActualArgs.AffectedItems]
+ParamType = 256
+
+[DEF, SF.Seq[2].Setup[4].TS.SData.Prototype]
+ResourceName = Str
+AffectedItems = Strs
+
+[SF.Seq[2].Setup[4].TS.SData.Prototype]
+%FLG: AffectedItems = 4
+
+[DEF, SF.Seq[2].Setup[4]]
+%NAME = "DEINITIALIZE CAN4"
+
+[SF.Seq[2].Setup[5].TS]
 Id = "ID#:6w1gsJm+7hG3ztQli0T1uC"
 Mode = "Skip"
 PostExpr = "FileGlobals.TerminationInSequence = False,\nFileGlobals.ErrorInSequence = False"
 
-[DEF, SF.Seq[2].Setup[1]]
+[DEF, SF.Seq[2].Setup[5]]
 %NAME = "ResetTermintion and Error in Sequence to False"
 
 [DEF, SF.Seq[2].RTS]
@@ -15005,6 +15331,8 @@ NoffzUTP_TEF_Model_TestSocket_GetTestSocketName = "NoffzUTP_TEF_Model_TestSocket
 NoffzUTP_TEF_Model_Station_GetOperationMode = "NoffzUTP_TEF_Model_Station_GetOperationMode"
 NoffzUTP_IOPoolClose = "NoffzUTP_IOPoolClose"
 NoffzUTP_IOResourceReset = "NoffzUTP_IOResourceReset"
+NoffzUTP_IOResourceRecover = "NoffzUTP_IOResourceRecover"
+NoffzUTP_IOResourceDeinit = "NoffzUTP_IOResourceDeinit"
 
 [DEF, Path]
 %LOCATION = "StdTypes"
@@ -24716,6 +25044,271 @@ ReportText = Str
 Common = "TYPE, CommonResults"
 
 [NoffzUTP_IOResourceReset.Result]
+%FLG: Error = 4194304
+%INSTFLG: Error = 4194304
+%INSTOVRD: Error = 4194304
+%FLG: Status = 4194304
+%INSTFLG: Status = 4194304
+%FLG: ReportText = 4194304
+%INSTFLG: ReportText = 4194304
+%INSTOVRD: Common = 4194304
+
+[DEF, NoffzUTP_IOResourceRecover]
+%LOCATION = "StepTypes"
+Substeps = "TYPE, StepTypeSubstepsArray"
+DescriptionFormat = "TYPE, Expression"
+%FLG: DescriptionFormat = 524288
+DefaultNameFormat = "TYPE, Expression"
+%FLG: DefaultNameFormat = 524288
+Menu = "TYPE, StepTypeMenu"
+AdditionalResultsHints = Objs
+%FLG: AdditionalResultsHints = 524288
+TS = "TYPE, TEInf"
+NI_Data = "TYPE, StepTypeNIData"
+Result = Obj
+CodeTemplates = Str
+%FLG: CodeTemplates = 524288
+BlockStartTypes = Str
+%FLG: BlockStartTypes = 524288
+BlockEndTypes = Str
+%FLG: BlockEndTypes = 524288
+AppliesToBlockStructure = Bool
+%FLG: AppliesToBlockStructure = 524288
+CanEncapsulate = Bool
+%FLG: CanEncapsulate = 524288
+%ROOT_TYPE = True
+
+[NoffzUTP_IOResourceRecover]
+%INSTFLG: Substeps = 524312
+%INSTOVRD: Substeps = 655384
+DescriptionFormat = "\"%ModuleDescription\""
+%FLG: DescriptionFormat = 4194328
+%INSTFLG: DescriptionFormat = 4718616
+%INSTOVRD: DescriptionFormat = 4718616
+DefaultNameFormat = "\"Resource.Recover\""
+%FLG: DefaultNameFormat = 4194328
+%INSTFLG: DefaultNameFormat = 4718616
+%INSTOVRD: DefaultNameFormat = 4718616
+%INSTFLG: Menu = 524312
+%INSTOVRD: Menu = 524312
+%FLG: AdditionalResultsHints = 4194328
+%INSTFLG: TS = 262168
+%INSTOVRD: TS = 4456472
+%FLG: Result = 4194304
+%INSTFLG: Result = 4194304
+%FLG: CodeTemplates = 4194328
+%FLG: BlockStartTypes = 4194328
+%FLG: BlockEndTypes = 4194328
+%FLG: AppliesToBlockStructure = 4194328
+%FLG: CanEncapsulate = 4194328
+%TIMESTAMP = 1515759108
+%VERSION = "14.0.0.41"
+%TYPELASTMOD = "4.5.1.134"
+%TYPE_FLG = 2
+
+[NoffzUTP_IOResourceRecover.Menu]
+ItemName = "\"Resource.Recover\""
+Group = "UTP IO"
+
+[DEF, NoffzUTP_IOResourceRecover.AdditionalResultsHints]
+%EPTYPE = "TYPE, NI_CustomResult"
+
+[NoffzUTP_IOResourceRecover.TS]
+Icon = "Noffz\\UTP IO Resources.ico"
+%INSTFLG: SData = 2097152
+%INSTOVRD: SData = 7274521
+StatusExpr Line0001 = "(Step.Result.Status == \"Done\" && (Step.TS.SData.ThreadOpt == 0 || Step.TS.SData.ThreadOpt == 3)) ? \"Passed\" : Step.R"
+StatusExpr Line0002 = "esult.Status"
+%INSTFLG: StatusExpr = 1
+%INSTOVRD: StatusExpr = 5046297
+%FLG: Requirements = 1
+%INSTFLG: Requirements = 1
+
+[DEF, NoffzUTP_IOResourceRecover.TS]
+SData = "TYPE, SeqCallStepAdditions"
+%FLG: SData = 2097152
+Requirements = Obj
+%FLG: Requirements = 2097152
+
+[NoffzUTP_IOResourceRecover.TS.SData]
+SFPath = "Noffz.UTP.IO.seq"
+SeqName = "UTP.IO.Resource.Recover"
+Trace = "Off"
+
+[DEF, NoffzUTP_IOResourceRecover.TS.SData]
+ActualArgs = Arguments
+%FLG: ActualArgs = 2097152
+Prototype = Obj
+%FLG: Prototype = 2097152
+
+[DEF, NoffzUTP_IOResourceRecover.TS.SData.ActualArgs]
+ResourceName = "TYPE, SequenceArgument"
+AffectedItems = "TYPE, SequenceArgument"
+
+[NoffzUTP_IOResourceRecover.TS.SData.ActualArgs.ResourceName]
+UseDef = False
+ParamType = 2
+Flags = 0
+
+[NoffzUTP_IOResourceRecover.TS.SData.ActualArgs.AffectedItems]
+UseDef = False
+ParamType = 256
+
+[DEF, NoffzUTP_IOResourceRecover.TS.SData.Prototype]
+ResourceName = Str
+AffectedItems = Strs
+
+[NoffzUTP_IOResourceRecover.TS.SData.Prototype]
+%FLG: AffectedItems = 4
+
+[DEF, NoffzUTP_IOResourceRecover.TS.Requirements]
+Links = Strs
+
+[NoffzUTP_IOResourceRecover.TS.Requirements]
+%FLG: Links = 71303168
+%INSTFLG: Links = 71303168
+%INSTOVRD: Links = 72286233
+
+[DEF, NoffzUTP_IOResourceRecover.Result]
+Error = "TYPE, Error"
+Status = Str
+ReportText = Str
+Common = "TYPE, CommonResults"
+
+[NoffzUTP_IOResourceRecover.Result]
+%FLG: Error = 4194304
+%INSTFLG: Error = 4194304
+%INSTOVRD: Error = 4194304
+%FLG: Status = 4194304
+%INSTFLG: Status = 4194304
+%FLG: ReportText = 4194304
+%INSTFLG: ReportText = 4194304
+%INSTOVRD: Common = 4194304
+
+[DEF, NoffzUTP_IOResourceDeinit]
+%LOCATION = "StepTypes"
+Substeps = "TYPE, StepTypeSubstepsArray"
+DescriptionFormat = "TYPE, Expression"
+%FLG: DescriptionFormat = 524288
+DefaultNameFormat = "TYPE, Expression"
+%FLG: DefaultNameFormat = 524288
+Menu = "TYPE, StepTypeMenu"
+AdditionalResultsHints = Objs
+%FLG: AdditionalResultsHints = 524288
+TS = "TYPE, TEInf"
+NI_Data = "TYPE, StepTypeNIData"
+Result = Obj
+CodeTemplates = Str
+%FLG: CodeTemplates = 524288
+BlockStartTypes = Str
+%FLG: BlockStartTypes = 524288
+BlockEndTypes = Str
+%FLG: BlockEndTypes = 524288
+AppliesToBlockStructure = Bool
+%FLG: AppliesToBlockStructure = 524288
+CanEncapsulate = Bool
+%FLG: CanEncapsulate = 524288
+%ROOT_TYPE = True
+
+[NoffzUTP_IOResourceDeinit]
+%INSTFLG: Substeps = 524312
+%INSTOVRD: Substeps = 655384
+DescriptionFormat = "\"%ModuleDescription\""
+%FLG: DescriptionFormat = 4194328
+%INSTFLG: DescriptionFormat = 4718616
+%INSTOVRD: DescriptionFormat = 4718616
+DefaultNameFormat = "\"Resource.Deinitialize\""
+%FLG: DefaultNameFormat = 4194328
+%INSTFLG: DefaultNameFormat = 4718616
+%INSTOVRD: DefaultNameFormat = 4718616
+%INSTFLG: Menu = 524312
+%INSTOVRD: Menu = 524312
+%FLG: AdditionalResultsHints = 4194328
+%INSTFLG: TS = 262168
+%INSTOVRD: TS = 4456472
+%FLG: Result = 4194304
+%INSTFLG: Result = 4194304
+%FLG: CodeTemplates = 4194328
+%FLG: BlockStartTypes = 4194328
+%FLG: BlockEndTypes = 4194328
+%FLG: AppliesToBlockStructure = 4194328
+%FLG: CanEncapsulate = 4194328
+%TIMESTAMP = 1657199471
+%VERSION = "14.0.0.42"
+%TYPELASTMOD = "5.0.1.66"
+%TYPE_FLG = 2
+
+[NoffzUTP_IOResourceDeinit.Menu]
+ItemName = "\"Resource.Deinitialize\""
+Group = "UTP IO"
+
+[DEF, NoffzUTP_IOResourceDeinit.AdditionalResultsHints]
+%EPTYPE = "TYPE, NI_CustomResult"
+
+[NoffzUTP_IOResourceDeinit.TS]
+Icon = "Noffz\\UTP IO Resources.ico"
+%INSTFLG: SData = 2097152
+%INSTOVRD: SData = 7274521
+StatusExpr Line0001 = "(Step.Result.Status == \"Done\" && (Step.TS.SData.ThreadOpt == 0 || Step.TS.SData.ThreadOpt == 3)) ? \"Passed\" : Step.R"
+StatusExpr Line0002 = "esult.Status"
+%INSTFLG: StatusExpr = 1
+%INSTOVRD: StatusExpr = 5046297
+%FLG: Requirements = 1
+%INSTFLG: Requirements = 1
+
+[DEF, NoffzUTP_IOResourceDeinit.TS]
+SData = "TYPE, SeqCallStepAdditions"
+%FLG: SData = 2097152
+Requirements = Obj
+%FLG: Requirements = 2097152
+
+[NoffzUTP_IOResourceDeinit.TS.SData]
+SFPath = "Noffz.UTP.IO.seq"
+SeqName = "UTP.IO.Resource.Deinitialize"
+CustomThreadAffinity = "-1"
+Trace = "Off"
+
+[DEF, NoffzUTP_IOResourceDeinit.TS.SData]
+ActualArgs = Arguments
+%FLG: ActualArgs = 2097152
+Prototype = Obj
+%FLG: Prototype = 2097152
+
+[DEF, NoffzUTP_IOResourceDeinit.TS.SData.ActualArgs]
+ResourceName = "TYPE, SequenceArgument"
+AffectedItems = "TYPE, SequenceArgument"
+
+[NoffzUTP_IOResourceDeinit.TS.SData.ActualArgs.ResourceName]
+UseDef = False
+ParamType = 2
+Flags = 0
+
+[NoffzUTP_IOResourceDeinit.TS.SData.ActualArgs.AffectedItems]
+UseDef = False
+ParamType = 256
+
+[DEF, NoffzUTP_IOResourceDeinit.TS.SData.Prototype]
+ResourceName = Str
+AffectedItems = Strs
+
+[NoffzUTP_IOResourceDeinit.TS.SData.Prototype]
+%FLG: AffectedItems = 4
+
+[DEF, NoffzUTP_IOResourceDeinit.TS.Requirements]
+Links = Strs
+
+[NoffzUTP_IOResourceDeinit.TS.Requirements]
+%FLG: Links = 71303168
+%INSTFLG: Links = 71303168
+%INSTOVRD: Links = 72286233
+
+[DEF, NoffzUTP_IOResourceDeinit.Result]
+Error = "TYPE, Error"
+Status = Str
+ReportText = Str
+Common = "TYPE, CommonResults"
+
+[NoffzUTP_IOResourceDeinit.Result]
 %FLG: Error = 4194304
 %INSTFLG: Error = 4194304
 %INSTOVRD: Error = 4194304

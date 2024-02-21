@@ -1614,8 +1614,8 @@ StatusExpr = "\"\""
 %FLG: StatusExpr = 1
 
 [SF.Seq[1].Main[20].TS]
-Id = "ID#:flbrnwrQ7hGcwjAvHim4wD"
-PostExpr = "Locals.Variant = \"017375-00-AA\",\nLocals.SerialNumber = Locals.TestSocketName"
+Id = "ID#:ozCixLDQ7hGcwzAvHim4wD"
+PostExpr = "Locals.Variant = \"017163-20-AC\",\nLocals.SerialNumber = Locals.TestSocketName"
 
 [DEF, SF.Seq[1].Main[20]]
 %NAME = "ADDED FOR VARIANT"
