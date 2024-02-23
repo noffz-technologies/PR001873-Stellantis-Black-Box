@@ -1,0 +1,28 @@
+﻿DATA_BLOCK "Remote_MOSI"
+{ S7_Optimized_Access := 'FALSE' }
+VERSION : 0.1
+NON_RETAIN
+STRUCT 
+	System { S7_SetPoint := 'False'} : STRUCT
+		MOSI { S7_SetPoint := 'False'} :STRUCT
+			HomePos : Bool;
+			Lamps : Ints;
+			ProjectLanguage : Int;
+			UnitIndex : Int;
+			Spare : Array[0..3] of Int;
+		END_STRUCT;   
+	END_STRUCT;
+    Units : STRUCT
+			MOSI : STRUCT   // Ts to PLC
+					Unit_Execute : Bool;
+					Unit_Reset : Bool;
+					Unit_Target : Int;
+			END_STRUCT
+	END_STRUCT;
+END_STRUCT;
+
+
+BEGIN
+
+END_DATA_BLOCK
+
