@@ -13,8 +13,7 @@ NON_RETAIN
 				PnOk : Bool;
 				SystemMsg : String;
 				OperatingMode : Int;
-				ProjectLanguage : Int;
-				Spare : Array[0..3] of Int;
+				Spare : Array[0..4] of Int;
 			END_STRUCT;
 	    END_STRUCT;
         Units : STRUCT
