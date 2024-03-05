@@ -5,7 +5,7 @@ CompatibleProdVersion = 21.0.0.0
 Version = 962
 Type = "SequenceFile"
 Path = ""
-ProductVersionString = "2021 SP1 (21.1.0.49154)"
+ProductVersionString = "2021 (21.0.0.49156)"
 CharEncoding = "SBCS"
 
 [DEF, %OBJROOT]
@@ -67,6 +67,7 @@ AquireTesting = Obj
 NI_Flow_ForEach = StepType
 NI_Flow_For = StepType
 NoffzUTP_TEF_Model_Station_GetOperationMode = StepType
+NoffzUTP_TEF_Model_TestSocket_SetSerialNumber = StepType
 
 [DEF, SF]
 Seq = Objs
@@ -586,9 +587,9 @@ FailureAction = Num
 [SF.Seq[1]]
 %FLG: Parameters = 4456448
 %FLG: Locals = 4194304
-%HI: Main = [49]
+%HI: Main = [59]
 %FLG: Main = 4194304
-%HI: Setup = [4]
+%HI: Setup = [14]
 %FLG: Setup = 4194304
 %HI: Cleanup = [0]
 %FLG: Cleanup = 4194304
@@ -668,51 +669,71 @@ TimedOut = Bool
 %[26] = Step
 %TYPE: %[26] = "NoffzUTP_TEF_UI_TestSocket_Variant_SetValue"
 %[27] = Step
-%TYPE: %[27] = "Label"
+%TYPE: %[27] = "NoffzUTP_TEF_Model_TestSocket_SetSerialNumber"
 %[28] = Step
-%TYPE: %[28] = "NI_Flow_If"
+%TYPE: %[28] = "Label"
 %[29] = Step
-%TYPE: %[29] = "Statement"
+%TYPE: %[29] = "NI_Flow_If"
 %[30] = Step
-%TYPE: %[30] = "NI_Flow_Else"
+%TYPE: %[30] = "Statement"
 %[31] = Step
-%TYPE: %[31] = "Statement"
+%TYPE: %[31] = "NI_Flow_Else"
 %[32] = Step
-%TYPE: %[32] = "NI_Flow_End"
+%TYPE: %[32] = "Statement"
 %[33] = Step
-%TYPE: %[33] = "Label"
+%TYPE: %[33] = "NI_Flow_End"
 %[34] = Step
-%TYPE: %[34] = "NI_Flow_If"
+%TYPE: %[34] = "Label"
 %[35] = Step
-%TYPE: %[35] = "Label"
+%TYPE: %[35] = "NI_Flow_If"
 %[36] = Step
-%TYPE: %[36] = "NoffzUTP_VariantManager_ApplyVariantData"
+%TYPE: %[36] = "Label"
 %[37] = Step
-%TYPE: %[37] = "Label"
+%TYPE: %[37] = "NI_Flow_Select"
 %[38] = Step
-%TYPE: %[38] = "NoffzUTP_TEF_UI_TestSocket_ShowMessage"
+%TYPE: %[38] = "NI_Flow_Case"
 %[39] = Step
-%TYPE: %[39] = "Label"
+%TYPE: %[39] = "Statement"
 %[40] = Step
-%TYPE: %[40] = "NI_Flow_Else"
+%TYPE: %[40] = "NI_Flow_End"
 %[41] = Step
-%TYPE: %[41] = "Label"
+%TYPE: %[41] = "NI_Flow_Case"
 %[42] = Step
-%TYPE: %[42] = "NoffzUTP_TEF_UI_TestSocket_ShowMessage"
+%TYPE: %[42] = "Statement"
 %[43] = Step
-%TYPE: %[43] = "Label"
+%TYPE: %[43] = "NI_Flow_End"
 %[44] = Step
-%TYPE: %[44] = "NoffzUTP_TEF_Model_TestSocket_SkipProductSequence"
+%TYPE: %[44] = "NI_Flow_End"
 %[45] = Step
 %TYPE: %[45] = "Label"
 %[46] = Step
-%TYPE: %[46] = "NI_Flow_End"
+%TYPE: %[46] = "NoffzUTP_VariantManager_ApplyVariantData"
 %[47] = Step
 %TYPE: %[47] = "Label"
 %[48] = Step
-%TYPE: %[48] = "NI_Flow_End"
+%TYPE: %[48] = "NoffzUTP_TEF_UI_TestSocket_ShowMessage"
 %[49] = Step
 %TYPE: %[49] = "Label"
+%[50] = Step
+%TYPE: %[50] = "NI_Flow_Else"
+%[51] = Step
+%TYPE: %[51] = "Label"
+%[52] = Step
+%TYPE: %[52] = "NoffzUTP_TEF_UI_TestSocket_ShowMessage"
+%[53] = Step
+%TYPE: %[53] = "Label"
+%[54] = Step
+%TYPE: %[54] = "NoffzUTP_TEF_Model_TestSocket_SkipProductSequence"
+%[55] = Step
+%TYPE: %[55] = "Label"
+%[56] = Step
+%TYPE: %[56] = "NI_Flow_End"
+%[57] = Step
+%TYPE: %[57] = "Label"
+%[58] = Step
+%TYPE: %[58] = "NI_Flow_End"
+%[59] = Step
+%TYPE: %[59] = "Label"
 
 [SF.Seq[1].Main[0].TS]
 Id = "ID#:2TZw7mZu7hG3cNQli0T1uC"
@@ -842,7 +863,7 @@ ConnectorNumber = 3
 
 [SF.Seq[1].Main[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[0]]
 Label = "Serial Number"
-ArgVal = "'??? <Unknown Value>"
+ArgVal = "FileGlobals.DUT.Serial_Number"
 Type = 1
 WireRequirement = 1
 DisplayType = "ASCII String"
@@ -852,7 +873,7 @@ DisplayType = "ASCII String"
 
 [SF.Seq[1].Main[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[1]]
 Label = "Variant"
-ArgVal = "'??? <Unknown Value>"
+ArgVal = "FileGlobals.DUT.Variant"
 Type = 1
 WireRequirement = 1
 DisplayType = "ASCII String"
@@ -862,7 +883,7 @@ DisplayType = "ASCII String"
 
 [SF.Seq[1].Main[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[2]]
 Label = "LOADING"
-ArgVal = "'??? <Unknown Value>"
+ArgVal = "FileGlobals.DUT.LOADING"
 Type = 2
 WireRequirement = 1
 DisplayType = "Boolean"
@@ -872,7 +893,7 @@ DisplayType = "Boolean"
 
 [SF.Seq[1].Main[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[3]]
 Label = "EOLA"
-ArgVal = "'??? <Unknown Value>"
+ArgVal = "FileGlobals.DUT.EOLA"
 Type = 2
 WireRequirement = 1
 DisplayType = "Boolean"
@@ -882,7 +903,7 @@ DisplayType = "Boolean"
 
 [SF.Seq[1].Main[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[4]]
 Label = "EOLB"
-ArgVal = "'??? <Unknown Value>"
+ArgVal = "FileGlobals.DUT.EOLB"
 Type = 2
 WireRequirement = 1
 DisplayType = "Boolean"
@@ -892,7 +913,7 @@ DisplayType = "Boolean"
 
 [SF.Seq[1].Main[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[5]]
 Label = "EOLC"
-ArgVal = "'??? <Unknown Value>"
+ArgVal = "FileGlobals.DUT.EOLC"
 Type = 2
 WireRequirement = 1
 DisplayType = "Boolean"
@@ -902,7 +923,7 @@ DisplayType = "Boolean"
 
 [SF.Seq[1].Main[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[6]]
 Label = "PIN CHECK"
-ArgVal = "'??? <Unknown Value>"
+ArgVal = "FileGlobals.DUT.PIN_CHECK"
 Type = 2
 WireRequirement = 1
 DisplayType = "Boolean"
@@ -912,7 +933,7 @@ DisplayType = "Boolean"
 
 [SF.Seq[1].Main[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[7]]
 Label = "LABELING"
-ArgVal = "'??? <Unknown Value>"
+ArgVal = "FileGlobals.DUT.LABELING"
 Type = 2
 WireRequirement = 1
 DisplayType = "Boolean"
@@ -922,6 +943,7 @@ DisplayType = "Boolean"
 
 [SF.Seq[1].Main[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[8]]
 Label = "Acquire Testing"
+ArgVal = "FileGlobals.DUT.Acquire_Testing"
 Type = 3
 WireRequirement = 1
 DisplayType = "Container"
@@ -944,6 +966,7 @@ DisplayType = "Container"
 
 [SF.Seq[1].Main[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[8].ArrayClusterEls[0]]
 Label = "IdentNo"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.IdentNo"
 Type = 1
 WireRequirement = 1
 DisplayType = "ASCII String"
@@ -953,6 +976,7 @@ DisplayType = "ASCII String"
 
 [SF.Seq[1].Main[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[8].ArrayClusterEls[1]]
 Label = "Mode"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.Mode"
 Type = 0
 WireRequirement = 1
 DisplayType = "Number (DBL)"
@@ -962,6 +986,7 @@ DisplayType = "Number (DBL)"
 
 [SF.Seq[1].Main[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[8].ArrayClusterEls[2]]
 Label = "CycleTime"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.CycleTime"
 Type = 0
 WireRequirement = 1
 DisplayType = "Number (DBL)"
@@ -971,6 +996,7 @@ DisplayType = "Number (DBL)"
 
 [SF.Seq[1].Main[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[8].ArrayClusterEls[3]]
 Label = "AttributeSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.AttributeSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -981,6 +1007,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[1].Main[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[8].ArrayClusterEls[4]]
 Label = "TSNumber"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSNumber"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -991,6 +1018,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[1].Main[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[8].ArrayClusterEls[5]]
 Label = "TSDescription"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSDescription"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -1001,6 +1029,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[1].Main[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[8].ArrayClusterEls[6]]
 Label = "TSNominalValueSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSNominalValueSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -1010,6 +1039,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[1].Main[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[8].ArrayClusterEls[7]]
 Label = "TSLowerToleranceSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSLowerToleranceSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -1019,6 +1049,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[1].Main[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[8].ArrayClusterEls[8]]
 Label = "TSUpperToleranceSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSUpperToleranceSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -1028,6 +1059,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[1].Main[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[8].ArrayClusterEls[9]]
 Label = "TSUnitSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSUnitSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -1038,6 +1070,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[1].Main[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[8].ArrayClusterEls[10]]
 Label = "TSValueSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSValueSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -1047,6 +1080,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[1].Main[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[8].ArrayClusterEls[11]]
 Label = "FailureSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.FailureSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -1057,6 +1091,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[1].Main[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[8].ArrayClusterEls[12]]
 Label = "FileAttachmentSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.FileAttachmentSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -1070,6 +1105,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[1].Main[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[9]]
 Label = "Queue Priority"
+ArgVal = "FileGlobals.DUT.Queue_Priority"
 Type = 9
 WireRequirement = 1
 NumType = 15
@@ -1080,6 +1116,7 @@ DisplayType = "Enumeration (U16)"
 
 [SF.Seq[1].Main[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[10]]
 Label = "Result_NOKPrint"
+ArgVal = "FileGlobals.DUT.Result_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -1090,6 +1127,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[1].Main[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[11]]
 Label = "SetpointPrint_NOKPrint"
+ArgVal = "FileGlobals.DUT.SetpointPrint_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -1100,6 +1138,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[1].Main[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[12]]
 Label = "TX_NOKPrint"
+ArgVal = "FileGlobals.DUT.TX_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -1110,6 +1149,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[1].Main[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[13]]
 Label = "RX_NOKPrint"
+ArgVal = "FileGlobals.DUT.RX_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -1202,16 +1242,17 @@ StatusExpr = "\"\""
 %FLG: %[17] = 67108864
 %FLG: %[19] = 67108864
 %FLG: %[23] = 67108864
-%FLG: %[27] = 67108864
-%FLG: %[33] = 67108864
-%FLG: %[35] = 67108864
-%FLG: %[37] = 67108864
-%FLG: %[39] = 67108864
-%FLG: %[41] = 67108864
-%FLG: %[43] = 67108864
+%FLG: %[28] = 67108864
+%FLG: %[34] = 67108864
+%FLG: %[36] = 67108864
 %FLG: %[45] = 67108864
 %FLG: %[47] = 67108864
 %FLG: %[49] = 67108864
+%FLG: %[51] = 67108864
+%FLG: %[53] = 67108864
+%FLG: %[55] = 67108864
+%FLG: %[57] = 67108864
+%FLG: %[59] = 67108864
 
 [SF.Seq[1].Main[3].TS]
 Id = "ID#:3TZw7mZu7hG3cNQli0T1uC"
@@ -1710,300 +1751,407 @@ Color = 16777215
 %NAME = "Set Variant for Test Socket"
 
 [SF.Seq[1].Main[27].TS]
+Id = "ID#:5ZIg0gbb7hGcxjAvHim4wD"
+
+[DEF, SF.Seq[1].Main[27].TS]
+SData = "TYPE, SeqCallStepAdditions"
+
+[SF.Seq[1].Main[27].TS.SData]
+SFPath = "Noffz.UTP.TEF.API.seq"
+SeqName = "Model.TestSocket.SetSerialNumber"
+CustomThreadAffinity = "-1"
+Trace = "Off"
+
+[DEF, SF.Seq[1].Main[27].TS.SData]
+ActualArgs = Arguments
+Prototype = Obj
+
+[DEF, SF.Seq[1].Main[27].TS.SData.ActualArgs]
+TestSocket = "TYPE, SequenceArgument"
+SerialNumber = "TYPE, SequenceArgument"
+
+[SF.Seq[1].Main[27].TS.SData.ActualArgs.TestSocket]
+ParamType = 4
+ParamRepresentation = 1
+Flags = 0
+
+[SF.Seq[1].Main[27].TS.SData.ActualArgs.SerialNumber]
+UseDef = False
+Expr = "Locals.SerialNumber"
+ParamType = 2
+Flags = 0
+
+[DEF, SF.Seq[1].Main[27].TS.SData.Prototype]
+TestSocket = Num
+SerialNumber = Str
+
+[SF.Seq[1].Main[27].TS.SData.Prototype]
+TestSocket = Nan
+
+[DEF, SF.Seq[1].Main[27]]
+%NAME = "Set Seial Number for Test Socket"
+
+[SF.Seq[1].Main[28].TS]
 Id = "ID#:9zZw7mZu7hG3cNQli0T1uC"
 Icon = "ni_blank.ico"
 StatusExpr = "\"\""
 %FLG: StatusExpr = 1
 
-[SF.Seq[1].Main[28].TS]
+[SF.Seq[1].Main[29].TS]
 Id = "ID#:KAFljdvB7hG309Qli0T1uC"
 
-[SF.Seq[1].Main[28]]
+[SF.Seq[1].Main[29]]
 ConditionExpr = "FileGlobals.OperationMode == \"Production\" || FileGlobals.OperationMode == \"Dummy test\" "
 %COMMENT Line0001 = "In Production or Dummy operation mode we will check if DUT passed previous stations\nso we can skip testing if it failed"
 %COMMENT Line0002 = " one of the prevous stations"
 
-[DEF, SF.Seq[1].Main[28]]
+[DEF, SF.Seq[1].Main[29]]
 %NAME = "If"
 
-[SF.Seq[1].Main[29].TS]
+[SF.Seq[1].Main[30].TS]
 Id = "ID#:KQFljdvB7hG309Qli0T1uC"
 PostExpr Line0001 = "FileGlobals.DUT_PASSED_Previous_Stations = FileGlobals.DUT.LOADING && FileGlobals.DUT.EOLA && FileGlobals.DUT.EOLB && Fi"
 PostExpr Line0002 = "leGlobals.DUT.EOLC"
 
-[DEF, SF.Seq[1].Main[29]]
+[DEF, SF.Seq[1].Main[30]]
 %NAME = "Get Information if DUT PASSED Previous Stations"
 
-[SF.Seq[1].Main[30].TS]
+[SF.Seq[1].Main[31].TS]
 Id = "ID#:KgFljdvB7hG309Qli0T1uC"
 
-[SF.Seq[1].Main[30]]
+[SF.Seq[1].Main[31]]
 %COMMENT Line0001 = "In other modes even though DUT failed on one of the previous stations\nwe will ignore that and perform current station b"
 %COMMENT Line0002 = "y setting this variable to true\n(even though maybe it isn't)"
 
-[DEF, SF.Seq[1].Main[30]]
+[DEF, SF.Seq[1].Main[31]]
 %NAME = "Else"
 
-[SF.Seq[1].Main[31].TS]
+[SF.Seq[1].Main[32].TS]
 Id = "ID#:KwFljdvB7hG309Qli0T1uC"
 PostExpr = "FileGlobals.DUT_PASSED_Previous_Stations = True"
 
-[DEF, SF.Seq[1].Main[31]]
+[DEF, SF.Seq[1].Main[32]]
 %NAME = "Set variable DUT_PASSED_Prevous_Stations to true"
 
-[SF.Seq[1].Main[32].TS]
+[SF.Seq[1].Main[33].TS]
 Id = "ID#:LAFljdvB7hG309Qli0T1uC"
 
-[DEF, SF.Seq[1].Main[32]]
+[DEF, SF.Seq[1].Main[33]]
 %NAME = "End"
 
-[SF.Seq[1].Main[33].TS]
+[SF.Seq[1].Main[34].TS]
 Id = "ID#:+TZw7mZu7hG3cNQli0T1uC"
 Icon = "ni_blank.ico"
 StatusExpr = "\"\""
 %FLG: StatusExpr = 1
 
-[SF.Seq[1].Main[34].TS]
+[SF.Seq[1].Main[35].TS]
 Id = "ID#:+jZw7mZu7hG3cNQli0T1uC"
 
-[SF.Seq[1].Main[34]]
+[SF.Seq[1].Main[35]]
 ConditionExpr = "FileGlobals.DUT_PASSED_Previous_Stations == True"
 %COMMENT = "In case that DUT passed all previous tests"
 
-[DEF, SF.Seq[1].Main[34]]
+[DEF, SF.Seq[1].Main[35]]
 %NAME = "If"
 
-[SF.Seq[1].Main[35].TS]
+[SF.Seq[1].Main[36].TS]
 Id = "ID#:GDdw7mZu7hG3cNQli0T1uC"
 Icon = "ni_blank.ico"
 StatusExpr = "\"\""
 %FLG: StatusExpr = 1
 
-[SF.Seq[1].Main[36].TS]
-Id = "ID#:GTdw7mZu7hG3cNQli0T1uC"
-
-[DEF, SF.Seq[1].Main[36].TS]
-SData = "TYPE, SeqCallStepAdditions"
-
-[SF.Seq[1].Main[36].TS.SData]
-SFPath = "Noffz.UTP.VariantManager.API.seq"
-SeqName = "ApplyVariantData"
-CustomThreadAffinity = "-1"
-Trace = "Off"
-
-[DEF, SF.Seq[1].Main[36].TS.SData]
-ActualArgs = Arguments
-Prototype = Obj
-
-[DEF, SF.Seq[1].Main[36].TS.SData.ActualArgs]
-ProductName = "TYPE, SequenceArgument"
-VariantName = "TYPE, SequenceArgument"
-
-[SF.Seq[1].Main[36].TS.SData.ActualArgs.ProductName]
-UseDef = False
-Expr = "Locals.Product"
-ParamType = 2
-Flags = 0
-
-[SF.Seq[1].Main[36].TS.SData.ActualArgs.VariantName]
-UseDef = False
-Expr = "Locals.Variant"
-ParamType = 2
-Flags = 0
-
-[DEF, SF.Seq[1].Main[36].TS.SData.Prototype]
-ProductName = Str
-VariantName = Str
-
-[DEF, SF.Seq[1].Main[36]]
-%NAME = "Apply Variant Data"
-
 [SF.Seq[1].Main[37].TS]
-Id = "ID#:Gjdw7mZu7hG3cNQli0T1uC"
-Icon = "ni_blank.ico"
-StatusExpr = "\"\""
-%FLG: StatusExpr = 1
+Id = "ID#:f1bNUzLW7hGcxSiHuqTN1A"
+
+[SF.Seq[1].Main[37]]
+ItemExpr = "Locals.TestSocketName"
+%COMMENT = "In this case we will perform Pin Check test"
+
+[DEF, SF.Seq[1].Main[37]]
+%NAME = "Select"
 
 [SF.Seq[1].Main[38].TS]
-Id = "ID#:Gzdw7mZu7hG3cNQli0T1uC"
+Id = "ID#:gFbNUzLW7hGcxSiHuqTN1A"
 
-[DEF, SF.Seq[1].Main[38].TS]
-SData = "TYPE, SeqCallStepAdditions"
-
-[SF.Seq[1].Main[38].TS.SData]
-SFPath = "Noffz.UTP.TEF.API.seq"
-SeqName = "UI.TestSocket.ShowMessage"
-CustomThreadAffinity = "-1"
-Trace = "Off"
-
-[DEF, SF.Seq[1].Main[38].TS.SData]
-ActualArgs = Arguments
-Prototype = Obj
-
-[DEF, SF.Seq[1].Main[38].TS.SData.ActualArgs]
-TestSocket = "TYPE, SequenceArgument"
-Message = "TYPE, SequenceArgument"
-Color = "TYPE, SequenceArgument"
-FontSize = "TYPE, SequenceArgument"
-
-[SF.Seq[1].Main[38].TS.SData.ActualArgs.TestSocket]
-ParamType = 4
-ParamRepresentation = 1
-Flags = 0
-
-[SF.Seq[1].Main[38].TS.SData.ActualArgs.Message]
-UseDef = False
-Expr = "ResStr(\"UI_MESSAGES\", \"TESTING_IN_PROGRESS\")"
-ParamType = 2
-Flags = 0
-
-[SF.Seq[1].Main[38].TS.SData.ActualArgs.Color]
-ParamType = 4
-ParamRepresentation = 1
-Flags = 0
-
-[SF.Seq[1].Main[38].TS.SData.ActualArgs.FontSize]
-Expr = "40"
-ParamType = 4
-ParamRepresentation = 1
-Flags = 0
-
-[DEF, SF.Seq[1].Main[38].TS.SData.Prototype]
-TestSocket = Num
-Message = Str
-Color = Num
-FontSize = Num
-
-[SF.Seq[1].Main[38].TS.SData.Prototype]
-TestSocket = Nan
-Color = Nan
-FontSize = Nan
-
-[SF.Seq[1].Main[38].TS.SData.Prototype.Color]
-%NUMFMT = "%#x"
+[SF.Seq[1].Main[38]]
+ItemExpr = "\"PIN_CHECK_LEFT\""
 
 [DEF, SF.Seq[1].Main[38]]
-%NAME = "UI.TestSocket.ShowMessage: \"Testing in progress\""
+%NAME = "Case"
 
 [SF.Seq[1].Main[39].TS]
-Id = "ID#:HDdw7mZu7hG3cNQli0T1uC"
-Icon = "ni_blank.ico"
-StatusExpr = "\"\""
-%FLG: StatusExpr = 1
+Id = "ID#:gVbNUzLW7hGcxSiHuqTN1A"
+PostExpr = "StationGlobals.SkipPinChekcLeft = False"
+
+[DEF, SF.Seq[1].Main[39]]
+%NAME = "Dont skip Pin Check on Left Socket"
 
 [SF.Seq[1].Main[40].TS]
-Id = "ID#:HTdw7mZu7hG3cNQli0T1uC"
-
-[SF.Seq[1].Main[40]]
-%COMMENT = "In case that DUT failed one of the tests before"
+Id = "ID#:glbNUzLW7hGcxSiHuqTN1A"
 
 [DEF, SF.Seq[1].Main[40]]
-%NAME = "Else"
+%NAME = "End"
 
 [SF.Seq[1].Main[41].TS]
-Id = "ID#:Hzdw7mZu7hG3cNQli0T1uC"
-Icon = "ni_blank.ico"
-StatusExpr = "\"\""
-%FLG: StatusExpr = 1
+Id = "ID#:g1bNUzLW7hGcxSiHuqTN1A"
+
+[SF.Seq[1].Main[41]]
+ItemExpr = "\"PIN_CHECK_RIGHT\""
+
+[DEF, SF.Seq[1].Main[41]]
+%NAME = "Case"
 
 [SF.Seq[1].Main[42].TS]
-Id = "ID#:IDdw7mZu7hG3cNQli0T1uC"
-
-[DEF, SF.Seq[1].Main[42].TS]
-SData = "TYPE, SeqCallStepAdditions"
-
-[SF.Seq[1].Main[42].TS.SData]
-SFPath = "Noffz.UTP.TEF.API.seq"
-SeqName = "UI.TestSocket.ShowMessage"
-CustomThreadAffinity = "-1"
-Trace = "Off"
-
-[DEF, SF.Seq[1].Main[42].TS.SData]
-ActualArgs = Arguments
-Prototype = Obj
-
-[DEF, SF.Seq[1].Main[42].TS.SData.ActualArgs]
-TestSocket = "TYPE, SequenceArgument"
-Message = "TYPE, SequenceArgument"
-Color = "TYPE, SequenceArgument"
-FontSize = "TYPE, SequenceArgument"
-
-[SF.Seq[1].Main[42].TS.SData.ActualArgs.TestSocket]
-ParamType = 4
-ParamRepresentation = 1
-Flags = 0
-
-[SF.Seq[1].Main[42].TS.SData.ActualArgs.Message]
-UseDef = False
-Expr = "\"DUT FAILED ONE OF THE PREVIOUS TESTS - TESTING WILL BE SKIPPED\""
-ParamType = 2
-Flags = 0
-
-[SF.Seq[1].Main[42].TS.SData.ActualArgs.Color]
-ParamType = 4
-ParamRepresentation = 1
-Flags = 0
-
-[SF.Seq[1].Main[42].TS.SData.ActualArgs.FontSize]
-Expr = "40"
-ParamType = 4
-ParamRepresentation = 1
-Flags = 0
-
-[DEF, SF.Seq[1].Main[42].TS.SData.Prototype]
-TestSocket = Num
-Message = Str
-Color = Num
-FontSize = Num
-
-[SF.Seq[1].Main[42].TS.SData.Prototype]
-TestSocket = Nan
-Color = Nan
-FontSize = Nan
-
-[SF.Seq[1].Main[42].TS.SData.Prototype.Color]
-%NUMFMT = "%#x"
+Id = "ID#:hFbNUzLW7hGcxSiHuqTN1A"
+PostExpr = "StationGlobals.SkipPinChekcRight = False"
 
 [DEF, SF.Seq[1].Main[42]]
-%NAME = "Tell operator that this DUT failed one of the tests before"
+%NAME = "Dont skip Pin Check on Right Socket"
 
 [SF.Seq[1].Main[43].TS]
-Id = "ID#:ITdw7mZu7hG3cNQli0T1uC"
-Icon = "ni_blank.ico"
-StatusExpr = "\"\""
-%FLG: StatusExpr = 1
+Id = "ID#:hVbNUzLW7hGcxSiHuqTN1A"
+
+[DEF, SF.Seq[1].Main[43]]
+%NAME = "End"
 
 [SF.Seq[1].Main[44].TS]
-Id = "ID#:Ijdw7mZu7hG3cNQli0T1uC"
+Id = "ID#:hlbNUzLW7hGcxSiHuqTN1A"
 
 [DEF, SF.Seq[1].Main[44]]
-%NAME = "Model.TestSocket.SkipProductSequence"
+%NAME = "End"
 
 [SF.Seq[1].Main[45].TS]
-Id = "ID#:Izdw7mZu7hG3cNQli0T1uC"
+Id = "ID#:iVbNUzLW7hGcxSiHuqTN1A"
 Icon = "ni_blank.ico"
 StatusExpr = "\"\""
 %FLG: StatusExpr = 1
 
 [SF.Seq[1].Main[46].TS]
-Id = "ID#:JDdw7mZu7hG3cNQli0T1uC"
+Id = "ID#:GTdw7mZu7hG3cNQli0T1uC"
+
+[DEF, SF.Seq[1].Main[46].TS]
+SData = "TYPE, SeqCallStepAdditions"
+
+[SF.Seq[1].Main[46].TS.SData]
+SFPath = "Noffz.UTP.VariantManager.API.seq"
+SeqName = "ApplyVariantData"
+CustomThreadAffinity = "-1"
+Trace = "Off"
+
+[DEF, SF.Seq[1].Main[46].TS.SData]
+ActualArgs = Arguments
+Prototype = Obj
+
+[DEF, SF.Seq[1].Main[46].TS.SData.ActualArgs]
+ProductName = "TYPE, SequenceArgument"
+VariantName = "TYPE, SequenceArgument"
+
+[SF.Seq[1].Main[46].TS.SData.ActualArgs.ProductName]
+UseDef = False
+Expr = "Locals.Product"
+ParamType = 2
+Flags = 0
+
+[SF.Seq[1].Main[46].TS.SData.ActualArgs.VariantName]
+UseDef = False
+Expr = "Locals.Variant"
+ParamType = 2
+Flags = 0
+
+[DEF, SF.Seq[1].Main[46].TS.SData.Prototype]
+ProductName = Str
+VariantName = Str
 
 [DEF, SF.Seq[1].Main[46]]
-%NAME = "End"
+%NAME = "Apply Variant Data"
 
 [SF.Seq[1].Main[47].TS]
-Id = "ID#:JTdw7mZu7hG3cNQli0T1uC"
+Id = "ID#:Gjdw7mZu7hG3cNQli0T1uC"
 Icon = "ni_blank.ico"
 StatusExpr = "\"\""
 %FLG: StatusExpr = 1
 
 [SF.Seq[1].Main[48].TS]
-Id = "ID#:Jjdw7mZu7hG3cNQli0T1uC"
+Id = "ID#:Gzdw7mZu7hG3cNQli0T1uC"
+
+[DEF, SF.Seq[1].Main[48].TS]
+SData = "TYPE, SeqCallStepAdditions"
+
+[SF.Seq[1].Main[48].TS.SData]
+SFPath = "Noffz.UTP.TEF.API.seq"
+SeqName = "UI.TestSocket.ShowMessage"
+CustomThreadAffinity = "-1"
+Trace = "Off"
+
+[DEF, SF.Seq[1].Main[48].TS.SData]
+ActualArgs = Arguments
+Prototype = Obj
+
+[DEF, SF.Seq[1].Main[48].TS.SData.ActualArgs]
+TestSocket = "TYPE, SequenceArgument"
+Message = "TYPE, SequenceArgument"
+Color = "TYPE, SequenceArgument"
+FontSize = "TYPE, SequenceArgument"
+
+[SF.Seq[1].Main[48].TS.SData.ActualArgs.TestSocket]
+ParamType = 4
+ParamRepresentation = 1
+Flags = 0
+
+[SF.Seq[1].Main[48].TS.SData.ActualArgs.Message]
+UseDef = False
+Expr = "ResStr(\"UI_MESSAGES\", \"TESTING_IN_PROGRESS\")"
+ParamType = 2
+Flags = 0
+
+[SF.Seq[1].Main[48].TS.SData.ActualArgs.Color]
+ParamType = 4
+ParamRepresentation = 1
+Flags = 0
+
+[SF.Seq[1].Main[48].TS.SData.ActualArgs.FontSize]
+Expr = "40"
+ParamType = 4
+ParamRepresentation = 1
+Flags = 0
+
+[DEF, SF.Seq[1].Main[48].TS.SData.Prototype]
+TestSocket = Num
+Message = Str
+Color = Num
+FontSize = Num
+
+[SF.Seq[1].Main[48].TS.SData.Prototype]
+TestSocket = Nan
+Color = Nan
+FontSize = Nan
+
+[SF.Seq[1].Main[48].TS.SData.Prototype.Color]
+%NUMFMT = "%#x"
 
 [DEF, SF.Seq[1].Main[48]]
-%NAME = "End"
+%NAME = "UI.TestSocket.ShowMessage: \"Testing in progress\""
 
 [SF.Seq[1].Main[49].TS]
+Id = "ID#:HDdw7mZu7hG3cNQli0T1uC"
+Icon = "ni_blank.ico"
+StatusExpr = "\"\""
+%FLG: StatusExpr = 1
+
+[SF.Seq[1].Main[50].TS]
+Id = "ID#:HTdw7mZu7hG3cNQli0T1uC"
+
+[SF.Seq[1].Main[50]]
+%COMMENT = "In case that DUT failed one of the tests before"
+
+[DEF, SF.Seq[1].Main[50]]
+%NAME = "Else"
+
+[SF.Seq[1].Main[51].TS]
+Id = "ID#:Hzdw7mZu7hG3cNQli0T1uC"
+Icon = "ni_blank.ico"
+StatusExpr = "\"\""
+%FLG: StatusExpr = 1
+
+[SF.Seq[1].Main[52].TS]
+Id = "ID#:IDdw7mZu7hG3cNQli0T1uC"
+
+[DEF, SF.Seq[1].Main[52].TS]
+SData = "TYPE, SeqCallStepAdditions"
+
+[SF.Seq[1].Main[52].TS.SData]
+SFPath = "Noffz.UTP.TEF.API.seq"
+SeqName = "UI.TestSocket.ShowMessage"
+CustomThreadAffinity = "-1"
+Trace = "Off"
+
+[DEF, SF.Seq[1].Main[52].TS.SData]
+ActualArgs = Arguments
+Prototype = Obj
+
+[DEF, SF.Seq[1].Main[52].TS.SData.ActualArgs]
+TestSocket = "TYPE, SequenceArgument"
+Message = "TYPE, SequenceArgument"
+Color = "TYPE, SequenceArgument"
+FontSize = "TYPE, SequenceArgument"
+
+[SF.Seq[1].Main[52].TS.SData.ActualArgs.TestSocket]
+ParamType = 4
+ParamRepresentation = 1
+Flags = 0
+
+[SF.Seq[1].Main[52].TS.SData.ActualArgs.Message]
+UseDef = False
+Expr = "\"DUT FAILED ONE OF THE PREVIOUS TESTS - TESTING WILL BE SKIPPED\""
+ParamType = 2
+Flags = 0
+
+[SF.Seq[1].Main[52].TS.SData.ActualArgs.Color]
+ParamType = 4
+ParamRepresentation = 1
+Flags = 0
+
+[SF.Seq[1].Main[52].TS.SData.ActualArgs.FontSize]
+Expr = "40"
+ParamType = 4
+ParamRepresentation = 1
+Flags = 0
+
+[DEF, SF.Seq[1].Main[52].TS.SData.Prototype]
+TestSocket = Num
+Message = Str
+Color = Num
+FontSize = Num
+
+[SF.Seq[1].Main[52].TS.SData.Prototype]
+TestSocket = Nan
+Color = Nan
+FontSize = Nan
+
+[SF.Seq[1].Main[52].TS.SData.Prototype.Color]
+%NUMFMT = "%#x"
+
+[DEF, SF.Seq[1].Main[52]]
+%NAME = "Tell operator that this DUT failed one of the tests before"
+
+[SF.Seq[1].Main[53].TS]
+Id = "ID#:ITdw7mZu7hG3cNQli0T1uC"
+Icon = "ni_blank.ico"
+StatusExpr = "\"\""
+%FLG: StatusExpr = 1
+
+[SF.Seq[1].Main[54].TS]
+Id = "ID#:Ijdw7mZu7hG3cNQli0T1uC"
+
+[DEF, SF.Seq[1].Main[54]]
+%NAME = "Model.TestSocket.SkipProductSequence"
+
+[SF.Seq[1].Main[55].TS]
+Id = "ID#:Izdw7mZu7hG3cNQli0T1uC"
+Icon = "ni_blank.ico"
+StatusExpr = "\"\""
+%FLG: StatusExpr = 1
+
+[SF.Seq[1].Main[56].TS]
+Id = "ID#:JDdw7mZu7hG3cNQli0T1uC"
+
+[DEF, SF.Seq[1].Main[56]]
+%NAME = "End"
+
+[SF.Seq[1].Main[57].TS]
+Id = "ID#:JTdw7mZu7hG3cNQli0T1uC"
+Icon = "ni_blank.ico"
+StatusExpr = "\"\""
+%FLG: StatusExpr = 1
+
+[SF.Seq[1].Main[58].TS]
+Id = "ID#:Jjdw7mZu7hG3cNQli0T1uC"
+
+[DEF, SF.Seq[1].Main[58]]
+%NAME = "End"
+
+[SF.Seq[1].Main[59].TS]
 Id = "ID#:Jzdw7mZu7hG3cNQli0T1uC"
 Icon = "ni_blank.ico"
 StatusExpr = "\"\""
@@ -2017,9 +2165,29 @@ StatusExpr = "\"\""
 %[2] = Step
 %TYPE: %[2] = "NoffzUTP_TEF_Model_Station_GetOperationMode"
 %[3] = Step
-%TYPE: %[3] = "Statement"
+%TYPE: %[3] = "Label"
 %[4] = Step
-%TYPE: %[4] = "SequenceCall"
+%TYPE: %[4] = "NI_Flow_Select"
+%[5] = Step
+%TYPE: %[5] = "NI_Flow_Case"
+%[6] = Step
+%TYPE: %[6] = "Statement"
+%[7] = Step
+%TYPE: %[7] = "NI_Flow_End"
+%[8] = Step
+%TYPE: %[8] = "NI_Flow_Case"
+%[9] = Step
+%TYPE: %[9] = "Statement"
+%[10] = Step
+%TYPE: %[10] = "NI_Flow_End"
+%[11] = Step
+%TYPE: %[11] = "NI_Flow_End"
+%[12] = Step
+%TYPE: %[12] = "Label"
+%[13] = Step
+%TYPE: %[13] = "Statement"
+%[14] = Step
+%TYPE: %[14] = "SequenceCall"
 
 [SF.Seq[1].Setup[0].TS]
 Id = "ID#:1zZw7mZu7hG3cNQli0T1uC"
@@ -2162,35 +2330,110 @@ OperationMode = Str
 %NAME = "Model.Station.GetOperationMode"
 
 [SF.Seq[1].Setup[3].TS]
+Id = "ID#:aZXWGfTa7hGcxjAvHim4wD"
+Icon = "ni_blank.ico"
+StatusExpr = "\"\""
+%FLG: StatusExpr = 1
+
+[SF.Seq[1].Setup]
+%FLG: %[3] = 67108864
+%FLG: %[12] = 67108864
+
+[SF.Seq[1].Setup[4].TS]
+Id = "ID#:adj9BPTa7hGcxjAvHim4wD"
+
+[SF.Seq[1].Setup[4]]
+ItemExpr = "Locals.TestSocketName"
+
+[DEF, SF.Seq[1].Setup[4]]
+%NAME = "Select"
+
+[SF.Seq[1].Setup[5].TS]
+Id = "ID#:atj9BPTa7hGcxjAvHim4wD"
+
+[SF.Seq[1].Setup[5]]
+ItemExpr = "\"PIN_CHECK_LEFT\""
+
+[DEF, SF.Seq[1].Setup[5]]
+%NAME = "Case"
+
+[SF.Seq[1].Setup[6].TS]
+Id = "ID#:a9j9BPTa7hGcxjAvHim4wD"
+PostExpr = "StationGlobals.SkipPinChekcLeft = True"
+
+[DEF, SF.Seq[1].Setup[6]]
+%NAME = "Set at the beggining that Pin Check will be skipped on both sockets"
+
+[SF.Seq[1].Setup[7].TS]
+Id = "ID#:bNj9BPTa7hGcxjAvHim4wD"
+
+[DEF, SF.Seq[1].Setup[7]]
+%NAME = "End"
+
+[SF.Seq[1].Setup[8].TS]
+Id = "ID#:bdj9BPTa7hGcxjAvHim4wD"
+
+[SF.Seq[1].Setup[8]]
+ItemExpr = "\"PIN_CHECK_RIGHT\""
+
+[DEF, SF.Seq[1].Setup[8]]
+%NAME = "Case"
+
+[SF.Seq[1].Setup[9].TS]
+Id = "ID#:btj9BPTa7hGcxjAvHim4wD"
+PostExpr = "StationGlobals.SkipPinChekcRight = True"
+
+[DEF, SF.Seq[1].Setup[9]]
+%NAME = "Set at the beggining that Pin Check will be skipped on both sockets"
+
+[SF.Seq[1].Setup[10].TS]
+Id = "ID#:b9j9BPTa7hGcxjAvHim4wD"
+
+[DEF, SF.Seq[1].Setup[10]]
+%NAME = "End"
+
+[SF.Seq[1].Setup[11].TS]
+Id = "ID#:cNj9BPTa7hGcxjAvHim4wD"
+
+[DEF, SF.Seq[1].Setup[11]]
+%NAME = "End"
+
+[SF.Seq[1].Setup[12].TS]
+Id = "ID#:apXWGfTa7hGcxjAvHim4wD"
+Icon = "ni_blank.ico"
+StatusExpr = "\"\""
+%FLG: StatusExpr = 1
+
+[SF.Seq[1].Setup[13].TS]
 Id = "ID#:so4dRXi07hG3wdQli0T1uC"
 PostExpr = "FileGlobals.SequenceFinished = False"
 
-[DEF, SF.Seq[1].Setup[3]]
+[DEF, SF.Seq[1].Setup[13]]
 %NAME = "Send the signal that Parallel sequence needs to start"
 
-[SF.Seq[1].Setup[4].TS]
+[SF.Seq[1].Setup[14].TS]
 Id = "ID#:s44dRXi07hG3wdQli0T1uC"
 
-[DEF, SF.Seq[1].Setup[4].TS]
+[DEF, SF.Seq[1].Setup[14].TS]
 SData = "TYPE, SeqCallStepAdditions"
 
-[SF.Seq[1].Setup[4].TS.SData]
+[SF.Seq[1].Setup[14].TS.SData]
 SeqName = "Checking of the operating mode"
 UseCurFile = True
 ThreadOpt = 1
 
-[DEF, SF.Seq[1].Setup[4].TS.SData]
+[DEF, SF.Seq[1].Setup[14].TS.SData]
 ActualArgs = Arguments
 
-[DEF, SF.Seq[1].Setup[4].TS.SData.ActualArgs]
+[DEF, SF.Seq[1].Setup[14].TS.SData.ActualArgs]
 Msg = "TYPE, SequenceArgument"
 
-[SF.Seq[1].Setup[4].TS.SData.ActualArgs.Msg]
+[SF.Seq[1].Setup[14].TS.SData.ActualArgs.Msg]
 UseDef = False
 Expr = "\"STATION INTERFACE\""
 ParamType = 2
 
-[DEF, SF.Seq[1].Setup[4]]
+[DEF, SF.Seq[1].Setup[14]]
 %NAME = "Start Operation mode monitornig in Parallel Thread"
 
 [DEF, SF.Seq[1].Cleanup]
@@ -4321,6 +4564,7 @@ DisplayType = "Boolean"
 
 [SF.Seq[2].Main[40].TS.SData.ViCall.Parms[1].ArrayClusterEls[8]]
 Label = "Acquire Testing"
+ArgVal = "FileGlobals.DUT.Acquire_Testing"
 Type = 3
 WireRequirement = 1
 DisplayType = "Container"
@@ -4343,7 +4587,7 @@ DisplayType = "Container"
 
 [SF.Seq[2].Main[40].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[0]]
 Label = "IdentNo"
-ArgVal = "\"\""
+ArgVal = "FileGlobals.DUT.Acquire_Testing.IdentNo"
 Type = 1
 WireRequirement = 1
 DisplayType = "ASCII String"
@@ -4353,7 +4597,7 @@ DisplayType = "ASCII String"
 
 [SF.Seq[2].Main[40].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[1]]
 Label = "Mode"
-ArgVal = "0"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.Mode"
 Type = 0
 WireRequirement = 1
 DisplayType = "Number (DBL)"
@@ -4363,7 +4607,7 @@ DisplayType = "Number (DBL)"
 
 [SF.Seq[2].Main[40].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[2]]
 Label = "CycleTime"
-ArgVal = "0"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.CycleTime"
 Type = 0
 WireRequirement = 1
 DisplayType = "Number (DBL)"
@@ -4373,6 +4617,7 @@ DisplayType = "Number (DBL)"
 
 [SF.Seq[2].Main[40].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[3]]
 Label = "AttributeSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.AttributeSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4383,6 +4628,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[40].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[4]]
 Label = "TSNumber"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSNumber"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4393,6 +4639,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[40].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[5]]
 Label = "TSDescription"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSDescription"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4403,6 +4650,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[40].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[6]]
 Label = "TSNominalValueSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSNominalValueSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -4412,6 +4660,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[2].Main[40].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[7]]
 Label = "TSLowerToleranceSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSLowerToleranceSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -4421,6 +4670,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[2].Main[40].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[8]]
 Label = "TSUpperToleranceSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSUpperToleranceSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -4430,6 +4680,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[2].Main[40].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[9]]
 Label = "TSUnitSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSUnitSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4440,6 +4691,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[40].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[10]]
 Label = "TSValueSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSValueSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -4449,6 +4701,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[2].Main[40].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[11]]
 Label = "FailureSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.FailureSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4459,6 +4712,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[40].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[12]]
 Label = "FileAttachmentSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.FileAttachmentSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4472,8 +4726,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[40].TS.SData.ViCall.Parms[1].ArrayClusterEls[9]]
 Label = "Queue Priority"
-ArgVal = "0"
-ArgDisplayVal = "\"TOP\""
+ArgVal = "FileGlobals.DUT.Queue_Priority"
 Type = 9
 WireRequirement = 1
 NumType = 15
@@ -4484,6 +4737,7 @@ DisplayType = "Enumeration (U16)"
 
 [SF.Seq[2].Main[40].TS.SData.ViCall.Parms[1].ArrayClusterEls[10]]
 Label = "Result_NOKPrint"
+ArgVal = "FileGlobals.DUT.Result_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4494,6 +4748,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[40].TS.SData.ViCall.Parms[1].ArrayClusterEls[11]]
 Label = "SetpointPrint_NOKPrint"
+ArgVal = "FileGlobals.DUT.SetpointPrint_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4504,6 +4759,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[40].TS.SData.ViCall.Parms[1].ArrayClusterEls[12]]
 Label = "TX_NOKPrint"
+ArgVal = "FileGlobals.DUT.TX_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4514,6 +4770,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[40].TS.SData.ViCall.Parms[1].ArrayClusterEls[13]]
 Label = "RX_NOKPrint"
+ArgVal = "FileGlobals.DUT.RX_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4792,6 +5049,7 @@ DisplayType = "Boolean"
 
 [SF.Seq[2].Main[43].TS.SData.ViCall.Parms[1].ArrayClusterEls[8]]
 Label = "Acquire Testing"
+ArgVal = "FileGlobals.DUT.Acquire_Testing"
 Type = 3
 WireRequirement = 1
 DisplayType = "Container"
@@ -4814,7 +5072,7 @@ DisplayType = "Container"
 
 [SF.Seq[2].Main[43].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[0]]
 Label = "IdentNo"
-ArgVal = "\"\""
+ArgVal = "FileGlobals.DUT.Acquire_Testing.IdentNo"
 Type = 1
 WireRequirement = 1
 DisplayType = "ASCII String"
@@ -4824,7 +5082,7 @@ DisplayType = "ASCII String"
 
 [SF.Seq[2].Main[43].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[1]]
 Label = "Mode"
-ArgVal = "0"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.Mode"
 Type = 0
 WireRequirement = 1
 DisplayType = "Number (DBL)"
@@ -4834,7 +5092,7 @@ DisplayType = "Number (DBL)"
 
 [SF.Seq[2].Main[43].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[2]]
 Label = "CycleTime"
-ArgVal = "0"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.CycleTime"
 Type = 0
 WireRequirement = 1
 DisplayType = "Number (DBL)"
@@ -4844,6 +5102,7 @@ DisplayType = "Number (DBL)"
 
 [SF.Seq[2].Main[43].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[3]]
 Label = "AttributeSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.AttributeSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4854,6 +5113,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[43].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[4]]
 Label = "TSNumber"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSNumber"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4864,6 +5124,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[43].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[5]]
 Label = "TSDescription"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSDescription"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4874,6 +5135,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[43].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[6]]
 Label = "TSNominalValueSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSNominalValueSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -4883,6 +5145,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[2].Main[43].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[7]]
 Label = "TSLowerToleranceSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSLowerToleranceSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -4892,6 +5155,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[2].Main[43].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[8]]
 Label = "TSUpperToleranceSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSUpperToleranceSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -4901,6 +5165,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[2].Main[43].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[9]]
 Label = "TSUnitSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSUnitSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4911,6 +5176,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[43].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[10]]
 Label = "TSValueSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSValueSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -4920,6 +5186,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[2].Main[43].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[11]]
 Label = "FailureSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.FailureSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4930,6 +5197,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[43].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[12]]
 Label = "FileAttachmentSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.FileAttachmentSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4943,8 +5211,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[43].TS.SData.ViCall.Parms[1].ArrayClusterEls[9]]
 Label = "Queue Priority"
-ArgVal = "0"
-ArgDisplayVal = "\"TOP\""
+ArgVal = "FileGlobals.DUT.Queue_Priority"
 Type = 9
 WireRequirement = 1
 NumType = 15
@@ -4955,6 +5222,7 @@ DisplayType = "Enumeration (U16)"
 
 [SF.Seq[2].Main[43].TS.SData.ViCall.Parms[1].ArrayClusterEls[10]]
 Label = "Result_NOKPrint"
+ArgVal = "FileGlobals.DUT.Result_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4965,6 +5233,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[43].TS.SData.ViCall.Parms[1].ArrayClusterEls[11]]
 Label = "SetpointPrint_NOKPrint"
+ArgVal = "FileGlobals.DUT.SetpointPrint_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4975,6 +5244,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[43].TS.SData.ViCall.Parms[1].ArrayClusterEls[12]]
 Label = "TX_NOKPrint"
+ArgVal = "FileGlobals.DUT.TX_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4985,6 +5255,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[43].TS.SData.ViCall.Parms[1].ArrayClusterEls[13]]
 Label = "RX_NOKPrint"
+ArgVal = "FileGlobals.DUT.RX_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -10545,6 +10816,7 @@ AquireTesting = "AquireTesting"
 NI_Flow_ForEach = "NI_Flow_ForEach"
 NI_Flow_For = "NI_Flow_For"
 NoffzUTP_TEF_Model_Station_GetOperationMode = "NoffzUTP_TEF_Model_Station_GetOperationMode"
+NoffzUTP_TEF_Model_TestSocket_SetSerialNumber = "NoffzUTP_TEF_Model_TestSocket_SetSerialNumber"
 
 [DEF, Path]
 %LOCATION = "StdTypes"
@@ -10553,7 +10825,7 @@ NoffzUTP_TEF_Model_Station_GetOperationMode = "NoffzUTP_TEF_Model_Station_GetOpe
 [Path]
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.1.0.49154"
+%TYPELASTMOD = "21.0.0.49156"
 %MINPRODVER = "21.0.0.0"
 %TYPE_FLG = 33554436
 
@@ -10564,7 +10836,7 @@ NoffzUTP_TEF_Model_Station_GetOperationMode = "NoffzUTP_TEF_Model_Station_GetOpe
 [StepTypeSubstepsArray]
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.1.0.49154"
+%TYPELASTMOD = "21.0.0.49156"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -10578,7 +10850,7 @@ NoffzUTP_TEF_Model_Station_GetOperationMode = "NoffzUTP_TEF_Model_Station_GetOpe
 [Expression]
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.1.0.49154"
+%TYPELASTMOD = "21.0.0.49156"
 %MINPRODVER = "21.0.0.0"
 %TYPE_FLG = 33554436
 
@@ -10600,7 +10872,7 @@ ItemName = "\"\""
 SingularItemName = "\"\""
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.1.0.49154"
+%TYPELASTMOD = "21.0.0.49156"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -10616,7 +10888,7 @@ UpperBounds = Nums
 [NI_ArrayDimensions]
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.1.0.49154"
+%TYPELASTMOD = "21.0.0.49156"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -10638,7 +10910,7 @@ IsObject = True
 Representation = 1
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.1.0.49154"
+%TYPELASTMOD = "21.0.0.49156"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -10661,7 +10933,7 @@ CheckedState = 2
 IsAnyType = True
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.1.0.49154"
+%TYPELASTMOD = "21.0.0.49156"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -10802,7 +11074,7 @@ CanEditParameterAdditionalResults = True
 %INSTOVRD: AdditionalResultsHints = 5046296
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.1.0.49154"
+%TYPELASTMOD = "21.0.0.49156"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -10868,7 +11140,7 @@ ExecBreakOnEntryExpr = "False"
 Trace = "Don't Change"
 %TIMESTAMP = 1650052649
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.1.0.49154"
+%TYPELASTMOD = "21.0.0.49156"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -10881,7 +11153,7 @@ EditPanels = Strs
 [StepTypeNIData]
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.1.0.49154"
+%TYPELASTMOD = "21.0.0.49156"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -10904,7 +11176,7 @@ Occurred = Bool
 %INSTFLG: Occurred = 4194304
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.1.0.49154"
+%TYPELASTMOD = "21.0.0.49156"
 %MINPRODVER = "21.0.0.0"
 %TYPE_FLG = 33554436
 %EXTDATA = True
@@ -10994,7 +11266,7 @@ DataVersion = 1
 [CommonResults]
 %TIMESTAMP = 1465572565
 %VERSION = "3.1.0.100"
-%TYPELASTMOD = "21.1.0.49154"
+%TYPELASTMOD = "21.0.0.49156"
 %MINPRODVER = "3.1.0.0"
 %FLG = 4194304
 %TYPE_FLG = 33554432
@@ -11012,7 +11284,7 @@ Flags = 8192
 CheckedState = 1
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.1.0.49154"
+%TYPELASTMOD = "21.0.0.49156"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -11038,7 +11310,7 @@ Flags = 4
 %INSTFLG: UserData = 2097152
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.1.0.49154"
+%TYPELASTMOD = "21.0.0.49156"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -11979,7 +12251,7 @@ CodeTemplates Line0002 = "TB72_Template|DefaultHTB80_Template|Default_Template"
 %FLG: CanEncapsulate = 4194328
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.1.0.49154"
+%TYPELASTMOD = "21.0.0.49156"
 %MINPRODVER = "21.0.0.0"
 %TYPE_FLG = 33554438
 %INSTFLG = 4194304
@@ -12040,7 +12312,7 @@ Flags = 8192
 CheckedState = 1
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.1.0.49154"
+%TYPELASTMOD = "21.0.0.49156"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -12079,7 +12351,7 @@ StrSize = "1024"
 %INSTFLG: UserData = 2097152
 %TIMESTAMP = 1650052659
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.1.0.49154"
+%TYPELASTMOD = "21.0.0.49156"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -12125,7 +12397,7 @@ Type = 3
 [FlexCStepAdditions]
 %TIMESTAMP = 1650052659
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.1.0.49154"
+%TYPELASTMOD = "21.0.0.49156"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -12137,7 +12409,7 @@ Type = 3
 [NoneStepAdditions]
 %TIMESTAMP = 1650052664
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.1.0.49154"
+%TYPELASTMOD = "21.0.0.49156"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -12736,7 +13008,7 @@ Flags = 8192
 CheckedState = 1
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.1.0.49154"
+%TYPELASTMOD = "21.0.0.49156"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -12788,7 +13060,7 @@ NumType = 7
 ConnectorNumber = -1
 %TIMESTAMP = 1650052765
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.1.0.49154"
+%TYPELASTMOD = "21.0.0.49156"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -12805,7 +13077,7 @@ UniqueID = Str
 [NI_NodeProperty]
 %TIMESTAMP = 1650052765
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.1.0.49154"
+%TYPELASTMOD = "21.0.0.49156"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -12865,7 +13137,7 @@ OverrideBinaryVIChecksum = -1
 [FlexGStepAdditions]
 %TIMESTAMP = 1650052765
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.1.0.49154"
+%TYPELASTMOD = "21.0.0.49156"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -12910,7 +13182,7 @@ NumType = 7
 %INSTFLG: UserData = 2097152
 %TIMESTAMP = 1650052765
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.1.0.49154"
+%TYPELASTMOD = "21.0.0.49156"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -13142,7 +13414,7 @@ CodeTemplates Line0002 = "TB72_Template|DefaultHTB80_Template|Default_Template"
 %FLG: CanEncapsulate = 4194328
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.1.0.49154"
+%TYPELASTMOD = "21.0.0.49156"
 %MINPRODVER = "21.0.0.0"
 %TYPE_FLG = 33554438
 %INSTFLG = 4194304
@@ -14248,9 +14520,9 @@ RX_NOKPrint = Strs
 [DUT_INFO]
 Serial_Number = "0"
 Queue_Priority = 0
-%TIMESTAMP = 1706100218
-%TYPELASTMOD = "21.1.0.49154"
-%TYPE_FLG = 67108864
+%TIMESTAMP = 1707220298
+%VERSION = "0.0.0.1"
+%TYPELASTMOD = "21.0.0.49156"
 %EXTDATA = True
 
 [DUT_INFO.Serial_Number]
@@ -15633,7 +15905,7 @@ CodeTemplates Line0002 = "TB72_Template|DefaultHTB80_Template|Default_Template"
 %FLG: CanEncapsulate = 4194328
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.1.0.49154"
+%TYPELASTMOD = "21.0.0.49156"
 %MINPRODVER = "21.0.0.0"
 %TYPE_FLG = 33554438
 %INSTFLG = 4194304
@@ -17077,6 +17349,142 @@ ReportText = Str
 Common = "TYPE, CommonResults"
 
 [NoffzUTP_TEF_Model_Station_GetOperationMode.Result]
+%FLG: Error = 4194304
+%INSTFLG: Error = 4194304
+%INSTOVRD: Error = 4194304
+%FLG: Status = 4194304
+%INSTFLG: Status = 4194304
+%FLG: ReportText = 4194304
+%INSTFLG: ReportText = 4194304
+%INSTOVRD: Common = 4194304
+
+[DEF, NoffzUTP_TEF_Model_TestSocket_SetSerialNumber]
+%LOCATION = "StepTypes"
+Substeps = "TYPE, StepTypeSubstepsArray"
+DescriptionFormat = "TYPE, Expression"
+%FLG: DescriptionFormat = 524288
+DefaultNameFormat = "TYPE, Expression"
+%FLG: DefaultNameFormat = 524288
+Menu = "TYPE, StepTypeMenu"
+AdditionalResultsHints = Objs
+%FLG: AdditionalResultsHints = 524288
+TS = "TYPE, TEInf"
+NI_Data = "TYPE, StepTypeNIData"
+Result = Obj
+CodeTemplates = Str
+%FLG: CodeTemplates = 524288
+BlockStartTypes = Str
+%FLG: BlockStartTypes = 524288
+BlockEndTypes = Str
+%FLG: BlockEndTypes = 524288
+AppliesToBlockStructure = Bool
+%FLG: AppliesToBlockStructure = 524288
+CanEncapsulate = Bool
+%FLG: CanEncapsulate = 524288
+%ROOT_TYPE = True
+
+[NoffzUTP_TEF_Model_TestSocket_SetSerialNumber]
+%INSTFLG: Substeps = 524312
+%INSTOVRD: Substeps = 655384
+DescriptionFormat = "\"%ModuleDescription\""
+%FLG: DescriptionFormat = 4194328
+%INSTFLG: DescriptionFormat = 4718616
+%INSTOVRD: DescriptionFormat = 4718616
+DefaultNameFormat = "\"Model.TestSocket.SetSerialNumber\""
+%FLG: DefaultNameFormat = 4194328
+%INSTFLG: DefaultNameFormat = 4718616
+%INSTOVRD: DefaultNameFormat = 4718616
+%INSTFLG: Menu = 524312
+%INSTOVRD: Menu = 524312
+%FLG: AdditionalResultsHints = 4194328
+%INSTFLG: TS = 262168
+%INSTOVRD: TS = 4456472
+%FLG: Result = 4194304
+%INSTFLG: Result = 4194304
+%FLG: CodeTemplates = 4194328
+%FLG: BlockStartTypes = 4194328
+%FLG: BlockEndTypes = 4194328
+%FLG: AppliesToBlockStructure = 4194328
+%FLG: CanEncapsulate = 4194328
+%TIMESTAMP = 1686127339
+%VERSION = "5.0.0.8"
+%TYPELASTMOD = "5.0.1.66"
+%TYPE_FLG = 2
+
+[NoffzUTP_TEF_Model_TestSocket_SetSerialNumber.Menu]
+ItemName = "\"Set Serial Number\""
+Group = "NI_Miscellaneous"
+
+[DEF, NoffzUTP_TEF_Model_TestSocket_SetSerialNumber.AdditionalResultsHints]
+%EPTYPE = "TYPE, NI_CustomResult"
+
+[NoffzUTP_TEF_Model_TestSocket_SetSerialNumber.TS]
+Icon = "UTP TEF.ico"
+%INSTFLG: SData = 2097152
+%INSTOVRD: SData = 7274521
+ConnectionLifetime = 0
+StatusExpr Line0001 = "(Step.Result.Status == \"Done\" && (Step.TS.SData.ThreadOpt == 0 || Step.TS.SData.ThreadOpt == 3)) ? \"Passed\" : Step.R"
+StatusExpr Line0002 = "esult.Status"
+%INSTFLG: StatusExpr = 1
+%INSTOVRD: StatusExpr = 5046297
+%FLG: CanSpecifyModule = 131072
+%FLG: Requirements = 1
+%INSTFLG: Requirements = 1
+
+[DEF, NoffzUTP_TEF_Model_TestSocket_SetSerialNumber.TS]
+SData = "TYPE, SeqCallStepAdditions"
+%FLG: SData = 2097152
+Requirements = Obj
+%FLG: Requirements = 2097152
+
+[NoffzUTP_TEF_Model_TestSocket_SetSerialNumber.TS.SData]
+SFPath = "Noffz.UTP.TEF.API.seq"
+SeqName = "Model.TestSocket.SetSerialNumber"
+CustomThreadAffinity = "-1"
+Trace = "Off"
+
+[DEF, NoffzUTP_TEF_Model_TestSocket_SetSerialNumber.TS.SData]
+ActualArgs = Arguments
+%FLG: ActualArgs = 2097152
+Prototype = Obj
+%FLG: Prototype = 2097152
+
+[DEF, NoffzUTP_TEF_Model_TestSocket_SetSerialNumber.TS.SData.ActualArgs]
+TestSocket = "TYPE, SequenceArgument"
+SerialNumber = "TYPE, SequenceArgument"
+
+[NoffzUTP_TEF_Model_TestSocket_SetSerialNumber.TS.SData.ActualArgs.TestSocket]
+ParamType = 4
+ParamRepresentation = 1
+Flags = 0
+
+[NoffzUTP_TEF_Model_TestSocket_SetSerialNumber.TS.SData.ActualArgs.SerialNumber]
+UseDef = False
+ParamType = 2
+Flags = 0
+
+[DEF, NoffzUTP_TEF_Model_TestSocket_SetSerialNumber.TS.SData.Prototype]
+TestSocket = Num
+SerialNumber = Str
+
+[NoffzUTP_TEF_Model_TestSocket_SetSerialNumber.TS.SData.Prototype]
+TestSocket = Nan
+
+[DEF, NoffzUTP_TEF_Model_TestSocket_SetSerialNumber.TS.Requirements]
+Links = Strs
+
+[NoffzUTP_TEF_Model_TestSocket_SetSerialNumber.TS.Requirements]
+%FLG: Links = 71303168
+%INSTFLG: Links = 71303168
+%INSTOVRD: Links = 72286233
+
+[DEF, NoffzUTP_TEF_Model_TestSocket_SetSerialNumber.Result]
+Error = "TYPE, Error"
+Status = Str
+ReportText = Str
+Common = "TYPE, CommonResults"
+
+[NoffzUTP_TEF_Model_TestSocket_SetSerialNumber.Result]
 %FLG: Error = 4194304
 %INSTFLG: Error = 4194304
 %INSTOVRD: Error = 4194304

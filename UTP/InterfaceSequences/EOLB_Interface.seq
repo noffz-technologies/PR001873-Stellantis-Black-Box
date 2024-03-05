@@ -767,14 +767,12 @@ RIGHT_NEST_PRESS_Result = Num
 
 [SF.Seq[1].Main[0].TS]
 Id = "ID#:WIyphlpu7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[1].Main[0]]
 %NAME = "Get element from the EOLB STATION Queue"
 
 [SF.Seq[1].Main[1].TS]
 Id = "ID#:Woyphlpu7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[1].Main[1].TS]
 SData = "TYPE, FlexGStepAdditions"
@@ -1261,7 +1259,6 @@ DisplayType = "ASCII String"
 [SF.Seq[1].Main[2].TS]
 Id = "ID#:W4yphlpu7hG3cNQli0T1uC"
 Icon = "ni_blank.ico"
-Mode = "Skip"
 StatusExpr = "\"\""
 %FLG: StatusExpr = 1
 
@@ -1292,7 +1289,6 @@ StatusExpr = "\"\""
 
 [SF.Seq[1].Main[3].TS]
 Id = "ID#:XIyphlpu7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [SF.Seq[1].Main[3]]
 ConditionExpr = "Locals.TimedOut"
@@ -1304,13 +1300,11 @@ ConditionExpr = "Locals.TimedOut"
 [SF.Seq[1].Main[4].TS]
 Id = "ID#:Xoyphlpu7hG3cNQli0T1uC"
 Icon = "ni_blank.ico"
-Mode = "Skip"
 StatusExpr = "\"\""
 %FLG: StatusExpr = 1
 
 [SF.Seq[1].Main[5].TS]
 Id = "ID#:X4yphlpu7hG3cNQli0T1uC"
-Mode = "Skip"
 PostExpr = "FileGlobals.QueueEmpty = True"
 
 [DEF, SF.Seq[1].Main[5]]
@@ -1319,13 +1313,11 @@ PostExpr = "FileGlobals.QueueEmpty = True"
 [SF.Seq[1].Main[6].TS]
 Id = "ID#:YIyphlpu7hG3cNQli0T1uC"
 Icon = "ni_blank.ico"
-Mode = "Skip"
 StatusExpr = "\"\""
 %FLG: StatusExpr = 1
 
 [SF.Seq[1].Main[7].TS]
 Id = "ID#:YYyphlpu7hG3cNQli0T1uC"
-Mode = "Skip"
 PostExpr = "Locals.SerialNumber = \"\""
 
 [DEF, SF.Seq[1].Main[7]]
@@ -1333,7 +1325,6 @@ PostExpr = "Locals.SerialNumber = \"\""
 
 [SF.Seq[1].Main[8].TS]
 Id = "ID#:Yoyphlpu7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[1].Main[8].TS]
 SData = "TYPE, SeqCallStepAdditions"
@@ -1376,7 +1367,6 @@ TestSocket = Nan
 
 [SF.Seq[1].Main[9].TS]
 Id = "ID#:Y4yphlpu7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[1].Main[9].TS]
 SData = "TYPE, SeqCallStepAdditions"
@@ -1436,7 +1426,6 @@ Color = 16777215
 
 [SF.Seq[1].Main[10].TS]
 Id = "ID#:ZIyphlpu7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[1].Main[10].TS]
 SData = "TYPE, SeqCallStepAdditions"
@@ -1497,13 +1486,11 @@ Color = 16777215
 [SF.Seq[1].Main[11].TS]
 Id = "ID#:ZYyphlpu7hG3cNQli0T1uC"
 Icon = "ni_blank.ico"
-Mode = "Skip"
 StatusExpr = "\"\""
 %FLG: StatusExpr = 1
 
 [SF.Seq[1].Main[12].TS]
 Id = "ID#:I5cN12du7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[1].Main[12].TS]
 SData = "TYPE, SeqCallStepAdditions"
@@ -1566,13 +1553,11 @@ FontSize = Nan
 [SF.Seq[1].Main[13].TS]
 Id = "ID#:JJcN12du7hG3cNQli0T1uC"
 Icon = "ni_blank.ico"
-Mode = "Skip"
 StatusExpr = "\"\""
 %FLG: StatusExpr = 1
 
 [SF.Seq[1].Main[14].TS]
 Id = "ID#:aIyphlpu7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[1].Main[14]]
 %NAME = "Model.TestSocket.SkipProductSequence"
@@ -1580,13 +1565,11 @@ Mode = "Skip"
 [SF.Seq[1].Main[15].TS]
 Id = "ID#:aYyphlpu7hG3cNQli0T1uC"
 Icon = "ni_blank.ico"
-Mode = "Skip"
 StatusExpr = "\"\""
 %FLG: StatusExpr = 1
 
 [SF.Seq[1].Main[16].TS]
 Id = "ID#:aoyphlpu7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [SF.Seq[1].Main[16]]
 %COMMENT = "In this case we have DUT on this Test Socket on the EOLB STATION "
@@ -1614,15 +1597,15 @@ StatusExpr = "\"\""
 %FLG: StatusExpr = 1
 
 [SF.Seq[1].Main[20].TS]
-Id = "ID#:ozCixLDQ7hGcwzAvHim4wD"
-PostExpr = "Locals.Variant = \"017163-20-AC\",\nLocals.SerialNumber = Locals.TestSocketName"
+Id = "ID#:LK31i2TR7hGcwzAvHim4wD"
+Mode = "Skip"
+PostExpr = "Locals.Variant = \"017375-00-AA\",\nLocals.SerialNumber = Locals.TestSocketName"
 
 [DEF, SF.Seq[1].Main[20]]
 %NAME = "ADDED FOR VARIANT"
 
 [SF.Seq[1].Main[21].TS]
 Id = "ID#:b4yphlpu7hG3cNQli0T1uC"
-Mode = "Skip"
 PostExpr = "Locals.Variant = FileGlobals.DUT.Variant"
 
 [DEF, SF.Seq[1].Main[21]]
@@ -1630,7 +1613,6 @@ PostExpr = "Locals.Variant = FileGlobals.DUT.Variant"
 
 [SF.Seq[1].Main[22].TS]
 Id = "ID#:cIyphlpu7hG3cNQli0T1uC"
-Mode = "Skip"
 PostExpr = "Locals.SerialNumber = FileGlobals.DUT.Serial_Number"
 
 [DEF, SF.Seq[1].Main[22]]
@@ -1919,7 +1901,6 @@ ConditionExpr = "FileGlobals.DUT_PASSED_Previous_Stations == True"
 
 [SF.Seq[1].Main[37].TS]
 Id = "ID#:e4yphlpu7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [SF.Seq[1].Main[37]]
 ItemExpr = "Locals.TestSocketName"
@@ -1929,7 +1910,6 @@ ItemExpr = "Locals.TestSocketName"
 
 [SF.Seq[1].Main[38].TS]
 Id = "ID#:fIyphlpu7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [SF.Seq[1].Main[38]]
 ItemExpr = "\"EOLB_LEFT\""
@@ -1941,13 +1921,11 @@ ItemExpr = "\"EOLB_LEFT\""
 [SF.Seq[1].Main[39].TS]
 Id = "ID#:foyphlpu7hG3cNQli0T1uC"
 Icon = "ni_blank.ico"
-Mode = "Skip"
 StatusExpr = "\"\""
 %FLG: StatusExpr = 1
 
 [SF.Seq[1].Main[40].TS]
 Id = "ID#:hYyphlpu7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[1].Main[40].TS]
 SData = "TYPE, SeqCallStepAdditions"
@@ -1961,7 +1939,6 @@ ActualArgs = Arguments
 Prototype = Obj
 
 [DEF, SF.Seq[1].Main[40].TS.SData.ActualArgs]
-Actuator_Index = "TYPE, SequenceArgument"
 Actuator_Name = "TYPE, SequenceArgument"
 Actuator_Target = "TYPE, SequenceArgument"
 Actuator_Error = "TYPE, SequenceArgument"
@@ -1969,15 +1946,9 @@ Actuator_ErrorCode = "TYPE, SequenceArgument"
 Actuator_ErrorText = "TYPE, SequenceArgument"
 Actuator_Result = "TYPE, SequenceArgument"
 
-[SF.Seq[1].Main[40].TS.SData.ActualArgs.Actuator_Index]
-UseDef = False
-Expr = "9"
-ParamType = 4
-ParamRepresentation = 1
-
 [SF.Seq[1].Main[40].TS.SData.ActualArgs.Actuator_Name]
 UseDef = False
-Expr = "\"UNIT\""
+Expr = "\"ST3_LEFT_NEST_PRESS\""
 ParamType = 2
 
 [SF.Seq[1].Main[40].TS.SData.ActualArgs.Actuator_Target]
@@ -2009,7 +1980,6 @@ ParamType = 4
 ParamRepresentation = 1
 
 [DEF, SF.Seq[1].Main[40].TS.SData.Prototype]
-Actuator_Index = Num
 Actuator_Name = Str
 Actuator_Target = Num
 Actuator_Error = Bool
@@ -2018,7 +1988,6 @@ Actuator_ErrorText = Str
 Actuator_Result = Num
 
 [SF.Seq[1].Main[40].TS.SData.Prototype]
-%FLG: Actuator_Index = 4
 %FLG: Actuator_Name = 4
 %FLG: Actuator_Target = 4
 %FLG: Actuator_Error = 4
@@ -2032,7 +2001,6 @@ Actuator_Result = Num
 [SF.Seq[1].Main[41].TS]
 Id = "ID#:hoyphlpu7hG3cNQli0T1uC"
 PreCond = "Locals.LEFT_NEST_PRESS_Error"
-Mode = "Skip"
 
 [DEF, SF.Seq[1].Main[41].TS]
 SData = "TYPE, SeqCallStepAdditions"
@@ -2078,7 +2046,6 @@ ParamType = 2
 [SF.Seq[1].Main[42].TS]
 Id = "ID#:fkk8ZbSz7hG3wNQli0T1uC"
 PreCond = "StationGlobals.SequenceStates[RunState.TestSockets.MyIndex] == Enums.SEQUENCE_STATE.ERROR"
-Mode = "Skip"
 
 [SF.Seq[1].Main[42]]
 %COMMENT = "Skip Product Sequence in case of ERROR"
@@ -2089,7 +2056,6 @@ Mode = "Skip"
 [SF.Seq[1].Main[43].TS]
 Id = "ID#:f0k8ZbSz7hG3wNQli0T1uC"
 PreCond = "StationGlobals.SequenceStates[RunState.TestSockets.MyIndex] == Enums.SEQUENCE_STATE.ERROR"
-Mode = "Skip"
 PostExpr = "RunState.GotoCleanup = True"
 
 [DEF, SF.Seq[1].Main[43].TS]
@@ -2120,20 +2086,17 @@ Flags = 0
 [SF.Seq[1].Main[44].TS]
 Id = "ID#:h4yphlpu7hG3cNQli0T1uC"
 Icon = "ni_blank.ico"
-Mode = "Skip"
 StatusExpr = "\"\""
 %FLG: StatusExpr = 1
 
 [SF.Seq[1].Main[45].TS]
 Id = "ID#:iIyphlpu7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[1].Main[45]]
 %NAME = "End"
 
 [SF.Seq[1].Main[46].TS]
 Id = "ID#:iYyphlpu7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [SF.Seq[1].Main[46]]
 ItemExpr = "\"EOLB_RIGHT\""
@@ -2145,13 +2108,11 @@ ItemExpr = "\"EOLB_RIGHT\""
 [SF.Seq[1].Main[47].TS]
 Id = "ID#:i4yphlpu7hG3cNQli0T1uC"
 Icon = "ni_blank.ico"
-Mode = "Skip"
 StatusExpr = "\"\""
 %FLG: StatusExpr = 1
 
 [SF.Seq[1].Main[48].TS]
 Id = "ID#:koyphlpu7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[1].Main[48].TS]
 SData = "TYPE, SeqCallStepAdditions"
@@ -2165,7 +2126,6 @@ ActualArgs = Arguments
 Prototype = Obj
 
 [DEF, SF.Seq[1].Main[48].TS.SData.ActualArgs]
-Actuator_Index = "TYPE, SequenceArgument"
 Actuator_Name = "TYPE, SequenceArgument"
 Actuator_Target = "TYPE, SequenceArgument"
 Actuator_Error = "TYPE, SequenceArgument"
@@ -2173,15 +2133,9 @@ Actuator_ErrorCode = "TYPE, SequenceArgument"
 Actuator_ErrorText = "TYPE, SequenceArgument"
 Actuator_Result = "TYPE, SequenceArgument"
 
-[SF.Seq[1].Main[48].TS.SData.ActualArgs.Actuator_Index]
-UseDef = False
-Expr = "10"
-ParamType = 4
-ParamRepresentation = 1
-
 [SF.Seq[1].Main[48].TS.SData.ActualArgs.Actuator_Name]
 UseDef = False
-Expr = "\"UNIT\""
+Expr = "\"ST3_RIGHT_NEST_PRESS\""
 ParamType = 2
 
 [SF.Seq[1].Main[48].TS.SData.ActualArgs.Actuator_Target]
@@ -2213,7 +2167,6 @@ ParamType = 4
 ParamRepresentation = 1
 
 [DEF, SF.Seq[1].Main[48].TS.SData.Prototype]
-Actuator_Index = Num
 Actuator_Name = Str
 Actuator_Target = Num
 Actuator_Error = Bool
@@ -2222,7 +2175,6 @@ Actuator_ErrorText = Str
 Actuator_Result = Num
 
 [SF.Seq[1].Main[48].TS.SData.Prototype]
-%FLG: Actuator_Index = 4
 %FLG: Actuator_Name = 4
 %FLG: Actuator_Target = 4
 %FLG: Actuator_Error = 4
@@ -2236,7 +2188,6 @@ Actuator_Result = Num
 [SF.Seq[1].Main[49].TS]
 Id = "ID#:k4yphlpu7hG3cNQli0T1uC"
 PreCond = "Locals.RIGHT_NEST_PRESS_Error"
-Mode = "Skip"
 
 [DEF, SF.Seq[1].Main[49].TS]
 SData = "TYPE, SeqCallStepAdditions"
@@ -2282,7 +2233,6 @@ ParamType = 2
 [SF.Seq[1].Main[50].TS]
 Id = "ID#:kkQ07LSz7hG3wNQli0T1uC"
 PreCond = "StationGlobals.SequenceStates[RunState.TestSockets.MyIndex] == Enums.SEQUENCE_STATE.ERROR"
-Mode = "Skip"
 
 [SF.Seq[1].Main[50]]
 %COMMENT = "Skip Product Sequence in case of ERROR"
@@ -2293,7 +2243,6 @@ Mode = "Skip"
 [SF.Seq[1].Main[51].TS]
 Id = "ID#:k0Q07LSz7hG3wNQli0T1uC"
 PreCond = "StationGlobals.SequenceStates[RunState.TestSockets.MyIndex] == Enums.SEQUENCE_STATE.ERROR"
-Mode = "Skip"
 PostExpr = "RunState.GotoCleanup = True"
 
 [DEF, SF.Seq[1].Main[51].TS]
@@ -2324,20 +2273,17 @@ Flags = 0
 [SF.Seq[1].Main[52].TS]
 Id = "ID#:lIyphlpu7hG3cNQli0T1uC"
 Icon = "ni_blank.ico"
-Mode = "Skip"
 StatusExpr = "\"\""
 %FLG: StatusExpr = 1
 
 [SF.Seq[1].Main[53].TS]
 Id = "ID#:lYyphlpu7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[1].Main[53]]
 %NAME = "End"
 
 [SF.Seq[1].Main[54].TS]
 Id = "ID#:loyphlpu7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[1].Main[54]]
 %NAME = "End"
@@ -2568,7 +2514,6 @@ StatusExpr = "\"\""
 
 [SF.Seq[1].Main[68].TS]
 Id = "ID#:pYyphlpu7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[1].Main[68]]
 %NAME = "End"
@@ -2733,7 +2678,6 @@ OperationMode = Str
 
 [SF.Seq[1].Setup[3].TS]
 Id = "ID#:/AO88He07hG3wdQli0T1uC"
-Mode = "Skip"
 PostExpr = "FileGlobals.SequenceFinished = False"
 
 [DEF, SF.Seq[1].Setup[3]]
@@ -2741,7 +2685,6 @@ PostExpr = "FileGlobals.SequenceFinished = False"
 
 [SF.Seq[1].Setup[4].TS]
 Id = "ID#:/QO88He07hG3wdQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[1].Setup[4].TS]
 SData = "TYPE, SeqCallStepAdditions"
@@ -3037,7 +2980,6 @@ RIGHT_NEST_PRESS_Result = Num
 
 [SF.Seq[2].Main[0].TS]
 Id = "ID#:lJRodrWz7hG3wNQli0T1uC"
-Mode = "Skip"
 
 [SF.Seq[2].Main[0]]
 ConditionExpr = "StationGlobals.SequenceStates[RunState.TestSockets.MyIndex] != Enums.SEQUENCE_STATE.ERROR"
@@ -3048,7 +2990,6 @@ ConditionExpr = "StationGlobals.SequenceStates[RunState.TestSockets.MyIndex] != 
 
 [SF.Seq[2].Main[1].TS]
 Id = "ID#:srn6Z11u7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [SF.Seq[2].Main[1]]
 ConditionExpr = "FileGlobals.QueueEmpty == False"
@@ -3059,7 +3000,6 @@ ConditionExpr = "FileGlobals.QueueEmpty == False"
 
 [SF.Seq[2].Main[2].TS]
 Id = "ID#:tbn6Z11u7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [SF.Seq[2].Main[2]]
 ConditionExpr = "FileGlobals.DUT_PASSED_Previous_Stations == True"
@@ -3070,7 +3010,6 @@ ConditionExpr = "FileGlobals.DUT_PASSED_Previous_Stations == True"
 
 [SF.Seq[2].Main[3].TS]
 Id = "ID#:Zt1Q68DB7hG309Qli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[3].TS]
 SData = "TYPE, SeqCallStepAdditions"
@@ -3132,7 +3071,6 @@ ParamType = 256
 
 [SF.Seq[2].Main[4].TS]
 Id = "ID#:Z91Q68DB7hG309Qli0T1uC"
-Mode = "Skip"
 
 [SF.Seq[2].Main[4]]
 ConditionExpr = "FileGlobals.OperationMode == \"Production\""
@@ -3143,7 +3081,6 @@ ConditionExpr = "FileGlobals.OperationMode == \"Production\""
 
 [SF.Seq[2].Main[5].TS]
 Id = "ID#:aN1Q68DB7hG309Qli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[5].TS]
 SData = "TYPE, SeqCallStepAdditions"
@@ -3216,7 +3153,6 @@ FontSize = Nan
 
 [SF.Seq[2].Main[6].TS]
 Id = "ID#:ad1Q68DB7hG309Qli0T1uC"
-Mode = "Skip"
 
 [SF.Seq[2].Main[6]]
 %COMMENT = "For evry other mode"
@@ -3226,7 +3162,6 @@ Mode = "Skip"
 
 [SF.Seq[2].Main[7].TS]
 Id = "ID#:at1Q68DB7hG309Qli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[7].TS]
 SData = "TYPE, SeqCallStepAdditions"
@@ -3299,14 +3234,12 @@ FontSize = Nan
 
 [SF.Seq[2].Main[8].TS]
 Id = "ID#:a91Q68DB7hG309Qli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[8]]
 %NAME = "End"
 
 [SF.Seq[2].Main[9].TS]
 Id = "ID#:ubn6Z11u7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[9].TS]
 SData = "TYPE, SeqCallStepAdditions"
@@ -3348,7 +3281,6 @@ TestSocket = Nan
 
 [SF.Seq[2].Main[10].TS]
 Id = "ID#:urn6Z11u7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[10].TS]
 SData = "TYPE, SeqCallStepAdditions"
@@ -3410,7 +3342,6 @@ FontSize = Nan
 [SF.Seq[2].Main[11].TS]
 Id = "ID#:fuahpF607hG3wdQli0T1uC"
 Icon = "ni_blank.ico"
-Mode = "Skip"
 StatusExpr = "\"\""
 %FLG: StatusExpr = 1
 
@@ -3424,7 +3355,6 @@ StatusExpr = "\"\""
 
 [SF.Seq[2].Main[12].TS]
 Id = "ID#:f+ahpF607hG3wdQli0T1uC"
-Mode = "Skip"
 
 [SF.Seq[2].Main[12]]
 ConditionExpr = "Parameters.UUTStatus == \"Passed\" || Parameters.UUTStatus== \"Failed\" || Parameters.UUTStatus== \"Error\""
@@ -3436,20 +3366,17 @@ ConditionExpr = "Parameters.UUTStatus == \"Passed\" || Parameters.UUTStatus== \"
 [SF.Seq[2].Main[13].TS]
 Id = "ID#:ndWdiGK07hG3wdQli0T1uC"
 Icon = "ni_blank.ico"
-Mode = "Skip"
 StatusExpr = "\"\""
 %FLG: StatusExpr = 1
 
 [SF.Seq[2].Main[14].TS]
 Id = "ID#:yFV3p2i07hG3wdQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[14]]
 %NAME = "In all three cases we want to disconnect NEST PRESS from DUT"
 
 [SF.Seq[2].Main[15].TS]
 Id = "ID#:vrn6Z11u7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [SF.Seq[2].Main[15]]
 ItemExpr = "Locals.TestSocketName"
@@ -3459,7 +3386,6 @@ ItemExpr = "Locals.TestSocketName"
 
 [SF.Seq[2].Main[16].TS]
 Id = "ID#:v7n6Z11u7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [SF.Seq[2].Main[16]]
 ItemExpr = "\"EOLB_LEFT\""
@@ -3469,7 +3395,6 @@ ItemExpr = "\"EOLB_LEFT\""
 
 [SF.Seq[2].Main[17].TS]
 Id = "ID#:wLn6Z11u7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[17].TS]
 SData = "TYPE, SeqCallStepAdditions"
@@ -3483,7 +3408,6 @@ ActualArgs = Arguments
 Prototype = Obj
 
 [DEF, SF.Seq[2].Main[17].TS.SData.ActualArgs]
-Actuator_Index = "TYPE, SequenceArgument"
 Actuator_Name = "TYPE, SequenceArgument"
 Actuator_Target = "TYPE, SequenceArgument"
 Actuator_Error = "TYPE, SequenceArgument"
@@ -3491,15 +3415,9 @@ Actuator_ErrorCode = "TYPE, SequenceArgument"
 Actuator_ErrorText = "TYPE, SequenceArgument"
 Actuator_Result = "TYPE, SequenceArgument"
 
-[SF.Seq[2].Main[17].TS.SData.ActualArgs.Actuator_Index]
-UseDef = False
-Expr = "9"
-ParamType = 4
-ParamRepresentation = 1
-
 [SF.Seq[2].Main[17].TS.SData.ActualArgs.Actuator_Name]
 UseDef = False
-Expr = "\"UNIT\""
+Expr = "\"ST3_LEFT_NEST_PRESS\""
 ParamType = 2
 
 [SF.Seq[2].Main[17].TS.SData.ActualArgs.Actuator_Target]
@@ -3531,7 +3449,6 @@ ParamType = 4
 ParamRepresentation = 1
 
 [DEF, SF.Seq[2].Main[17].TS.SData.Prototype]
-Actuator_Index = Num
 Actuator_Name = Str
 Actuator_Target = Num
 Actuator_Error = Bool
@@ -3540,7 +3457,6 @@ Actuator_ErrorText = Str
 Actuator_Result = Num
 
 [SF.Seq[2].Main[17].TS.SData.Prototype]
-%FLG: Actuator_Index = 4
 %FLG: Actuator_Name = 4
 %FLG: Actuator_Target = 4
 %FLG: Actuator_Error = 4
@@ -3554,7 +3470,6 @@ Actuator_Result = Num
 [SF.Seq[2].Main[18].TS]
 Id = "ID#:wbn6Z11u7hG3cNQli0T1uC"
 PreCond = "Locals.LEFT_NEST_PRESS_Error"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[18].TS]
 SData = "TYPE, SeqCallStepAdditions"
@@ -3600,7 +3515,6 @@ ParamType = 2
 [SF.Seq[2].Main[19].TS]
 Id = "ID#:bPA8s7Wz7hG3wNQli0T1uC"
 PreCond = "StationGlobals.SequenceStates[RunState.TestSockets.MyIndex] == Enums.SEQUENCE_STATE.ERROR"
-Mode = "Skip"
 PostExpr = "RunState.GotoCleanup = True"
 
 [DEF, SF.Seq[2].Main[19].TS]
@@ -3630,14 +3544,12 @@ Flags = 0
 
 [SF.Seq[2].Main[20].TS]
 Id = "ID#:w7n6Z11u7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[20]]
 %NAME = "End"
 
 [SF.Seq[2].Main[21].TS]
 Id = "ID#:xLn6Z11u7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [SF.Seq[2].Main[21]]
 ItemExpr = "\"EOLB_RIGHT\""
@@ -3647,7 +3559,6 @@ ItemExpr = "\"EOLB_RIGHT\""
 
 [SF.Seq[2].Main[22].TS]
 Id = "ID#:xbn6Z11u7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[22].TS]
 SData = "TYPE, SeqCallStepAdditions"
@@ -3661,7 +3572,6 @@ ActualArgs = Arguments
 Prototype = Obj
 
 [DEF, SF.Seq[2].Main[22].TS.SData.ActualArgs]
-Actuator_Index = "TYPE, SequenceArgument"
 Actuator_Name = "TYPE, SequenceArgument"
 Actuator_Target = "TYPE, SequenceArgument"
 Actuator_Error = "TYPE, SequenceArgument"
@@ -3669,15 +3579,9 @@ Actuator_ErrorCode = "TYPE, SequenceArgument"
 Actuator_ErrorText = "TYPE, SequenceArgument"
 Actuator_Result = "TYPE, SequenceArgument"
 
-[SF.Seq[2].Main[22].TS.SData.ActualArgs.Actuator_Index]
-UseDef = False
-Expr = "10"
-ParamType = 4
-ParamRepresentation = 1
-
 [SF.Seq[2].Main[22].TS.SData.ActualArgs.Actuator_Name]
 UseDef = False
-Expr = "\"UNIT\""
+Expr = "\"ST3_RIGHT_NEST_PRESS\""
 ParamType = 2
 
 [SF.Seq[2].Main[22].TS.SData.ActualArgs.Actuator_Target]
@@ -3709,7 +3613,6 @@ ParamType = 4
 ParamRepresentation = 1
 
 [DEF, SF.Seq[2].Main[22].TS.SData.Prototype]
-Actuator_Index = Num
 Actuator_Name = Str
 Actuator_Target = Num
 Actuator_Error = Bool
@@ -3718,7 +3621,6 @@ Actuator_ErrorText = Str
 Actuator_Result = Num
 
 [SF.Seq[2].Main[22].TS.SData.Prototype]
-%FLG: Actuator_Index = 4
 %FLG: Actuator_Name = 4
 %FLG: Actuator_Target = 4
 %FLG: Actuator_Error = 4
@@ -3732,7 +3634,6 @@ Actuator_Result = Num
 [SF.Seq[2].Main[23].TS]
 Id = "ID#:xrn6Z11u7hG3cNQli0T1uC"
 PreCond = "Locals.RIGHT_NEST_PRESS_Error"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[23].TS]
 SData = "TYPE, SeqCallStepAdditions"
@@ -3778,7 +3679,6 @@ ParamType = 2
 [SF.Seq[2].Main[24].TS]
 Id = "ID#:bfA8s7Wz7hG3wNQli0T1uC"
 PreCond = "StationGlobals.SequenceStates[RunState.TestSockets.MyIndex] == Enums.SEQUENCE_STATE.ERROR"
-Mode = "Skip"
 PostExpr = "RunState.GotoCleanup = True"
 
 [DEF, SF.Seq[2].Main[24].TS]
@@ -3808,14 +3708,12 @@ Flags = 0
 
 [SF.Seq[2].Main[25].TS]
 Id = "ID#:yLn6Z11u7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[25]]
 %NAME = "End"
 
 [SF.Seq[2].Main[26].TS]
 Id = "ID#:ybn6Z11u7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[26]]
 %NAME = "End"
@@ -3823,13 +3721,11 @@ Mode = "Skip"
 [SF.Seq[2].Main[27].TS]
 Id = "ID#:LDbBXma07hG3wdQli0T1uC"
 Icon = "ni_blank.ico"
-Mode = "Skip"
 StatusExpr = "\"\""
 %FLG: StatusExpr = 1
 
 [SF.Seq[2].Main[28].TS]
 Id = "ID#:TGUW22S07hG3wdQli0T1uC"
-Mode = "Skip"
 
 [SF.Seq[2].Main[28]]
 ConditionExpr = "Parameters.UUTStatus== \"Error\""
@@ -3840,7 +3736,6 @@ ConditionExpr = "Parameters.UUTStatus== \"Error\""
 
 [SF.Seq[2].Main[29].TS]
 Id = "ID#:UkZ/R2W07hG3wdQli0T1uC"
-Mode = "Skip"
 PostExpr = "StationGlobals.SequenceStates[RunState.TestSockets.MyIndex] = Enums.SEQUENCE_STATE.ERROR"
 
 [SF.Seq[2].Main[29]]
@@ -3851,7 +3746,6 @@ PostExpr = "StationGlobals.SequenceStates[RunState.TestSockets.MyIndex] = Enums.
 
 [SF.Seq[2].Main[30].TS]
 Id = "ID#:kxc2Zb+67hG3ytQli0T1uC"
-Mode = "Skip"
 PostExpr Line0001 = "StationGlobals.SequenceErrorDescriptions[RunState.TestSockets.MyIndex] = #NoValidation(Parameters.MainSequenceResult.Err"
 PostExpr Line0002 = "or.Msg)\n"
 
@@ -3860,7 +3754,6 @@ PostExpr Line0002 = "or.Msg)\n"
 
 [SF.Seq[2].Main[31].TS]
 Id = "ID#:lBc2Zb+67hG3ytQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[31].TS]
 SData = "TYPE, SeqCallStepAdditions"
@@ -3995,7 +3888,6 @@ ShowOkButton = True
 
 [SF.Seq[2].Main[32].TS]
 Id = "ID#:0P2Gbmi07hG3wdQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[32].TS]
 SData = "TYPE, SeqCallStepAdditions"
@@ -4024,7 +3916,6 @@ Flags = 0
 
 [SF.Seq[2].Main[33].TS]
 Id = "ID#:P3mt7WS07hG3wdQli0T1uC"
-Mode = "Skip"
 
 [SF.Seq[2].Main[33]]
 %COMMENT = "In other case we will update staticstics but only at the end (Because of potentional retest)"
@@ -4034,7 +3925,6 @@ Mode = "Skip"
 
 [SF.Seq[2].Main[34].TS]
 Id = "ID#:u7n6Z11u7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[34].TS]
 SData = "TYPE, SeqCallStepAdditions"
@@ -4082,7 +3972,6 @@ TestSocket = Nan
 
 [SF.Seq[2].Main[35].TS]
 Id = "ID#:vLn6Z11u7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[35].TS]
 SData = "TYPE, SeqCallStepAdditions"
@@ -4114,7 +4003,6 @@ UUTStatus = Str
 
 [SF.Seq[2].Main[36].TS]
 Id = "ID#:44szkmi07hG3wdQli0T1uC"
-Mode = "Skip"
 PostExpr = "FileGlobals.DUT.Queue_Priority = Enums.DUT_INFO_Queue_Priority.BOTTOM"
 
 [SF.Seq[2].Main[36]]
@@ -4125,7 +4013,6 @@ PostExpr = "FileGlobals.DUT.Queue_Priority = Enums.DUT_INFO_Queue_Priority.BOTTO
 
 [SF.Seq[2].Main[37].TS]
 Id = "ID#:JVhhcG207hG3wdQli0T1uC"
-Mode = "Skip"
 PostExpr = "FileGlobals.DUT.EOLB = Parameters.UUTStatus == \"Passed\"? True  : False"
 
 [DEF, SF.Seq[2].Main[37]]
@@ -4133,7 +4020,6 @@ PostExpr = "FileGlobals.DUT.EOLB = Parameters.UUTStatus == \"Passed\"? True  : F
 
 [SF.Seq[2].Main[38].TS]
 Id = "ID#:7yZjLsLB7hG309Qli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[38].TS]
 SData = "TYPE, SeqCallStepAdditions"
@@ -4183,7 +4069,6 @@ ParamType = 256
 
 [SF.Seq[2].Main[39].TS]
 Id = "ID#:3glFmGi07hG3wdQli0T1uC"
-Mode = "Skip"
 
 [SF.Seq[2].Main[39]]
 ItemExpr = "Locals.TestSocketName"
@@ -4193,7 +4078,6 @@ ItemExpr = "Locals.TestSocketName"
 
 [SF.Seq[2].Main[40].TS]
 Id = "ID#:3wlFmGi07hG3wdQli0T1uC"
-Mode = "Skip"
 
 [SF.Seq[2].Main[40]]
 ItemExpr = "\"EOLB_LEFT\""
@@ -4203,7 +4087,6 @@ ItemExpr = "\"EOLB_LEFT\""
 
 [SF.Seq[2].Main[41].TS]
 Id = "ID#:4AlFmGi07hG3wdQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[41].TS]
 SData = "TYPE, FlexGStepAdditions"
@@ -4339,6 +4222,7 @@ DisplayType = "Boolean"
 
 [SF.Seq[2].Main[41].TS.SData.ViCall.Parms[1].ArrayClusterEls[8]]
 Label = "Acquire Testing"
+ArgVal = "FileGlobals.DUT.Acquire_Testing"
 Type = 3
 WireRequirement = 1
 DisplayType = "Container"
@@ -4361,7 +4245,7 @@ DisplayType = "Container"
 
 [SF.Seq[2].Main[41].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[0]]
 Label = "IdentNo"
-ArgVal = "\"\""
+ArgVal = "FileGlobals.DUT.Acquire_Testing.IdentNo"
 Type = 1
 WireRequirement = 1
 DisplayType = "ASCII String"
@@ -4371,7 +4255,7 @@ DisplayType = "ASCII String"
 
 [SF.Seq[2].Main[41].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[1]]
 Label = "Mode"
-ArgVal = "0"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.Mode"
 Type = 0
 WireRequirement = 1
 DisplayType = "Number (DBL)"
@@ -4381,7 +4265,7 @@ DisplayType = "Number (DBL)"
 
 [SF.Seq[2].Main[41].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[2]]
 Label = "CycleTime"
-ArgVal = "0"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.CycleTime"
 Type = 0
 WireRequirement = 1
 DisplayType = "Number (DBL)"
@@ -4391,6 +4275,7 @@ DisplayType = "Number (DBL)"
 
 [SF.Seq[2].Main[41].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[3]]
 Label = "AttributeSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.AttributeSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4401,6 +4286,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[41].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[4]]
 Label = "TSNumber"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSNumber"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4411,6 +4297,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[41].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[5]]
 Label = "TSDescription"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSDescription"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4421,6 +4308,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[41].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[6]]
 Label = "TSNominalValueSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSNominalValueSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -4430,6 +4318,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[2].Main[41].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[7]]
 Label = "TSLowerToleranceSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSLowerToleranceSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -4439,6 +4328,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[2].Main[41].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[8]]
 Label = "TSUpperToleranceSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSUpperToleranceSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -4448,6 +4338,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[2].Main[41].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[9]]
 Label = "TSUnitSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSUnitSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4458,6 +4349,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[41].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[10]]
 Label = "TSValueSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSValueSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -4467,6 +4359,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[2].Main[41].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[11]]
 Label = "FailureSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.FailureSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4477,6 +4370,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[41].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[12]]
 Label = "FileAttachmentSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.FileAttachmentSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4490,8 +4384,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[41].TS.SData.ViCall.Parms[1].ArrayClusterEls[9]]
 Label = "Queue Priority"
-ArgVal = "0"
-ArgDisplayVal = "\"TOP\""
+ArgVal = "FileGlobals.DUT.Queue_Priority"
 Type = 9
 WireRequirement = 1
 NumType = 15
@@ -4502,6 +4395,7 @@ DisplayType = "Enumeration (U16)"
 
 [SF.Seq[2].Main[41].TS.SData.ViCall.Parms[1].ArrayClusterEls[10]]
 Label = "Result_NOKPrint"
+ArgVal = "FileGlobals.DUT.Result_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4512,6 +4406,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[41].TS.SData.ViCall.Parms[1].ArrayClusterEls[11]]
 Label = "SetpointPrint_NOKPrint"
+ArgVal = "FileGlobals.DUT.SetpointPrint_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4522,6 +4417,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[41].TS.SData.ViCall.Parms[1].ArrayClusterEls[12]]
 Label = "TX_NOKPrint"
+ArgVal = "FileGlobals.DUT.TX_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4532,6 +4428,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[41].TS.SData.ViCall.Parms[1].ArrayClusterEls[13]]
 Label = "RX_NOKPrint"
+ArgVal = "FileGlobals.DUT.RX_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4660,14 +4557,12 @@ DisplayType = "ASCII String"
 
 [SF.Seq[2].Main[42].TS]
 Id = "ID#:4QlFmGi07hG3wdQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[42]]
 %NAME = "End"
 
 [SF.Seq[2].Main[43].TS]
 Id = "ID#:4glFmGi07hG3wdQli0T1uC"
-Mode = "Skip"
 
 [SF.Seq[2].Main[43]]
 ItemExpr = "\"EOLB_RIGHT\""
@@ -4677,7 +4572,6 @@ ItemExpr = "\"EOLB_RIGHT\""
 
 [SF.Seq[2].Main[44].TS]
 Id = "ID#:4wlFmGi07hG3wdQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[44].TS]
 SData = "TYPE, FlexGStepAdditions"
@@ -4813,6 +4707,7 @@ DisplayType = "Boolean"
 
 [SF.Seq[2].Main[44].TS.SData.ViCall.Parms[1].ArrayClusterEls[8]]
 Label = "Acquire Testing"
+ArgVal = "FileGlobals.DUT.Acquire_Testing"
 Type = 3
 WireRequirement = 1
 DisplayType = "Container"
@@ -4835,7 +4730,7 @@ DisplayType = "Container"
 
 [SF.Seq[2].Main[44].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[0]]
 Label = "IdentNo"
-ArgVal = "\"\""
+ArgVal = "FileGlobals.DUT.Acquire_Testing.IdentNo"
 Type = 1
 WireRequirement = 1
 DisplayType = "ASCII String"
@@ -4845,7 +4740,7 @@ DisplayType = "ASCII String"
 
 [SF.Seq[2].Main[44].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[1]]
 Label = "Mode"
-ArgVal = "0"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.Mode"
 Type = 0
 WireRequirement = 1
 DisplayType = "Number (DBL)"
@@ -4855,7 +4750,7 @@ DisplayType = "Number (DBL)"
 
 [SF.Seq[2].Main[44].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[2]]
 Label = "CycleTime"
-ArgVal = "0"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.CycleTime"
 Type = 0
 WireRequirement = 1
 DisplayType = "Number (DBL)"
@@ -4865,6 +4760,7 @@ DisplayType = "Number (DBL)"
 
 [SF.Seq[2].Main[44].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[3]]
 Label = "AttributeSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.AttributeSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4875,6 +4771,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[44].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[4]]
 Label = "TSNumber"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSNumber"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4885,6 +4782,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[44].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[5]]
 Label = "TSDescription"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSDescription"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4895,6 +4793,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[44].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[6]]
 Label = "TSNominalValueSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSNominalValueSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -4904,6 +4803,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[2].Main[44].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[7]]
 Label = "TSLowerToleranceSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSLowerToleranceSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -4913,6 +4813,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[2].Main[44].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[8]]
 Label = "TSUpperToleranceSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSUpperToleranceSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -4922,6 +4823,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[2].Main[44].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[9]]
 Label = "TSUnitSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSUnitSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4932,6 +4834,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[44].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[10]]
 Label = "TSValueSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSValueSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -4941,6 +4844,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[2].Main[44].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[11]]
 Label = "FailureSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.FailureSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4951,6 +4855,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[44].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[12]]
 Label = "FileAttachmentSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.FileAttachmentSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4964,8 +4869,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[44].TS.SData.ViCall.Parms[1].ArrayClusterEls[9]]
 Label = "Queue Priority"
-ArgVal = "0"
-ArgDisplayVal = "\"TOP\""
+ArgVal = "FileGlobals.DUT.Queue_Priority"
 Type = 9
 WireRequirement = 1
 NumType = 15
@@ -4976,6 +4880,7 @@ DisplayType = "Enumeration (U16)"
 
 [SF.Seq[2].Main[44].TS.SData.ViCall.Parms[1].ArrayClusterEls[10]]
 Label = "Result_NOKPrint"
+ArgVal = "FileGlobals.DUT.Result_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4986,6 +4891,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[44].TS.SData.ViCall.Parms[1].ArrayClusterEls[11]]
 Label = "SetpointPrint_NOKPrint"
+ArgVal = "FileGlobals.DUT.SetpointPrint_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -4996,6 +4902,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[44].TS.SData.ViCall.Parms[1].ArrayClusterEls[12]]
 Label = "TX_NOKPrint"
+ArgVal = "FileGlobals.DUT.TX_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -5006,6 +4913,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[44].TS.SData.ViCall.Parms[1].ArrayClusterEls[13]]
 Label = "RX_NOKPrint"
+ArgVal = "FileGlobals.DUT.RX_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -5134,21 +5042,18 @@ DisplayType = "ASCII String"
 
 [SF.Seq[2].Main[45].TS]
 Id = "ID#:5AlFmGi07hG3wdQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[45]]
 %NAME = "End"
 
 [SF.Seq[2].Main[46].TS]
 Id = "ID#:5QlFmGi07hG3wdQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[46]]
 %NAME = "End"
 
 [SF.Seq[2].Main[47].TS]
 Id = "ID#:+z8yFma07hG3wdQli0T1uC"
-Mode = "Skip"
 PostExpr = "StationGlobals.SequenceStates[RunState.TestSockets.MyIndex] = Enums.SEQUENCE_STATE.FinishSuccessfully"
 
 [DEF, SF.Seq[2].Main[47]]
@@ -5156,7 +5061,6 @@ PostExpr = "StationGlobals.SequenceStates[RunState.TestSockets.MyIndex] = Enums.
 
 [SF.Seq[2].Main[48].TS]
 Id = "ID#:nSVy42S07hG3wdQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[48]]
 %NAME = "End"
@@ -5164,13 +5068,11 @@ Mode = "Skip"
 [SF.Seq[2].Main[49].TS]
 Id = "ID#:2QxdSF+07hG3wdQli0T1uC"
 Icon = "ni_blank.ico"
-Mode = "Skip"
 StatusExpr = "\"\""
 %FLG: StatusExpr = 1
 
 [SF.Seq[2].Main[50].TS]
 Id = "ID#:1wxdSF+07hG3wdQli0T1uC"
-Mode = "Skip"
 
 [SF.Seq[2].Main[50]]
 ConditionExpr = "Parameters.UUTStatus == \"Terminated\""
@@ -5182,7 +5084,6 @@ ConditionExpr = "Parameters.UUTStatus == \"Terminated\""
 
 [SF.Seq[2].Main[51].TS]
 Id = "ID#:2WyLCWO07hG3wdQli0T1uC"
-Mode = "Skip"
 PostExpr = "StationGlobals.SequenceStates[RunState.TestSockets.MyIndex] = Enums.SEQUENCE_STATE.Terminated"
 
 [DEF, SF.Seq[2].Main[51]]
@@ -5190,7 +5091,6 @@ PostExpr = "StationGlobals.SequenceStates[RunState.TestSockets.MyIndex] = Enums.
 
 [SF.Seq[2].Main[52].TS]
 Id = "ID#:M3I7XHS07hG3wdQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[52].TS]
 SData = "TYPE, SeqCallStepAdditions"
@@ -5219,7 +5119,6 @@ Flags = 0
 
 [SF.Seq[2].Main[53].TS]
 Id = "ID#:geahpF607hG3wdQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[53]]
 %NAME = "End"
@@ -5227,13 +5126,11 @@ Mode = "Skip"
 [SF.Seq[2].Main[54].TS]
 Id = "ID#:yrn6Z11u7hG3cNQli0T1uC"
 Icon = "ni_blank.ico"
-Mode = "Skip"
 StatusExpr = "\"\""
 %FLG: StatusExpr = 1
 
 [SF.Seq[2].Main[55].TS]
 Id = "ID#:y7n6Z11u7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [SF.Seq[2].Main[55]]
 %COMMENT = "In case that DUT failed one of previous tests -> Nothing will be done\nNeed to insert that DUT to next QUEUE"
@@ -5243,7 +5140,6 @@ Mode = "Skip"
 
 [SF.Seq[2].Main[56].TS]
 Id = "ID#:foF8yxfB7hG30tQli0T1uC"
-Mode = "Skip"
 
 [SF.Seq[2].Main[56]]
 ItemExpr = "Locals.TestSocketName"
@@ -5253,7 +5149,6 @@ ItemExpr = "Locals.TestSocketName"
 
 [SF.Seq[2].Main[57].TS]
 Id = "ID#:f4F8yxfB7hG30tQli0T1uC"
-Mode = "Skip"
 
 [SF.Seq[2].Main[57]]
 ItemExpr = "\"EOLB_LEFT\""
@@ -5263,7 +5158,6 @@ ItemExpr = "\"EOLB_LEFT\""
 
 [SF.Seq[2].Main[58].TS]
 Id = "ID#:gIF8yxfB7hG30tQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[58].TS]
 SData = "TYPE, FlexGStepAdditions"
@@ -5399,6 +5293,7 @@ DisplayType = "Boolean"
 
 [SF.Seq[2].Main[58].TS.SData.ViCall.Parms[1].ArrayClusterEls[8]]
 Label = "Acquire Testing"
+ArgVal = "FileGlobals.DUT.Acquire_Testing"
 Type = 3
 WireRequirement = 1
 DisplayType = "Container"
@@ -5421,7 +5316,7 @@ DisplayType = "Container"
 
 [SF.Seq[2].Main[58].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[0]]
 Label = "IdentNo"
-ArgVal = "\"\""
+ArgVal = "FileGlobals.DUT.Acquire_Testing.IdentNo"
 Type = 1
 WireRequirement = 1
 DisplayType = "ASCII String"
@@ -5431,7 +5326,7 @@ DisplayType = "ASCII String"
 
 [SF.Seq[2].Main[58].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[1]]
 Label = "Mode"
-ArgVal = "0"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.Mode"
 Type = 0
 WireRequirement = 1
 DisplayType = "Number (DBL)"
@@ -5441,7 +5336,7 @@ DisplayType = "Number (DBL)"
 
 [SF.Seq[2].Main[58].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[2]]
 Label = "CycleTime"
-ArgVal = "0"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.CycleTime"
 Type = 0
 WireRequirement = 1
 DisplayType = "Number (DBL)"
@@ -5451,6 +5346,7 @@ DisplayType = "Number (DBL)"
 
 [SF.Seq[2].Main[58].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[3]]
 Label = "AttributeSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.AttributeSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -5461,6 +5357,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[58].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[4]]
 Label = "TSNumber"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSNumber"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -5471,6 +5368,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[58].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[5]]
 Label = "TSDescription"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSDescription"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -5481,6 +5379,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[58].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[6]]
 Label = "TSNominalValueSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSNominalValueSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -5490,6 +5389,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[2].Main[58].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[7]]
 Label = "TSLowerToleranceSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSLowerToleranceSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -5499,6 +5399,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[2].Main[58].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[8]]
 Label = "TSUpperToleranceSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSUpperToleranceSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -5508,6 +5409,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[2].Main[58].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[9]]
 Label = "TSUnitSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSUnitSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -5518,6 +5420,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[58].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[10]]
 Label = "TSValueSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSValueSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -5527,6 +5430,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[2].Main[58].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[11]]
 Label = "FailureSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.FailureSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -5537,6 +5441,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[58].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[12]]
 Label = "FileAttachmentSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.FileAttachmentSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -5550,8 +5455,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[58].TS.SData.ViCall.Parms[1].ArrayClusterEls[9]]
 Label = "Queue Priority"
-ArgVal = "0"
-ArgDisplayVal = "\"TOP\""
+ArgVal = "FileGlobals.DUT.Queue_Priority"
 Type = 9
 WireRequirement = 1
 NumType = 15
@@ -5562,6 +5466,7 @@ DisplayType = "Enumeration (U16)"
 
 [SF.Seq[2].Main[58].TS.SData.ViCall.Parms[1].ArrayClusterEls[10]]
 Label = "Result_NOKPrint"
+ArgVal = "FileGlobals.DUT.Result_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -5572,6 +5477,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[58].TS.SData.ViCall.Parms[1].ArrayClusterEls[11]]
 Label = "SetpointPrint_NOKPrint"
+ArgVal = "FileGlobals.DUT.SetpointPrint_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -5582,6 +5488,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[58].TS.SData.ViCall.Parms[1].ArrayClusterEls[12]]
 Label = "TX_NOKPrint"
+ArgVal = "FileGlobals.DUT.TX_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -5592,6 +5499,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[58].TS.SData.ViCall.Parms[1].ArrayClusterEls[13]]
 Label = "RX_NOKPrint"
+ArgVal = "FileGlobals.DUT.RX_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -5720,14 +5628,12 @@ DisplayType = "ASCII String"
 
 [SF.Seq[2].Main[59].TS]
 Id = "ID#:gYF8yxfB7hG30tQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[59]]
 %NAME = "End"
 
 [SF.Seq[2].Main[60].TS]
 Id = "ID#:goF8yxfB7hG30tQli0T1uC"
-Mode = "Skip"
 
 [SF.Seq[2].Main[60]]
 ItemExpr = "\"EOLB_RIGHT\""
@@ -5737,7 +5643,6 @@ ItemExpr = "\"EOLB_RIGHT\""
 
 [SF.Seq[2].Main[61].TS]
 Id = "ID#:g4F8yxfB7hG30tQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[61].TS]
 SData = "TYPE, FlexGStepAdditions"
@@ -5873,6 +5778,7 @@ DisplayType = "Boolean"
 
 [SF.Seq[2].Main[61].TS.SData.ViCall.Parms[1].ArrayClusterEls[8]]
 Label = "Acquire Testing"
+ArgVal = "FileGlobals.DUT.Acquire_Testing"
 Type = 3
 WireRequirement = 1
 DisplayType = "Container"
@@ -5895,7 +5801,7 @@ DisplayType = "Container"
 
 [SF.Seq[2].Main[61].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[0]]
 Label = "IdentNo"
-ArgVal = "\"\""
+ArgVal = "FileGlobals.DUT.Acquire_Testing.IdentNo"
 Type = 1
 WireRequirement = 1
 DisplayType = "ASCII String"
@@ -5905,7 +5811,7 @@ DisplayType = "ASCII String"
 
 [SF.Seq[2].Main[61].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[1]]
 Label = "Mode"
-ArgVal = "0"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.Mode"
 Type = 0
 WireRequirement = 1
 DisplayType = "Number (DBL)"
@@ -5915,7 +5821,7 @@ DisplayType = "Number (DBL)"
 
 [SF.Seq[2].Main[61].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[2]]
 Label = "CycleTime"
-ArgVal = "0"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.CycleTime"
 Type = 0
 WireRequirement = 1
 DisplayType = "Number (DBL)"
@@ -5925,6 +5831,7 @@ DisplayType = "Number (DBL)"
 
 [SF.Seq[2].Main[61].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[3]]
 Label = "AttributeSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.AttributeSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -5935,6 +5842,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[61].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[4]]
 Label = "TSNumber"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSNumber"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -5945,6 +5853,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[61].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[5]]
 Label = "TSDescription"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSDescription"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -5955,6 +5864,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[61].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[6]]
 Label = "TSNominalValueSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSNominalValueSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -5964,6 +5874,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[2].Main[61].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[7]]
 Label = "TSLowerToleranceSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSLowerToleranceSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -5973,6 +5884,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[2].Main[61].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[8]]
 Label = "TSUpperToleranceSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSUpperToleranceSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -5982,6 +5894,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[2].Main[61].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[9]]
 Label = "TSUnitSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSUnitSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -5992,6 +5905,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[61].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[10]]
 Label = "TSValueSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSValueSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -6001,6 +5915,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[2].Main[61].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[11]]
 Label = "FailureSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.FailureSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -6011,6 +5926,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[61].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[12]]
 Label = "FileAttachmentSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.FileAttachmentSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -6024,8 +5940,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[61].TS.SData.ViCall.Parms[1].ArrayClusterEls[9]]
 Label = "Queue Priority"
-ArgVal = "0"
-ArgDisplayVal = "\"TOP\""
+ArgVal = "FileGlobals.DUT.Queue_Priority"
 Type = 9
 WireRequirement = 1
 NumType = 15
@@ -6036,6 +5951,7 @@ DisplayType = "Enumeration (U16)"
 
 [SF.Seq[2].Main[61].TS.SData.ViCall.Parms[1].ArrayClusterEls[10]]
 Label = "Result_NOKPrint"
+ArgVal = "FileGlobals.DUT.Result_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -6046,6 +5962,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[61].TS.SData.ViCall.Parms[1].ArrayClusterEls[11]]
 Label = "SetpointPrint_NOKPrint"
+ArgVal = "FileGlobals.DUT.SetpointPrint_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -6056,6 +5973,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[61].TS.SData.ViCall.Parms[1].ArrayClusterEls[12]]
 Label = "TX_NOKPrint"
+ArgVal = "FileGlobals.DUT.TX_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -6066,6 +5984,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[2].Main[61].TS.SData.ViCall.Parms[1].ArrayClusterEls[13]]
 Label = "RX_NOKPrint"
+ArgVal = "FileGlobals.DUT.RX_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -6194,21 +6113,18 @@ DisplayType = "ASCII String"
 
 [SF.Seq[2].Main[62].TS]
 Id = "ID#:hIF8yxfB7hG30tQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[62]]
 %NAME = "End"
 
 [SF.Seq[2].Main[63].TS]
 Id = "ID#:hYF8yxfB7hG30tQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[63]]
 %NAME = "End"
 
 [SF.Seq[2].Main[64].TS]
 Id = "ID#:yv2niLWz7hG3wNQli0T1uC"
-Mode = "Skip"
 PostExpr = "StationGlobals.SequenceStates[RunState.TestSockets.MyIndex] = Enums.SEQUENCE_STATE.FinishSuccessfully"
 
 [DEF, SF.Seq[2].Main[64]]
@@ -6216,14 +6132,12 @@ PostExpr = "StationGlobals.SequenceStates[RunState.TestSockets.MyIndex] = Enums.
 
 [SF.Seq[2].Main[65].TS]
 Id = "ID#:zbn6Z11u7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[65]]
 %NAME = "End"
 
 [SF.Seq[2].Main[66].TS]
 Id = "ID#:9qY9PWO07hG3wdQli0T1uC"
-Mode = "Skip"
 
 [SF.Seq[2].Main[66]]
 %COMMENT = "In this case we don't have DUT on this Test Socket on the EOLB STATION -> Nothing will be done"
@@ -6233,7 +6147,6 @@ Mode = "Skip"
 
 [SF.Seq[2].Main[67].TS]
 Id = "ID#:CyIWgWS07hG3wdQli0T1uC"
-Mode = "Skip"
 PostExpr = "StationGlobals.SequenceStates[RunState.TestSockets.MyIndex] = Enums.SEQUENCE_STATE.FinishSuccessfully"
 
 [DEF, SF.Seq[2].Main[67]]
@@ -6241,7 +6154,6 @@ PostExpr = "StationGlobals.SequenceStates[RunState.TestSockets.MyIndex] = Enums.
 
 [SF.Seq[2].Main[68].TS]
 Id = "ID#:z7n6Z11u7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[68]]
 %NAME = "End"
@@ -6249,13 +6161,11 @@ Mode = "Skip"
 [SF.Seq[2].Main[69].TS]
 Id = "ID#:y/2niLWz7hG3wNQli0T1uC"
 Icon = "ni_blank.ico"
-Mode = "Skip"
 StatusExpr = "\"\""
 %FLG: StatusExpr = 1
 
 [SF.Seq[2].Main[70].TS]
 Id = "ID#:0bn6Z11u7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[70].TS]
 SData = "TYPE, SeqCallStepAdditions"
@@ -6316,7 +6226,6 @@ FontSize = Nan
 
 [SF.Seq[2].Main[71].TS]
 Id = "ID#:8bTrVmO07hG3wdQli0T1uC"
-Mode = "Skip"
 
 [SF.Seq[2].Main[71]]
 %COMMENT = "If we had ERROR, we will skip processing the ruslts and wait for other sockets to be finished"
@@ -6326,14 +6235,12 @@ Mode = "Skip"
 
 [SF.Seq[2].Main[72].TS]
 Id = "ID#:MvpEXmO07hG3wdQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[72]]
 %NAME = "NO ACTION"
 
 [SF.Seq[2].Main[73].TS]
 Id = "ID#:yf2niLWz7hG3wNQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Main[73]]
 %NAME = "End"
@@ -6350,7 +6257,6 @@ Mode = "Skip"
 
 [SF.Seq[2].Setup[0].TS]
 Id = "ID#:izX+FKrB7hG309Qli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Setup[0].TS]
 SData = "TYPE, SeqCallStepAdditions"
@@ -6384,7 +6290,6 @@ OperationMode = Str
 
 [SF.Seq[2].Setup[1].TS]
 Id = "ID#:sLn6Z11u7hG3cNQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Setup[1].TS]
 SData = "TYPE, SeqCallStepAdditions"
@@ -6432,7 +6337,6 @@ TestSocket = Nan
 
 [SF.Seq[2].Setup[2].TS]
 Id = "ID#:cM9J+Xe07hG3wdQli0T1uC"
-Mode = "Skip"
 PostExpr = "FileGlobals.SequenceFinished = False"
 
 [DEF, SF.Seq[2].Setup[2]]
@@ -6440,7 +6344,6 @@ PostExpr = "FileGlobals.SequenceFinished = False"
 
 [SF.Seq[2].Setup[3].TS]
 Id = "ID#:cc9J+Xe07hG3wdQli0T1uC"
-Mode = "Skip"
 
 [DEF, SF.Seq[2].Setup[3].TS]
 SData = "TYPE, SeqCallStepAdditions"
@@ -6470,7 +6373,6 @@ ParamType = 2
 
 [SF.Seq[2].Cleanup[0].TS]
 Id = "ID#:cs9J+Xe07hG3wdQli0T1uC"
-Mode = "Skip"
 PostExpr = "FileGlobals.SequenceFinished = True"
 
 [DEF, SF.Seq[2].Cleanup[0]]
@@ -8281,6 +8183,7 @@ DisplayType = "Enumeration (U16)"
 
 [SF.Seq[5].Main[1].TS.SData.ViCall.Parms[0].ArrayClusterEls[10]]
 Label = "Result_NOKPrint"
+ArgVal = "FileGlobals.DUT.Result_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -8291,6 +8194,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[5].Main[1].TS.SData.ViCall.Parms[0].ArrayClusterEls[11]]
 Label = "SetpointPrint_NOKPrint"
+ArgVal = "FileGlobals.DUT.SetpointPrint_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -8301,6 +8205,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[5].Main[1].TS.SData.ViCall.Parms[0].ArrayClusterEls[12]]
 Label = "TX_NOKPrint"
+ArgVal = "FileGlobals.DUT.TX_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -8311,6 +8216,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[5].Main[1].TS.SData.ViCall.Parms[0].ArrayClusterEls[13]]
 Label = "RX_NOKPrint"
+ArgVal = "FileGlobals.DUT.RX_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -8348,7 +8254,7 @@ ConnectorNumber = 10
 
 [SF.Seq[5].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[0]]
 Label = "IdentNo"
-ArgVal = "'??? <Unknown Value>"
+ArgVal = "Parameters.AcquireTesting.IdentNo"
 Type = 1
 WireRequirement = 1
 DisplayType = "ASCII String"
@@ -8358,7 +8264,7 @@ DisplayType = "ASCII String"
 
 [SF.Seq[5].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[1]]
 Label = "Mode"
-ArgVal = "'??? <Unknown Value>"
+ArgVal = "Parameters.AcquireTesting.Mode"
 Type = 0
 WireRequirement = 1
 DisplayType = "Number (DBL)"
@@ -8368,7 +8274,7 @@ DisplayType = "Number (DBL)"
 
 [SF.Seq[5].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[2]]
 Label = "CycleTime"
-ArgVal = "'??? <Unknown Value>"
+ArgVal = "Parameters.AcquireTesting.CycleTime"
 Type = 0
 WireRequirement = 1
 DisplayType = "Number (DBL)"
@@ -8378,7 +8284,7 @@ DisplayType = "Number (DBL)"
 
 [SF.Seq[5].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[3]]
 Label = "AttributeSet"
-ArgVal = "'??? <Unknown Value>"
+ArgVal = "Parameters.AcquireTesting.AttributeSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -8389,7 +8295,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[5].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[4]]
 Label = "TSNumber"
-ArgVal = "'??? <Unknown Value>"
+ArgVal = "Parameters.AcquireTesting.TSNumber"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -8400,7 +8306,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[5].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[5]]
 Label = "TSDescription"
-ArgVal = "'??? <Unknown Value>"
+ArgVal = "Parameters.AcquireTesting.TSDescription"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -8411,7 +8317,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[5].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[6]]
 Label = "TSNominalValueSet"
-ArgVal = "'??? <Unknown Value>"
+ArgVal = "Parameters.AcquireTesting.TSNominalValueSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -8421,7 +8327,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[5].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[7]]
 Label = "TSLowerToleranceSet"
-ArgVal = "'??? <Unknown Value>"
+ArgVal = "Parameters.AcquireTesting.TSLowerToleranceSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -8431,7 +8337,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[5].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[8]]
 Label = "TSUpperToleranceSet"
-ArgVal = "'??? <Unknown Value>"
+ArgVal = "Parameters.AcquireTesting.TSUpperToleranceSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -8441,7 +8347,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[5].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[9]]
 Label = "TSUnitSet"
-ArgVal = "'??? <Unknown Value>"
+ArgVal = "Parameters.AcquireTesting.TSUnitSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -8452,7 +8358,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[5].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[10]]
 Label = "TSValueSet"
-ArgVal = "'??? <Unknown Value>"
+ArgVal = "Parameters.AcquireTesting.TSValueSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -8462,7 +8368,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[5].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[11]]
 Label = "FailureSet"
-ArgVal = "'??? <Unknown Value>"
+ArgVal = "Parameters.AcquireTesting.FailureSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -8473,7 +8379,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[5].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[12]]
 Label = "FileAttachmentSet"
-ArgVal = "'??? <Unknown Value>"
+ArgVal = "Parameters.AcquireTesting.FileAttachmentSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -8766,6 +8672,7 @@ DisplayType = "Enumeration (U16)"
 
 [SF.Seq[5].Main[1].TS.SData.ViCall.Parms[2].ArrayClusterEls[10]]
 Label = "Result_NOKPrint"
+ArgVal = "FileGlobals.DUT.Result_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -8776,6 +8683,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[5].Main[1].TS.SData.ViCall.Parms[2].ArrayClusterEls[11]]
 Label = "SetpointPrint_NOKPrint"
+ArgVal = "FileGlobals.DUT.SetpointPrint_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -8786,6 +8694,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[5].Main[1].TS.SData.ViCall.Parms[2].ArrayClusterEls[12]]
 Label = "TX_NOKPrint"
+ArgVal = "FileGlobals.DUT.TX_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -8796,6 +8705,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[5].Main[1].TS.SData.ViCall.Parms[2].ArrayClusterEls[13]]
 Label = "RX_NOKPrint"
+ArgVal = "FileGlobals.DUT.RX_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -9110,6 +9020,7 @@ DisplayType = "Enumeration (U16)"
 
 [SF.Seq[5].Main[2].TS.SData.ViCall.Parms[0].ArrayClusterEls[10]]
 Label = "Result_NOKPrint"
+ArgVal = "FileGlobals.DUT.Result_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -9120,6 +9031,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[5].Main[2].TS.SData.ViCall.Parms[0].ArrayClusterEls[11]]
 Label = "SetpointPrint_NOKPrint"
+ArgVal = "FileGlobals.DUT.SetpointPrint_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -9130,6 +9042,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[5].Main[2].TS.SData.ViCall.Parms[0].ArrayClusterEls[12]]
 Label = "TX_NOKPrint"
+ArgVal = "FileGlobals.DUT.TX_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -9140,6 +9053,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[5].Main[2].TS.SData.ViCall.Parms[0].ArrayClusterEls[13]]
 Label = "RX_NOKPrint"
+ArgVal = "FileGlobals.DUT.RX_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -9480,6 +9394,7 @@ DisplayType = "Enumeration (U16)"
 
 [SF.Seq[5].Main[2].TS.SData.ViCall.Parms[5].ArrayClusterEls[10]]
 Label = "Result_NOKPrint"
+ArgVal = "FileGlobals.DUT.Result_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -9490,6 +9405,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[5].Main[2].TS.SData.ViCall.Parms[5].ArrayClusterEls[11]]
 Label = "SetpointPrint_NOKPrint"
+ArgVal = "FileGlobals.DUT.SetpointPrint_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -9500,6 +9416,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[5].Main[2].TS.SData.ViCall.Parms[5].ArrayClusterEls[12]]
 Label = "TX_NOKPrint"
+ArgVal = "FileGlobals.DUT.TX_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -9510,6 +9427,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[5].Main[2].TS.SData.ViCall.Parms[5].ArrayClusterEls[13]]
 Label = "RX_NOKPrint"
+ArgVal = "FileGlobals.DUT.RX_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -10894,6 +10812,7 @@ DisplayType = "Boolean"
 
 [SF.Seq[9].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[8]]
 Label = "Acquire Testing"
+ArgVal = "FileGlobals.DUT.Acquire_Testing"
 Type = 3
 WireRequirement = 1
 DisplayType = "Container"
@@ -10916,7 +10835,7 @@ DisplayType = "Container"
 
 [SF.Seq[9].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[0]]
 Label = "IdentNo"
-ArgVal = "\"\""
+ArgVal = "FileGlobals.DUT.Acquire_Testing.IdentNo"
 Type = 1
 WireRequirement = 1
 DisplayType = "ASCII String"
@@ -10926,7 +10845,7 @@ DisplayType = "ASCII String"
 
 [SF.Seq[9].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[1]]
 Label = "Mode"
-ArgVal = "0"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.Mode"
 Type = 0
 WireRequirement = 1
 DisplayType = "Number (DBL)"
@@ -10936,7 +10855,7 @@ DisplayType = "Number (DBL)"
 
 [SF.Seq[9].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[2]]
 Label = "CycleTime"
-ArgVal = "0"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.CycleTime"
 Type = 0
 WireRequirement = 1
 DisplayType = "Number (DBL)"
@@ -10946,6 +10865,7 @@ DisplayType = "Number (DBL)"
 
 [SF.Seq[9].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[3]]
 Label = "AttributeSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.AttributeSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -10956,6 +10876,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[9].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[4]]
 Label = "TSNumber"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSNumber"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -10966,6 +10887,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[9].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[5]]
 Label = "TSDescription"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSDescription"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -10976,6 +10898,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[9].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[6]]
 Label = "TSNominalValueSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSNominalValueSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -10985,6 +10908,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[9].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[7]]
 Label = "TSLowerToleranceSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSLowerToleranceSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -10994,6 +10918,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[9].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[8]]
 Label = "TSUpperToleranceSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSUpperToleranceSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -11003,6 +10928,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[9].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[9]]
 Label = "TSUnitSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSUnitSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -11013,6 +10939,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[9].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[10]]
 Label = "TSValueSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSValueSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -11022,6 +10949,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[9].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[11]]
 Label = "FailureSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.FailureSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -11032,6 +10960,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[9].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[12]]
 Label = "FileAttachmentSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.FileAttachmentSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -11045,8 +10974,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[9].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[9]]
 Label = "Queue Priority"
-ArgVal = "0"
-ArgDisplayVal = "\"TOP\""
+ArgVal = "FileGlobals.DUT.Queue_Priority"
 Type = 9
 WireRequirement = 1
 NumType = 15
@@ -11057,6 +10985,7 @@ DisplayType = "Enumeration (U16)"
 
 [SF.Seq[9].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[10]]
 Label = "Result_NOKPrint"
+ArgVal = "FileGlobals.DUT.Result_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -11067,6 +10996,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[9].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[11]]
 Label = "SetpointPrint_NOKPrint"
+ArgVal = "FileGlobals.DUT.SetpointPrint_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -11077,6 +11007,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[9].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[12]]
 Label = "TX_NOKPrint"
+ArgVal = "FileGlobals.DUT.TX_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -11087,6 +11018,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[9].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[13]]
 Label = "RX_NOKPrint"
+ArgVal = "FileGlobals.DUT.RX_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
