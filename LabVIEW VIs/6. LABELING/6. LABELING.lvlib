@@ -11,6 +11,7 @@
 	<Item Name="Get Last Digit Of The Year.vi" Type="VI" URL="../Get Last Digit Of The Year.vi"/>
 	<Item Name="Get Number of Minutes in a Day.vi" Type="VI" URL="../Get Number of Minutes in a Day.vi"/>
 	<Item Name="Get Number of the Piece to Print.vi" Type="VI" URL="../Get Number of the Piece to Print.vi"/>
+	<Item Name="Get Path to HMF.vi" Type="VI" URL="../Get Path to HMF.vi"/>
 	<Item Name="Get Shift.vi" Type="VI" URL="../Get Shift.vi"/>
 	<Item Name="Get Tracebility Number.vi" Type="VI" URL="../Get Tracebility Number.vi"/>
 	<Item Name="Modify ZPL File Label.vi" Type="VI" URL="../Modify ZPL File Label.vi"/>

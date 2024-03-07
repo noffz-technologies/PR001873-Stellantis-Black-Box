@@ -10,6 +10,9 @@
 	<Item Name="Check if received bytes are the same as sent.vi" Type="VI" URL="../Check if received bytes are the same as sent.vi"/>
 	<Item Name="Convert number to Binary-coded decimal number.vi" Type="VI" URL="../Convert number to Binary-coded decimal number.vi"/>
 	<Item Name="Get 3Byte BCD MafDate in Binary - coded decimal.vi" Type="VI" URL="../Get 3Byte BCD MafDate in Binary - coded decimal.vi"/>
+	<Item Name="Get ASCII EcuIndividualNumber.vi" Type="VI" URL="../Get ASCII EcuIndividualNumber.vi"/>
+	<Item Name="Get ASCII EcuSupplNrDaily.vi" Type="VI" URL="../Get ASCII EcuSupplNrDaily.vi"/>
+	<Item Name="Get Index 8 data.vi" Type="VI" URL="../Get Index 8 data.vi"/>
 	<Item Name="Get Pulse Width.vi" Type="VI" URL="../Get Pulse Width.vi"/>
 	<Item Name="Get Step Name for index writing.vi" Type="VI" URL="../Get Step Name for index writing.vi"/>
 </Library>

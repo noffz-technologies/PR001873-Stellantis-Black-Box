@@ -2025,7 +2025,7 @@ FailureAction = Num
 %FLG: Locals = 4194304
 %HI: Main = [129]
 %FLG: Main = 4194304
-%HI: Setup = [0]
+%HI: Setup = [1]
 %FLG: Setup = 4194304
 %HI: Cleanup = [4]
 %FLG: Cleanup = 4194304
@@ -4575,6 +4575,8 @@ Id = "ID#:kGx7tcCk7hG3s9Qli0T1uC"
 [DEF, SF.Seq[1].Setup]
 %[0] = Step
 %TYPE: %[0] = "NoffzUTP_TEF_Model_Station_GetOperationMode"
+%[1] = Step
+%TYPE: %[1] = "Action"
 
 [SF.Seq[1].Setup[0].TS]
 Id = "ID#:LyzP+drB7hG309Qli0T1uC"
@@ -4608,6 +4610,152 @@ OperationMode = Str
 
 [DEF, SF.Seq[1].Setup[0]]
 %NAME = "Model.Station.GetOperationMode"
+
+[SF.Seq[1].Setup[1].TS]
+Id = "ID#:dxuHR9Pb7hGcyDAvHim4wD"
+
+[DEF, SF.Seq[1].Setup[1].TS]
+SData = "TYPE, FlexGStepAdditions"
+
+[SF.Seq[1].Setup[1].TS.SData.ViCall]
+VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\NOK Printer\\Initialize EPSON Printer.vi"
+Namespace = "NOK Printer.lvlib"
+TDChecksum = 1019392139
+%HI: Parms = [3]
+
+[DEF, SF.Seq[1].Setup[1].TS.SData.ViCall.Parms]
+%[0] = "TYPE, VIParameter"
+%[1] = "TYPE, VIParameter"
+%[2] = "TYPE, VIParameter"
+%[3] = "TYPE, VIParameter"
+
+[SF.Seq[1].Setup[1].TS.SData.ViCall.Parms[0]]
+Label = "error in (no error)"
+Type = 3
+WireRequirement = 1
+DisplayType = "Container"
+UseDefaultValues = True
+%HI: ArrayClusterEls = [2]
+ConnectorNumber = 5
+
+[DEF, SF.Seq[1].Setup[1].TS.SData.ViCall.Parms[0].ArrayClusterEls]
+%[0] = "TYPE, VIParameterElement"
+%[1] = "TYPE, VIParameterElement"
+%[2] = "TYPE, VIParameterElement"
+
+[SF.Seq[1].Setup[1].TS.SData.ViCall.Parms[0].ArrayClusterEls[0]]
+Label = "status"
+ArgVal = "False"
+Type = 2
+WireRequirement = 1
+DisplayType = "Boolean"
+UseDefaultValues = True
+
+[DEF, SF.Seq[1].Setup[1].TS.SData.ViCall.Parms[0].ArrayClusterEls[0]]
+%NAME = "status"
+
+[SF.Seq[1].Setup[1].TS.SData.ViCall.Parms[0].ArrayClusterEls[1]]
+Label = "code"
+ArgVal = "0"
+Type = 0
+WireRequirement = 1
+NumType = 4
+DisplayType = "Number (I32)"
+UseDefaultValues = True
+
+[DEF, SF.Seq[1].Setup[1].TS.SData.ViCall.Parms[0].ArrayClusterEls[1]]
+%NAME = "code"
+
+[SF.Seq[1].Setup[1].TS.SData.ViCall.Parms[0].ArrayClusterEls[2]]
+Label = "source"
+ArgVal = "\"\""
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+UseDefaultValues = True
+
+[DEF, SF.Seq[1].Setup[1].TS.SData.ViCall.Parms[0].ArrayClusterEls[2]]
+%NAME = "source"
+
+[DEF, SF.Seq[1].Setup[1].TS.SData.ViCall.Parms[0]]
+%NAME = "error in (no error)"
+
+[SF.Seq[1].Setup[1].TS.SData.ViCall.Parms[1]]
+Label = "reference out"
+ArgVal = "StationGlobals.PrinterReference"
+Type = 4
+WireRequirement = 1
+ReferenceType = 1
+DisplayType = "Object Reference"
+Direction = 1
+ConnectorNumber = 14
+
+[DEF, SF.Seq[1].Setup[1].TS.SData.ViCall.Parms[1]]
+%NAME = "reference out"
+
+[SF.Seq[1].Setup[1].TS.SData.ViCall.Parms[2]]
+Label = "CheckHealth"
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+Direction = 1
+ConnectorNumber = 15
+
+[DEF, SF.Seq[1].Setup[1].TS.SData.ViCall.Parms[2]]
+%NAME = "CheckHealth"
+
+[SF.Seq[1].Setup[1].TS.SData.ViCall.Parms[3]]
+Label = "error out"
+ArgVal = "Step.Result.Error"
+Type = 3
+WireRequirement = 1
+DisplayType = "Container"
+%HI: ArrayClusterEls = [2]
+Direction = 1
+ConnectorNumber = 19
+LegacyClusterType = 2
+
+[DEF, SF.Seq[1].Setup[1].TS.SData.ViCall.Parms[3].ArrayClusterEls]
+%[0] = "TYPE, VIParameterElement"
+%[1] = "TYPE, VIParameterElement"
+%[2] = "TYPE, VIParameterElement"
+
+[SF.Seq[1].Setup[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[0]]
+Label = "status"
+ArgVal = "Step.Result.Error.Occurred"
+Type = 2
+WireRequirement = 1
+DisplayType = "Boolean"
+
+[DEF, SF.Seq[1].Setup[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[0]]
+%NAME = "status"
+
+[SF.Seq[1].Setup[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[1]]
+Label = "code"
+ArgVal = "Step.Result.Error.Code"
+Type = 0
+WireRequirement = 1
+NumType = 4
+DisplayType = "Number (I32)"
+
+[DEF, SF.Seq[1].Setup[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[1]]
+%NAME = "code"
+
+[SF.Seq[1].Setup[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[2]]
+Label = "source"
+ArgVal = "Step.Result.Error.Msg"
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+
+[DEF, SF.Seq[1].Setup[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[2]]
+%NAME = "source"
+
+[DEF, SF.Seq[1].Setup[1].TS.SData.ViCall.Parms[3]]
+%NAME = "error out"
+
+[DEF, SF.Seq[1].Setup[1]]
+%NAME = "Initialize NOK Printer"
 
 [DEF, SF.Seq[1].Cleanup]
 %[0] = Step
@@ -4730,6 +4878,7 @@ FailureAction = Num
 %FLG: Main = 4194304
 %HI: Setup = [1]
 %FLG: Setup = 4194304
+%HI: Cleanup = [0]
 %FLG: Cleanup = 4194304
 %FLG: RecordResults = 4194312
 %FLG: RTS = 4456456
@@ -5077,6 +5226,143 @@ PostExpr = "FileGlobals.TerminationInSequence = False,\nFileGlobals.ErrorInSeque
 [DEF, SF.Seq[2].Setup[1]]
 %NAME = "ResetTermintion and Error in Sequence to False"
 
+[DEF, SF.Seq[2].Cleanup]
+%[0] = Step
+%TYPE: %[0] = "Action"
+
+[SF.Seq[2].Cleanup[0].TS]
+Id = "ID#:OmxOUNPb7hGcyDAvHim4wD"
+
+[DEF, SF.Seq[2].Cleanup[0].TS]
+SData = "TYPE, FlexGStepAdditions"
+
+[SF.Seq[2].Cleanup[0].TS.SData.ViCall]
+VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\NOK Printer\\Close EPSON Printer.vi"
+Namespace = "NOK Printer.lvlib"
+TDChecksum = -1276145290
+%HI: Parms = [2]
+
+[DEF, SF.Seq[2].Cleanup[0].TS.SData.ViCall.Parms]
+%[0] = "TYPE, VIParameter"
+%[1] = "TYPE, VIParameter"
+%[2] = "TYPE, VIParameter"
+
+[SF.Seq[2].Cleanup[0].TS.SData.ViCall.Parms[0]]
+Label = "printer in"
+ArgVal = "StationGlobals.PrinterReference"
+Type = 4
+WireRequirement = 1
+ReferenceType = 1
+DisplayType = "Object Reference"
+ConnectorNumber = 0
+
+[DEF, SF.Seq[2].Cleanup[0].TS.SData.ViCall.Parms[0]]
+%NAME = "printer in"
+
+[SF.Seq[2].Cleanup[0].TS.SData.ViCall.Parms[1]]
+Label = "error in (no error)"
+Type = 3
+WireRequirement = 1
+DisplayType = "Container"
+UseDefaultValues = True
+%HI: ArrayClusterEls = [2]
+ConnectorNumber = 5
+
+[DEF, SF.Seq[2].Cleanup[0].TS.SData.ViCall.Parms[1].ArrayClusterEls]
+%[0] = "TYPE, VIParameterElement"
+%[1] = "TYPE, VIParameterElement"
+%[2] = "TYPE, VIParameterElement"
+
+[SF.Seq[2].Cleanup[0].TS.SData.ViCall.Parms[1].ArrayClusterEls[0]]
+Label = "status"
+ArgVal = "False"
+Type = 2
+WireRequirement = 1
+DisplayType = "Boolean"
+UseDefaultValues = True
+
+[DEF, SF.Seq[2].Cleanup[0].TS.SData.ViCall.Parms[1].ArrayClusterEls[0]]
+%NAME = "status"
+
+[SF.Seq[2].Cleanup[0].TS.SData.ViCall.Parms[1].ArrayClusterEls[1]]
+Label = "code"
+ArgVal = "0"
+Type = 0
+WireRequirement = 1
+NumType = 4
+DisplayType = "Number (I32)"
+UseDefaultValues = True
+
+[DEF, SF.Seq[2].Cleanup[0].TS.SData.ViCall.Parms[1].ArrayClusterEls[1]]
+%NAME = "code"
+
+[SF.Seq[2].Cleanup[0].TS.SData.ViCall.Parms[1].ArrayClusterEls[2]]
+Label = "source"
+ArgVal = "\"\""
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+UseDefaultValues = True
+
+[DEF, SF.Seq[2].Cleanup[0].TS.SData.ViCall.Parms[1].ArrayClusterEls[2]]
+%NAME = "source"
+
+[DEF, SF.Seq[2].Cleanup[0].TS.SData.ViCall.Parms[1]]
+%NAME = "error in (no error)"
+
+[SF.Seq[2].Cleanup[0].TS.SData.ViCall.Parms[2]]
+Label = "error out"
+ArgVal = "Step.Result.Error"
+Type = 3
+WireRequirement = 1
+DisplayType = "Container"
+%HI: ArrayClusterEls = [2]
+Direction = 1
+ConnectorNumber = 19
+LegacyClusterType = 2
+
+[DEF, SF.Seq[2].Cleanup[0].TS.SData.ViCall.Parms[2].ArrayClusterEls]
+%[0] = "TYPE, VIParameterElement"
+%[1] = "TYPE, VIParameterElement"
+%[2] = "TYPE, VIParameterElement"
+
+[SF.Seq[2].Cleanup[0].TS.SData.ViCall.Parms[2].ArrayClusterEls[0]]
+Label = "status"
+ArgVal = "Step.Result.Error.Occurred"
+Type = 2
+WireRequirement = 1
+DisplayType = "Boolean"
+
+[DEF, SF.Seq[2].Cleanup[0].TS.SData.ViCall.Parms[2].ArrayClusterEls[0]]
+%NAME = "status"
+
+[SF.Seq[2].Cleanup[0].TS.SData.ViCall.Parms[2].ArrayClusterEls[1]]
+Label = "code"
+ArgVal = "Step.Result.Error.Code"
+Type = 0
+WireRequirement = 1
+NumType = 4
+DisplayType = "Number (I32)"
+
+[DEF, SF.Seq[2].Cleanup[0].TS.SData.ViCall.Parms[2].ArrayClusterEls[1]]
+%NAME = "code"
+
+[SF.Seq[2].Cleanup[0].TS.SData.ViCall.Parms[2].ArrayClusterEls[2]]
+Label = "source"
+ArgVal = "Step.Result.Error.Msg"
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+
+[DEF, SF.Seq[2].Cleanup[0].TS.SData.ViCall.Parms[2].ArrayClusterEls[2]]
+%NAME = "source"
+
+[DEF, SF.Seq[2].Cleanup[0].TS.SData.ViCall.Parms[2]]
+%NAME = "error out"
+
+[DEF, SF.Seq[2].Cleanup[0]]
+%NAME = "Deinitialize NOK Printer"
+
 [DEF, SF.Seq[2].RTS]
 Type = Num
 OptimizeNonReentrantCalls = Bool
@@ -5141,7 +5427,7 @@ FailureAction = Num
 %FLG: Locals = 4194304
 %FLG: Main = 4194304
 %FLG: Setup = 4194304
-%HI: Cleanup = [0]
+%HI: Cleanup = [1]
 %FLG: Cleanup = 4194304
 %FLG: RecordResults = 4194312
 %FLG: RTS = 4456456
@@ -5159,12 +5445,149 @@ ResultList = Objs
 
 [DEF, SF.Seq[3].Cleanup]
 %[0] = Step
-%TYPE: %[0] = "NoffzUTP_IOPoolClose"
+%TYPE: %[0] = "Action"
+%[1] = Step
+%TYPE: %[1] = "NoffzUTP_IOPoolClose"
 
 [SF.Seq[3].Cleanup[0].TS]
-Id = "ID#:qINH3AHQ7hGcwjAvHim4wD"
+Id = "ID#:MCBJfdnb7hGcyDAvHim4wD"
+
+[DEF, SF.Seq[3].Cleanup[0].TS]
+SData = "TYPE, FlexGStepAdditions"
+
+[SF.Seq[3].Cleanup[0].TS.SData.ViCall]
+VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\NOK Printer\\Close EPSON Printer - Ignore Error.vi"
+Namespace = "NOK Printer.lvlib"
+TDChecksum = -1276145290
+%HI: Parms = [2]
+
+[DEF, SF.Seq[3].Cleanup[0].TS.SData.ViCall.Parms]
+%[0] = "TYPE, VIParameter"
+%[1] = "TYPE, VIParameter"
+%[2] = "TYPE, VIParameter"
+
+[SF.Seq[3].Cleanup[0].TS.SData.ViCall.Parms[0]]
+Label = "printer in"
+ArgVal = "StationGlobals.PrinterReference"
+Type = 4
+WireRequirement = 1
+ReferenceType = 1
+DisplayType = "Object Reference"
+ConnectorNumber = 0
+
+[DEF, SF.Seq[3].Cleanup[0].TS.SData.ViCall.Parms[0]]
+%NAME = "printer in"
+
+[SF.Seq[3].Cleanup[0].TS.SData.ViCall.Parms[1]]
+Label = "error in (no error)"
+Type = 3
+WireRequirement = 1
+DisplayType = "Container"
+UseDefaultValues = True
+%HI: ArrayClusterEls = [2]
+ConnectorNumber = 5
+
+[DEF, SF.Seq[3].Cleanup[0].TS.SData.ViCall.Parms[1].ArrayClusterEls]
+%[0] = "TYPE, VIParameterElement"
+%[1] = "TYPE, VIParameterElement"
+%[2] = "TYPE, VIParameterElement"
+
+[SF.Seq[3].Cleanup[0].TS.SData.ViCall.Parms[1].ArrayClusterEls[0]]
+Label = "status"
+ArgVal = "False"
+Type = 2
+WireRequirement = 1
+DisplayType = "Boolean"
+UseDefaultValues = True
+
+[DEF, SF.Seq[3].Cleanup[0].TS.SData.ViCall.Parms[1].ArrayClusterEls[0]]
+%NAME = "status"
+
+[SF.Seq[3].Cleanup[0].TS.SData.ViCall.Parms[1].ArrayClusterEls[1]]
+Label = "code"
+ArgVal = "0"
+Type = 0
+WireRequirement = 1
+NumType = 4
+DisplayType = "Number (I32)"
+UseDefaultValues = True
+
+[DEF, SF.Seq[3].Cleanup[0].TS.SData.ViCall.Parms[1].ArrayClusterEls[1]]
+%NAME = "code"
+
+[SF.Seq[3].Cleanup[0].TS.SData.ViCall.Parms[1].ArrayClusterEls[2]]
+Label = "source"
+ArgVal = "\"\""
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+UseDefaultValues = True
+
+[DEF, SF.Seq[3].Cleanup[0].TS.SData.ViCall.Parms[1].ArrayClusterEls[2]]
+%NAME = "source"
+
+[DEF, SF.Seq[3].Cleanup[0].TS.SData.ViCall.Parms[1]]
+%NAME = "error in (no error)"
+
+[SF.Seq[3].Cleanup[0].TS.SData.ViCall.Parms[2]]
+Label = "error out"
+Type = 3
+WireRequirement = 1
+DisplayType = "Container"
+%HI: ArrayClusterEls = [2]
+Direction = 1
+ConnectorNumber = 19
+LegacyClusterType = 2
+
+[DEF, SF.Seq[3].Cleanup[0].TS.SData.ViCall.Parms[2].ArrayClusterEls]
+%[0] = "TYPE, VIParameterElement"
+%[1] = "TYPE, VIParameterElement"
+%[2] = "TYPE, VIParameterElement"
+
+[SF.Seq[3].Cleanup[0].TS.SData.ViCall.Parms[2].ArrayClusterEls[0]]
+Label = "status"
+ArgVal = "Step.Result.Error.Occurred"
+Type = 2
+WireRequirement = 1
+DisplayType = "Boolean"
+
+[DEF, SF.Seq[3].Cleanup[0].TS.SData.ViCall.Parms[2].ArrayClusterEls[0]]
+%NAME = "status"
+
+[SF.Seq[3].Cleanup[0].TS.SData.ViCall.Parms[2].ArrayClusterEls[1]]
+Label = "code"
+ArgVal = "Step.Result.Error.Code"
+Type = 0
+WireRequirement = 1
+NumType = 4
+DisplayType = "Number (I32)"
+
+[DEF, SF.Seq[3].Cleanup[0].TS.SData.ViCall.Parms[2].ArrayClusterEls[1]]
+%NAME = "code"
+
+[SF.Seq[3].Cleanup[0].TS.SData.ViCall.Parms[2].ArrayClusterEls[2]]
+Label = "source"
+ArgVal = "Step.Result.Error.Msg"
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+
+[DEF, SF.Seq[3].Cleanup[0].TS.SData.ViCall.Parms[2].ArrayClusterEls[2]]
+%NAME = "source"
+
+[DEF, SF.Seq[3].Cleanup[0].TS.SData.ViCall.Parms[2]]
+%NAME = "error out"
+
+[SF.Seq[3].Cleanup[0]]
+%COMMENT = "Reomved StepResultError just to in evry case try to deinitalize Printer and not get Error if it \nis alredy deinitialize"
 
 [DEF, SF.Seq[3].Cleanup[0]]
+%NAME = "Close printer"
+
+[SF.Seq[3].Cleanup[1].TS]
+Id = "ID#:qINH3AHQ7hGcwjAvHim4wD"
+
+[DEF, SF.Seq[3].Cleanup[1]]
 %NAME = "Pool.Close"
 
 [DEF, SF.Seq[3].RTS]
@@ -5343,9 +5766,6 @@ VariableName = Str
 
 [SF.Seq[4].Main[3].TS]
 Id = "ID#:vuUOs9au7hG3udQli0T1uC"
-CustExpr = "True"
-CustTrueAct = "Goto"
-CustTrueActTarget = "\"ID#:SX79TRVo7hG3ZtQli0T1uC\""
 
 [DEF, SF.Seq[4].Main[3].TS]
 SData = "TYPE, SeqCallStepAdditions"
@@ -5548,9 +5968,6 @@ VariableName = Str
 
 [SF.Seq[4].Main[9].TS]
 Id = "ID#:2RpiF+uu7hG3udQli0T1uC"
-CustExpr = "True"
-CustTrueAct = "Goto"
-CustTrueActTarget = "\"ID#:SX79TRVo7hG3ZtQli0T1uC\""
 
 [DEF, SF.Seq[4].Main[9].TS]
 SData = "TYPE, SeqCallStepAdditions"

@@ -6955,6 +6955,7 @@ Tx = Strs
 Rx = Strs
 
 [SF.Seq[4].Parameters]
+%FLG: AcquireTesting = 4
 %FLG: FailureSet = 4
 %FLG: ResultPrint = 4
 %FLG: SetpointPrint = 4
@@ -7394,7 +7395,7 @@ ConditionExpr = "Locals.GetNumSubProperties (\"CurrentTest\") == 11"
 %NAME = "If"
 
 [SF.Seq[4].Main[24].TS]
-Id = "ID#:KUfdqK3B7hG309Qli0T1uC"
+Id = "ID#:Eaoe8qTb7hGcyDAvHim4wD"
 
 [DEF, SF.Seq[4].Main[24].TS]
 SData = "TYPE, FlexGStepAdditions"
@@ -7414,7 +7415,7 @@ PrototypeFlags = 1
 
 [SF.Seq[4].Main[24].TS.SData.ViCall.Parms[0]]
 Label = "TX_array"
-ArgVal = "Locals.CurrentTest.AdditionalResults[0] "
+ArgVal = "Locals.CurrentTest.AdditionalResults[0][0] "
 Type = 5
 WireRequirement = 1
 NumType = 1
@@ -7426,7 +7427,7 @@ ConnectorNumber = 11
 
 [SF.Seq[4].Main[24].TS.SData.ViCall.Parms[1]]
 Label = "RX_array"
-ArgVal = "Locals.CurrentTest.AdditionalResults[1]"
+ArgVal = "Locals.CurrentTest.AdditionalResults[0][1]"
 Type = 5
 WireRequirement = 1
 NumType = 1
@@ -7525,7 +7526,7 @@ ConditionExpr = "Locals.GetNumSubProperties (\"CurrentTest\") == 11"
 %NAME = "If"
 
 [SF.Seq[4].Main[31].TS]
-Id = "ID#:MEfdqK3B7hG309Qli0T1uC"
+Id = "ID#:Eqoe8qTb7hGcyDAvHim4wD"
 
 [DEF, SF.Seq[4].Main[31].TS]
 SData = "TYPE, FlexGStepAdditions"
@@ -7545,7 +7546,7 @@ PrototypeFlags = 1
 
 [SF.Seq[4].Main[31].TS.SData.ViCall.Parms[0]]
 Label = "TX_array"
-ArgVal = "Locals.CurrentTest.AdditionalResults[0] "
+ArgVal = "Locals.CurrentTest.AdditionalResults[0][0] "
 Type = 5
 WireRequirement = 1
 NumType = 1
@@ -7557,7 +7558,7 @@ ConnectorNumber = 11
 
 [SF.Seq[4].Main[31].TS.SData.ViCall.Parms[1]]
 Label = "RX_array"
-ArgVal = "Locals.CurrentTest.AdditionalResults[1]"
+ArgVal = "Locals.CurrentTest.AdditionalResults[0][1]"
 Type = 5
 WireRequirement = 1
 NumType = 1
@@ -7744,7 +7745,7 @@ ConditionExpr = "Locals.GetNumSubProperties (\"CurrentTest\") == 7"
 %NAME = "If"
 
 [SF.Seq[4].Main[49].TS]
-Id = "ID#:QkfdqK3B7hG309Qli0T1uC"
+Id = "ID#:E6oe8qTb7hGcyDAvHim4wD"
 
 [DEF, SF.Seq[4].Main[49].TS]
 SData = "TYPE, FlexGStepAdditions"
@@ -7764,7 +7765,7 @@ PrototypeFlags = 1
 
 [SF.Seq[4].Main[49].TS.SData.ViCall.Parms[0]]
 Label = "TX_array"
-ArgVal = "Locals.CurrentTest.AdditionalResults[0] "
+ArgVal = "Locals.CurrentTest.AdditionalResults[0][0] "
 Type = 5
 WireRequirement = 1
 NumType = 1
@@ -7776,7 +7777,7 @@ ConnectorNumber = 11
 
 [SF.Seq[4].Main[49].TS.SData.ViCall.Parms[1]]
 Label = "RX_array"
-ArgVal = "Locals.CurrentTest.AdditionalResults[1]"
+ArgVal = "Locals.CurrentTest.AdditionalResults[0][1]"
 Type = 5
 WireRequirement = 1
 NumType = 1
@@ -8094,6 +8095,7 @@ Tx = Strs
 Rx = Strs
 
 [SF.Seq[5].Parameters]
+%FLG: AcquireTesting = 4
 %FLG: ResultPrint = 4
 %FLG: SetpointPrint = 4
 %FLG: Tx = 4

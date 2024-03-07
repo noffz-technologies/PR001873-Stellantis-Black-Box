@@ -589,7 +589,7 @@ FailureAction = Num
 %FLG: Locals = 4194304
 %HI: Main = [59]
 %FLG: Main = 4194304
-%HI: Setup = [14]
+%HI: Setup = [17]
 %FLG: Setup = 4194304
 %HI: Cleanup = [0]
 %FLG: Cleanup = 4194304
@@ -1799,6 +1799,7 @@ StatusExpr = "\"\""
 
 [SF.Seq[1].Main[29].TS]
 Id = "ID#:KAFljdvB7hG309Qli0T1uC"
+Mode = "Skip"
 
 [SF.Seq[1].Main[29]]
 ConditionExpr = "FileGlobals.OperationMode == \"Production\" || FileGlobals.OperationMode == \"Dummy test\" "
@@ -1810,6 +1811,7 @@ ConditionExpr = "FileGlobals.OperationMode == \"Production\" || FileGlobals.Oper
 
 [SF.Seq[1].Main[30].TS]
 Id = "ID#:KQFljdvB7hG309Qli0T1uC"
+Mode = "Skip"
 PostExpr Line0001 = "FileGlobals.DUT_PASSED_Previous_Stations = FileGlobals.DUT.LOADING && FileGlobals.DUT.EOLA && FileGlobals.DUT.EOLB && Fi"
 PostExpr Line0002 = "leGlobals.DUT.EOLC"
 
@@ -1818,6 +1820,7 @@ PostExpr Line0002 = "leGlobals.DUT.EOLC"
 
 [SF.Seq[1].Main[31].TS]
 Id = "ID#:KgFljdvB7hG309Qli0T1uC"
+Mode = "Skip"
 
 [SF.Seq[1].Main[31]]
 %COMMENT Line0001 = "In other modes even though DUT failed on one of the previous stations\nwe will ignore that and perform current station b"
@@ -1835,6 +1838,7 @@ PostExpr = "FileGlobals.DUT_PASSED_Previous_Stations = True"
 
 [SF.Seq[1].Main[33].TS]
 Id = "ID#:LAFljdvB7hG309Qli0T1uC"
+Mode = "Skip"
 
 [DEF, SF.Seq[1].Main[33]]
 %NAME = "End"
@@ -2167,13 +2171,13 @@ StatusExpr = "\"\""
 %[3] = Step
 %TYPE: %[3] = "Label"
 %[4] = Step
-%TYPE: %[4] = "NI_Flow_Select"
+%TYPE: %[4] = "Statement"
 %[5] = Step
-%TYPE: %[5] = "NI_Flow_Case"
+%TYPE: %[5] = "Statement"
 %[6] = Step
-%TYPE: %[6] = "Statement"
+%TYPE: %[6] = "Label"
 %[7] = Step
-%TYPE: %[7] = "NI_Flow_End"
+%TYPE: %[7] = "NI_Flow_Select"
 %[8] = Step
 %TYPE: %[8] = "NI_Flow_Case"
 %[9] = Step
@@ -2181,13 +2185,19 @@ StatusExpr = "\"\""
 %[10] = Step
 %TYPE: %[10] = "NI_Flow_End"
 %[11] = Step
-%TYPE: %[11] = "NI_Flow_End"
+%TYPE: %[11] = "NI_Flow_Case"
 %[12] = Step
-%TYPE: %[12] = "Label"
+%TYPE: %[12] = "Statement"
 %[13] = Step
-%TYPE: %[13] = "Statement"
+%TYPE: %[13] = "NI_Flow_End"
 %[14] = Step
-%TYPE: %[14] = "SequenceCall"
+%TYPE: %[14] = "NI_Flow_End"
+%[15] = Step
+%TYPE: %[15] = "Label"
+%[16] = Step
+%TYPE: %[16] = "Statement"
+%[17] = Step
+%TYPE: %[17] = "SequenceCall"
 
 [SF.Seq[1].Setup[0].TS]
 Id = "ID#:1zZw7mZu7hG3cNQli0T1uC"
@@ -2337,103 +2347,127 @@ StatusExpr = "\"\""
 
 [SF.Seq[1].Setup]
 %FLG: %[3] = 67108864
-%FLG: %[12] = 67108864
+%FLG: %[6] = 67108864
+%FLG: %[15] = 67108864
 
 [SF.Seq[1].Setup[4].TS]
-Id = "ID#:adj9BPTa7hGcxjAvHim4wD"
-
-[SF.Seq[1].Setup[4]]
-ItemExpr = "Locals.TestSocketName"
+Id = "ID#:dtIDss3b7hGcyDAvHim4wD"
+ResultOption = 0
+PostExpr = "StationGlobals.CAMERA_Done = False"
 
 [DEF, SF.Seq[1].Setup[4]]
-%NAME = "Select"
+%NAME = "Set Camera Done to False"
 
 [SF.Seq[1].Setup[5].TS]
-Id = "ID#:atj9BPTa7hGcxjAvHim4wD"
-
-[SF.Seq[1].Setup[5]]
-ItemExpr = "\"PIN_CHECK_LEFT\""
+Id = "ID#:1BRa4c3b7hGcyDAvHim4wD"
+ResultOption = 0
+PostExpr Line0001 = "StationGlobals.CAMERA_Error = False,\nStationGlobals.CAMERA_ErrorCode = 0,\nStationGlobals.CAMERA_ErrorText = \"\",\nSta"
+PostExpr Line0002 = "tionGlobals.CAMERA_Result = 0"
 
 [DEF, SF.Seq[1].Setup[5]]
-%NAME = "Case"
+%NAME = "Reset Camera Values"
 
 [SF.Seq[1].Setup[6].TS]
-Id = "ID#:a9j9BPTa7hGcxjAvHim4wD"
-PostExpr = "StationGlobals.SkipPinChekcLeft = True"
-
-[DEF, SF.Seq[1].Setup[6]]
-%NAME = "Set at the beggining that Pin Check will be skipped on both sockets"
+Id = "ID#:d9IDss3b7hGcyDAvHim4wD"
+Icon = "ni_blank.ico"
+StatusExpr = "\"\""
+%FLG: StatusExpr = 1
 
 [SF.Seq[1].Setup[7].TS]
-Id = "ID#:bNj9BPTa7hGcxjAvHim4wD"
+Id = "ID#:adj9BPTa7hGcxjAvHim4wD"
+
+[SF.Seq[1].Setup[7]]
+ItemExpr = "Locals.TestSocketName"
 
 [DEF, SF.Seq[1].Setup[7]]
-%NAME = "End"
+%NAME = "Select"
 
 [SF.Seq[1].Setup[8].TS]
-Id = "ID#:bdj9BPTa7hGcxjAvHim4wD"
+Id = "ID#:atj9BPTa7hGcxjAvHim4wD"
 
 [SF.Seq[1].Setup[8]]
-ItemExpr = "\"PIN_CHECK_RIGHT\""
+ItemExpr = "\"PIN_CHECK_LEFT\""
 
 [DEF, SF.Seq[1].Setup[8]]
 %NAME = "Case"
 
 [SF.Seq[1].Setup[9].TS]
-Id = "ID#:btj9BPTa7hGcxjAvHim4wD"
-PostExpr = "StationGlobals.SkipPinChekcRight = True"
+Id = "ID#:a9j9BPTa7hGcxjAvHim4wD"
+PostExpr = "StationGlobals.SkipPinChekcLeft = True"
 
 [DEF, SF.Seq[1].Setup[9]]
 %NAME = "Set at the beggining that Pin Check will be skipped on both sockets"
 
 [SF.Seq[1].Setup[10].TS]
-Id = "ID#:b9j9BPTa7hGcxjAvHim4wD"
+Id = "ID#:bNj9BPTa7hGcxjAvHim4wD"
 
 [DEF, SF.Seq[1].Setup[10]]
 %NAME = "End"
 
 [SF.Seq[1].Setup[11].TS]
-Id = "ID#:cNj9BPTa7hGcxjAvHim4wD"
+Id = "ID#:bdj9BPTa7hGcxjAvHim4wD"
+
+[SF.Seq[1].Setup[11]]
+ItemExpr = "\"PIN_CHECK_RIGHT\""
 
 [DEF, SF.Seq[1].Setup[11]]
-%NAME = "End"
+%NAME = "Case"
 
 [SF.Seq[1].Setup[12].TS]
+Id = "ID#:btj9BPTa7hGcxjAvHim4wD"
+PostExpr = "StationGlobals.SkipPinChekcRight = True"
+
+[DEF, SF.Seq[1].Setup[12]]
+%NAME = "Set at the beggining that Pin Check will be skipped on both sockets"
+
+[SF.Seq[1].Setup[13].TS]
+Id = "ID#:b9j9BPTa7hGcxjAvHim4wD"
+
+[DEF, SF.Seq[1].Setup[13]]
+%NAME = "End"
+
+[SF.Seq[1].Setup[14].TS]
+Id = "ID#:cNj9BPTa7hGcxjAvHim4wD"
+
+[DEF, SF.Seq[1].Setup[14]]
+%NAME = "End"
+
+[SF.Seq[1].Setup[15].TS]
 Id = "ID#:apXWGfTa7hGcxjAvHim4wD"
 Icon = "ni_blank.ico"
 StatusExpr = "\"\""
 %FLG: StatusExpr = 1
 
-[SF.Seq[1].Setup[13].TS]
+[SF.Seq[1].Setup[16].TS]
 Id = "ID#:so4dRXi07hG3wdQli0T1uC"
 PostExpr = "FileGlobals.SequenceFinished = False"
 
-[DEF, SF.Seq[1].Setup[13]]
+[DEF, SF.Seq[1].Setup[16]]
 %NAME = "Send the signal that Parallel sequence needs to start"
 
-[SF.Seq[1].Setup[14].TS]
+[SF.Seq[1].Setup[17].TS]
 Id = "ID#:s44dRXi07hG3wdQli0T1uC"
 
-[DEF, SF.Seq[1].Setup[14].TS]
+[DEF, SF.Seq[1].Setup[17].TS]
 SData = "TYPE, SeqCallStepAdditions"
 
-[SF.Seq[1].Setup[14].TS.SData]
+[SF.Seq[1].Setup[17].TS.SData]
 SeqName = "Checking of the operating mode"
 UseCurFile = True
 ThreadOpt = 1
 
-[DEF, SF.Seq[1].Setup[14].TS.SData]
+[DEF, SF.Seq[1].Setup[17].TS.SData]
 ActualArgs = Arguments
 
-[DEF, SF.Seq[1].Setup[14].TS.SData.ActualArgs]
+[DEF, SF.Seq[1].Setup[17].TS.SData.ActualArgs]
 Msg = "TYPE, SequenceArgument"
 
-[SF.Seq[1].Setup[14].TS.SData.ActualArgs.Msg]
+[SF.Seq[1].Setup[17].TS.SData.ActualArgs.Msg]
 UseDef = False
 Expr = "\"STATION INTERFACE\""
 ParamType = 2
 
-[DEF, SF.Seq[1].Setup[14]]
+[DEF, SF.Seq[1].Setup[17]]
 %NAME = "Start Operation mode monitornig in Parallel Thread"
 
 [DEF, SF.Seq[1].Cleanup]
@@ -5976,6 +6010,7 @@ Tx = Strs
 Rx = Strs
 
 [SF.Seq[4].Parameters]
+%FLG: AcquireTesting = 4
 %FLG: FailureSet = 4
 %FLG: ResultPrint = 4
 %FLG: SetpointPrint = 4
@@ -6415,7 +6450,7 @@ ConditionExpr = "Locals.GetNumSubProperties (\"CurrentTest\") == 11"
 %NAME = "If"
 
 [SF.Seq[4].Main[24].TS]
-Id = "ID#:3UbdqK3B7hG309Qli0T1uC"
+Id = "ID#:V6yk75zb7hGcyDAvHim4wD"
 
 [DEF, SF.Seq[4].Main[24].TS]
 SData = "TYPE, FlexGStepAdditions"
@@ -6435,7 +6470,7 @@ PrototypeFlags = 1
 
 [SF.Seq[4].Main[24].TS.SData.ViCall.Parms[0]]
 Label = "TX_array"
-ArgVal = "Locals.CurrentTest.AdditionalResults[0] "
+ArgVal = "Locals.CurrentTest.AdditionalResults[0][0] "
 Type = 5
 WireRequirement = 1
 NumType = 1
@@ -6447,7 +6482,7 @@ ConnectorNumber = 11
 
 [SF.Seq[4].Main[24].TS.SData.ViCall.Parms[1]]
 Label = "RX_array"
-ArgVal = "Locals.CurrentTest.AdditionalResults[1]"
+ArgVal = "Locals.CurrentTest.AdditionalResults[0][1]"
 Type = 5
 WireRequirement = 1
 NumType = 1
@@ -6546,7 +6581,7 @@ ConditionExpr = "Locals.GetNumSubProperties (\"CurrentTest\") == 11"
 %NAME = "If"
 
 [SF.Seq[4].Main[31].TS]
-Id = "ID#:5EbdqK3B7hG309Qli0T1uC"
+Id = "ID#:WKyk75zb7hGcyDAvHim4wD"
 
 [DEF, SF.Seq[4].Main[31].TS]
 SData = "TYPE, FlexGStepAdditions"
@@ -6566,7 +6601,7 @@ PrototypeFlags = 1
 
 [SF.Seq[4].Main[31].TS.SData.ViCall.Parms[0]]
 Label = "TX_array"
-ArgVal = "Locals.CurrentTest.AdditionalResults[0] "
+ArgVal = "Locals.CurrentTest.AdditionalResults[0][0] "
 Type = 5
 WireRequirement = 1
 NumType = 1
@@ -6578,7 +6613,7 @@ ConnectorNumber = 11
 
 [SF.Seq[4].Main[31].TS.SData.ViCall.Parms[1]]
 Label = "RX_array"
-ArgVal = "Locals.CurrentTest.AdditionalResults[1]"
+ArgVal = "Locals.CurrentTest.AdditionalResults[0][1]"
 Type = 5
 WireRequirement = 1
 NumType = 1
@@ -6765,7 +6800,7 @@ ConditionExpr = "Locals.GetNumSubProperties (\"CurrentTest\") == 7"
 %NAME = "If"
 
 [SF.Seq[4].Main[49].TS]
-Id = "ID#:9kbdqK3B7hG309Qli0T1uC"
+Id = "ID#:Wayk75zb7hGcyDAvHim4wD"
 
 [DEF, SF.Seq[4].Main[49].TS]
 SData = "TYPE, FlexGStepAdditions"
@@ -6785,7 +6820,7 @@ PrototypeFlags = 1
 
 [SF.Seq[4].Main[49].TS.SData.ViCall.Parms[0]]
 Label = "TX_array"
-ArgVal = "Locals.CurrentTest.AdditionalResults[0] "
+ArgVal = "Locals.CurrentTest.AdditionalResults[0][0] "
 Type = 5
 WireRequirement = 1
 NumType = 1
@@ -6797,7 +6832,7 @@ ConnectorNumber = 11
 
 [SF.Seq[4].Main[49].TS.SData.ViCall.Parms[1]]
 Label = "RX_array"
-ArgVal = "Locals.CurrentTest.AdditionalResults[1]"
+ArgVal = "Locals.CurrentTest.AdditionalResults[0][1]"
 Type = 5
 WireRequirement = 1
 NumType = 1
@@ -7115,6 +7150,7 @@ Tx = Strs
 Rx = Strs
 
 [SF.Seq[5].Parameters]
+%FLG: AcquireTesting = 4
 %FLG: ResultPrint = 4
 %FLG: SetpointPrint = 4
 %FLG: Tx = 4
