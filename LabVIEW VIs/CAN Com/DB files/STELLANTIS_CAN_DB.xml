@@ -29,26 +29,6 @@
         <fx:PDU-TRIGGERINGS>
           <fx:PDU-TRIGGERING ID="pdutrg1">
             <fx:TIMINGS>
-              <fx:EVENT-CONTROLLED-TIMING>
-                <fx:DEBOUNCE-TIME-RANGE>
-                  <fx:VALUE>PT0.10000000S</fx:VALUE>
-                </fx:DEBOUNCE-TIME-RANGE>
-              </fx:EVENT-CONTROLLED-TIMING>
-            </fx:TIMINGS>
-            <fx:PDU-REF ID-REF="pdu2"/>
-          </fx:PDU-TRIGGERING>
-          <fx:PDU-TRIGGERING ID="pdutrg2">
-            <fx:TIMINGS>
-              <fx:EVENT-CONTROLLED-TIMING>
-                <fx:DEBOUNCE-TIME-RANGE>
-                  <fx:VALUE>PT0.10000000S</fx:VALUE>
-                </fx:DEBOUNCE-TIME-RANGE>
-              </fx:EVENT-CONTROLLED-TIMING>
-            </fx:TIMINGS>
-            <fx:PDU-REF ID-REF="pdu3"/>
-          </fx:PDU-TRIGGERING>
-          <fx:PDU-TRIGGERING ID="pdutrg3">
-            <fx:TIMINGS>
               <fx:CYCLIC-TIMING>
                 <fx:REPEATING-TIME-RANGE>
                   <fx:VALUE>PT1.000000S</fx:VALUE>
@@ -56,6 +36,26 @@
               </fx:CYCLIC-TIMING>
             </fx:TIMINGS>
             <fx:PDU-REF ID-REF="pdu1"/>
+          </fx:PDU-TRIGGERING>
+          <fx:PDU-TRIGGERING ID="pdutrg2">
+            <fx:TIMINGS>
+              <fx:EVENT-CONTROLLED-TIMING>
+                <fx:DEBOUNCE-TIME-RANGE>
+                  <fx:VALUE>PT0.01000000S</fx:VALUE>
+                </fx:DEBOUNCE-TIME-RANGE>
+              </fx:EVENT-CONTROLLED-TIMING>
+            </fx:TIMINGS>
+            <fx:PDU-REF ID-REF="pdu2"/>
+          </fx:PDU-TRIGGERING>
+          <fx:PDU-TRIGGERING ID="pdutrg3">
+            <fx:TIMINGS>
+              <fx:EVENT-CONTROLLED-TIMING>
+                <fx:DEBOUNCE-TIME-RANGE>
+                  <fx:VALUE>PT0.01000000S</fx:VALUE>
+                </fx:DEBOUNCE-TIME-RANGE>
+              </fx:EVENT-CONTROLLED-TIMING>
+            </fx:TIMINGS>
+            <fx:PDU-REF ID-REF="pdu3"/>
           </fx:PDU-TRIGGERING>
         </fx:PDU-TRIGGERINGS>
         <fx:FRAME-TRIGGERINGS>

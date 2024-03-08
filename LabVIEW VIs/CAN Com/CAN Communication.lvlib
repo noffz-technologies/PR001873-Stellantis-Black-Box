@@ -12,5 +12,6 @@
 	<Item Name="Decode Recieved Message in LOOP.vi" Type="VI" URL="../Decode Recieved Message in LOOP.vi"/>
 	<Item Name="Decode Recieved Message.vi" Type="VI" URL="../Decode Recieved Message.vi"/>
 	<Item Name="DUT Initialization.vi" Type="VI" URL="../DUT Initialization.vi"/>
+	<Item Name="Send and Receive CAN Message for Dummy Command.vi" Type="VI" URL="../Send and Receive CAN Message for Dummy Command.vi"/>
 	<Item Name="Send and Receive CAN Message.vi" Type="VI" URL="../Send and Receive CAN Message.vi"/>
 </Library>
