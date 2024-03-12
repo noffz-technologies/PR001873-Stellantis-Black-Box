@@ -11,10 +11,12 @@
 	<Item Name="Disable pneumatics.vi" Type="VI" URL="../Disable pneumatics.vi"/>
 	<Item Name="Enable pneumatics.vi" Type="VI" URL="../Enable pneumatics.vi"/>
 	<Item Name="Place actuators to the Home Positions.vi" Type="VI" URL="../Place actuators to the Home Positions.vi"/>
+	<Item Name="Processing the actuator action without wait for Running Signal.vi" Type="VI" URL="../Processing the actuator action without wait for Running Signal.vi"/>
 	<Item Name="Processing the actuator action.vi" Type="VI" URL="../Processing the actuator action.vi"/>
 	<Item Name="Processing the state after actuator action.vi" Type="VI" URL="../Processing the state after actuator action.vi"/>
 	<Item Name="Read Error Code.vi" Type="VI" URL="../Read Error Code.vi"/>
 	<Item Name="Reset Actuator.vi" Type="VI" URL="../Reset Actuator.vi"/>
+	<Item Name="Set Target.vi" Type="VI" URL="../Set Target.vi"/>
 	<Item Name="Trigger Actuator.vi" Type="VI" URL="../Trigger Actuator.vi"/>
 	<Item Name="Waiting for rising or falling edge of the signal START.vi" Type="VI" URL="../Waiting for rising or falling edge of the signal START.vi"/>
 	<Item Name="Waiting for rising or falling edge of the signal.vi" Type="VI" URL="../Waiting for rising or falling edge of the signal.vi"/>
