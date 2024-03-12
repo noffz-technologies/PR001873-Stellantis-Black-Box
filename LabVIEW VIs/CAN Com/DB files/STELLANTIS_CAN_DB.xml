@@ -41,7 +41,7 @@
             <fx:TIMINGS>
               <fx:EVENT-CONTROLLED-TIMING>
                 <fx:DEBOUNCE-TIME-RANGE>
-                  <fx:VALUE>PT0.10000000S</fx:VALUE>
+                  <fx:VALUE>PT0.01000000S</fx:VALUE>
                 </fx:DEBOUNCE-TIME-RANGE>
               </fx:EVENT-CONTROLLED-TIMING>
             </fx:TIMINGS>
@@ -51,7 +51,7 @@
             <fx:TIMINGS>
               <fx:EVENT-CONTROLLED-TIMING>
                 <fx:DEBOUNCE-TIME-RANGE>
-                  <fx:VALUE>PT0.10000000S</fx:VALUE>
+                  <fx:VALUE>PT0.01000000S</fx:VALUE>
                 </fx:DEBOUNCE-TIME-RANGE>
               </fx:EVENT-CONTROLLED-TIMING>
             </fx:TIMINGS>

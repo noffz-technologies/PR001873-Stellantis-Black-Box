@@ -15043,7 +15043,7 @@ Actuator_Result = Num
 [SF.Seq[9]]
 %FLG: Parameters = 4456448
 %FLG: Locals = 4194304
-%HI: Main = [34]
+%HI: Main = [55]
 %FLG: Main = 4194304
 %FLG: Setup = 4194304
 %FLG: Cleanup = 4194304
@@ -15065,6 +15065,8 @@ Actuator_ErrorCode = Num
 Actuator_ErrorText = Str
 Actuator_ResetFailed = Bool
 Actuator_Result = Num
+TwoSecondesElapsed = Bool
+Counter = Num
 
 [DEF, SF.Seq[9].Locals.ResultList]
 %EPTYPE = TEResult
@@ -15090,59 +15092,101 @@ Actuator_Result = Num
 %[7] = Step
 %TYPE: %[7] = "Label"
 %[8] = Step
-%TYPE: %[8] = "Statement"
+%TYPE: %[8] = "NI_Flow_If"
 %[9] = Step
-%TYPE: %[9] = "Action"
+%TYPE: %[9] = "Statement"
 %[10] = Step
 %TYPE: %[10] = "Action"
 %[11] = Step
 %TYPE: %[11] = "Action"
 %[12] = Step
-%TYPE: %[12] = "Label"
+%TYPE: %[12] = "Action"
 %[13] = Step
-%TYPE: %[13] = "NI_Flow_If"
+%TYPE: %[13] = "Label"
 %[14] = Step
 %TYPE: %[14] = "NI_Flow_If"
 %[15] = Step
-%TYPE: %[15] = "Action"
+%TYPE: %[15] = "NI_Flow_If"
 %[16] = Step
 %TYPE: %[16] = "Action"
 %[17] = Step
-%TYPE: %[17] = "Statement"
+%TYPE: %[17] = "Action"
 %[18] = Step
-%TYPE: %[18] = "NI_Flow_Else"
+%TYPE: %[18] = "Statement"
 %[19] = Step
-%TYPE: %[19] = "Action"
+%TYPE: %[19] = "NI_Flow_ElseIf"
 %[20] = Step
-%TYPE: %[20] = "NI_Flow_End"
+%TYPE: %[20] = "Action"
 %[21] = Step
-%TYPE: %[21] = "NI_Flow_End"
+%TYPE: %[21] = "Statement"
 %[22] = Step
-%TYPE: %[22] = "Label"
+%TYPE: %[22] = "Action"
 %[23] = Step
-%TYPE: %[23] = "NI_Flow_If"
+%TYPE: %[23] = "NI_Flow_Else"
 %[24] = Step
 %TYPE: %[24] = "Action"
 %[25] = Step
-%TYPE: %[25] = "Statement"
+%TYPE: %[25] = "NI_Flow_End"
 %[26] = Step
-%TYPE: %[26] = "NI_Flow_ElseIf"
+%TYPE: %[26] = "NI_Flow_End"
 %[27] = Step
-%TYPE: %[27] = "Statement"
+%TYPE: %[27] = "NI_Flow_Else"
 %[28] = Step
-%TYPE: %[28] = "NI_Flow_ElseIf"
+%TYPE: %[28] = "Action"
 %[29] = Step
-%TYPE: %[29] = "Statement"
+%TYPE: %[29] = "Action"
 %[30] = Step
-%TYPE: %[30] = "NI_Flow_Else"
+%TYPE: %[30] = "Action"
 %[31] = Step
 %TYPE: %[31] = "Statement"
 %[32] = Step
-%TYPE: %[32] = "NI_Flow_End"
+%TYPE: %[32] = "NI_Flow_While"
 %[33] = Step
-%TYPE: %[33] = "Label"
+%TYPE: %[33] = "Action"
 %[34] = Step
-%TYPE: %[34] = "NI_Flow_End"
+%TYPE: %[34] = "NI_Wait"
+%[35] = Step
+%TYPE: %[35] = "Statement"
+%[36] = Step
+%TYPE: %[36] = "NI_Flow_If"
+%[37] = Step
+%TYPE: %[37] = "Statement"
+%[38] = Step
+%TYPE: %[38] = "NI_Flow_End"
+%[39] = Step
+%TYPE: %[39] = "NI_Flow_End"
+%[40] = Step
+%TYPE: %[40] = "Action"
+%[41] = Step
+%TYPE: %[41] = "Statement"
+%[42] = Step
+%TYPE: %[42] = "NI_Flow_End"
+%[43] = Step
+%TYPE: %[43] = "Label"
+%[44] = Step
+%TYPE: %[44] = "NI_Flow_If"
+%[45] = Step
+%TYPE: %[45] = "Action"
+%[46] = Step
+%TYPE: %[46] = "Statement"
+%[47] = Step
+%TYPE: %[47] = "NI_Flow_ElseIf"
+%[48] = Step
+%TYPE: %[48] = "Statement"
+%[49] = Step
+%TYPE: %[49] = "NI_Flow_ElseIf"
+%[50] = Step
+%TYPE: %[50] = "Statement"
+%[51] = Step
+%TYPE: %[51] = "NI_Flow_Else"
+%[52] = Step
+%TYPE: %[52] = "Statement"
+%[53] = Step
+%TYPE: %[53] = "NI_Flow_End"
+%[54] = Step
+%TYPE: %[54] = "Label"
+%[55] = Step
+%TYPE: %[55] = "NI_Flow_End"
 
 [SF.Seq[9].Main[0].TS]
 Id = "ID#:FwGFBl2l7hG3tNQli0T1uC"
@@ -15340,9 +15384,9 @@ StatusExpr = "\"\""
 %FLG: %[3] = 67108864
 %FLG: %[5] = 67108864
 %FLG: %[7] = 67108864
-%FLG: %[12] = 67108864
-%FLG: %[22] = 67108864
-%FLG: %[33] = 67108864
+%FLG: %[13] = 67108864
+%FLG: %[43] = 67108864
+%FLG: %[54] = 67108864
 
 [SF.Seq[9].Main[2].TS]
 Id = "ID#:UbdUKF2l7hG3tNQli0T1uC"
@@ -15390,19 +15434,30 @@ StatusExpr = "\"\""
 %FLG: StatusExpr = 1
 
 [SF.Seq[9].Main[8].TS]
+Id = "ID#:wKfIr5Pf7hGcziqHuqTN1A"
+
+[SF.Seq[9].Main[8]]
+ConditionExpr Line0001 = "Parameters.Actuator_Name != \"ST1_LEFT_NEST_UNLOCKER\" && Parameters.Actuator_Name != \"ST1_RIGHT_NEST_UNLOCKER\" && Par"
+ConditionExpr Line0002 = "ameters.Actuator_Name != \"ST6_LEFT_NEST_UNLOCKER\" && Parameters.Actuator_Name != \"ST6_RIGHT_NEST_UNLOCKER\" && Parame"
+ConditionExpr Line0003 = "ters.Actuator_Name != \"ST6_GRIPPER\""
+
+[DEF, SF.Seq[9].Main[8]]
+%NAME = "If"
+
+[SF.Seq[9].Main[9].TS]
 Id = "ID#:T7ZImeho7hG3adQli0T1uC"
 PostExpr = "Locals.Rework = 2"
 
-[DEF, SF.Seq[9].Main[8]]
+[DEF, SF.Seq[9].Main[9]]
 %NAME = "Set value of the Rework to 2"
 
-[SF.Seq[9].Main[9].TS]
+[SF.Seq[9].Main[10].TS]
 Id = "ID#:ULZImeho7hG3adQli0T1uC"
 
-[DEF, SF.Seq[9].Main[9].TS]
+[DEF, SF.Seq[9].Main[10].TS]
 SData = "TYPE, FlexGStepAdditions"
 
-[SF.Seq[9].Main[9].TS.SData.ViCall]
+[SF.Seq[9].Main[10].TS.SData.ViCall]
 VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\Actuators\\Trigger Actuator.vi"
 Namespace = "Actuators.lvlib"
 VIDescription Line0001 = "Target 100 - Home position\nTarget 101 - Work position\nExpiredTimeToWait? => Rising/Falling edge wasn't detected\nThis "
@@ -15410,7 +15465,7 @@ VIDescription Line0002 = "VI will perform actuator action, if actutor is Ready (
 TDChecksum = -346225533
 %HI: Parms = [8]
 
-[DEF, SF.Seq[9].Main[9].TS.SData.ViCall.Parms]
+[DEF, SF.Seq[9].Main[10].TS.SData.ViCall.Parms]
 %[0] = "TYPE, VIParameter"
 %[1] = "TYPE, VIParameter"
 %[2] = "TYPE, VIParameter"
@@ -15421,215 +15476,6 @@ TDChecksum = -346225533
 %[7] = "TYPE, VIParameter"
 %[8] = "TYPE, VIParameter"
 
-[SF.Seq[9].Main[9].TS.SData.ViCall.Parms[0]]
-Label = "UTP IO Session in"
-ArgVal = "StationGlobals.UTPIOSession"
-Type = 4
-WireRequirement = 1
-ReferenceType = 3
-DisplayType = "Number (U32)"
-ConnectorNumber = 10
-
-[DEF, SF.Seq[9].Main[9].TS.SData.ViCall.Parms[0]]
-%NAME = "UTP IO Session in"
-
-[SF.Seq[9].Main[9].TS.SData.ViCall.Parms[1]]
-Label = "Actuator name"
-ArgVal = "Parameters.Actuator_Name"
-Type = 1
-WireRequirement = 1
-DisplayType = "ASCII String"
-ConnectorNumber = 9
-
-[DEF, SF.Seq[9].Main[9].TS.SData.ViCall.Parms[1]]
-%NAME = "Actuator name"
-
-[SF.Seq[9].Main[9].TS.SData.ViCall.Parms[2]]
-Label = "Target"
-ArgVal = "Parameters.Actuator_Target"
-Type = 0
-WireRequirement = 1
-NumType = 2
-DisplayType = "Number (I16)"
-ConnectorNumber = 8
-
-[DEF, SF.Seq[9].Main[9].TS.SData.ViCall.Parms[2]]
-%NAME = "Target"
-
-[SF.Seq[9].Main[9].TS.SData.ViCall.Parms[3]]
-Label = "error in "
-Type = 3
-WireRequirement = 1
-DisplayType = "Container"
-UseDefaultValues = True
-%HI: ArrayClusterEls = [2]
-ConnectorNumber = 7
-
-[DEF, SF.Seq[9].Main[9].TS.SData.ViCall.Parms[3].ArrayClusterEls]
-%[0] = "TYPE, VIParameterElement"
-%[1] = "TYPE, VIParameterElement"
-%[2] = "TYPE, VIParameterElement"
-
-[SF.Seq[9].Main[9].TS.SData.ViCall.Parms[3].ArrayClusterEls[0]]
-Label = "status"
-ArgVal = "False"
-Type = 2
-WireRequirement = 1
-DisplayType = "Boolean"
-UseDefaultValues = True
-
-[DEF, SF.Seq[9].Main[9].TS.SData.ViCall.Parms[3].ArrayClusterEls[0]]
-%NAME = "status"
-
-[SF.Seq[9].Main[9].TS.SData.ViCall.Parms[3].ArrayClusterEls[1]]
-Label = "code"
-ArgVal = "0"
-Type = 0
-WireRequirement = 1
-NumType = 4
-DisplayType = "Number (I32)"
-UseDefaultValues = True
-
-[DEF, SF.Seq[9].Main[9].TS.SData.ViCall.Parms[3].ArrayClusterEls[1]]
-%NAME = "code"
-
-[SF.Seq[9].Main[9].TS.SData.ViCall.Parms[3].ArrayClusterEls[2]]
-Label = "source"
-ArgVal = "\"\""
-Type = 1
-WireRequirement = 1
-DisplayType = "ASCII String"
-UseDefaultValues = True
-
-[DEF, SF.Seq[9].Main[9].TS.SData.ViCall.Parms[3].ArrayClusterEls[2]]
-%NAME = "source"
-
-[DEF, SF.Seq[9].Main[9].TS.SData.ViCall.Parms[3]]
-%NAME = "error in "
-
-[SF.Seq[9].Main[9].TS.SData.ViCall.Parms[4]]
-Label = "Time to wait"
-ArgVal = "Parameters.Actuator_Name == \"ST5_CAMERA\" ? 2000  : 1000 // 20s/10s"
-Type = 0
-WireRequirement = 1
-NumType = 4
-DisplayType = "Number (I32)"
-ConnectorNumber = 5
-
-[DEF, SF.Seq[9].Main[9].TS.SData.ViCall.Parms[4]]
-%NAME = "Time to wait"
-
-[SF.Seq[9].Main[9].TS.SData.ViCall.Parms[5]]
-Label = "UTP IO Session out "
-Type = 4
-WireRequirement = 1
-ReferenceType = 3
-DisplayType = "Number (U32)"
-Direction = 1
-ConnectorNumber = 3
-
-[DEF, SF.Seq[9].Main[9].TS.SData.ViCall.Parms[5]]
-%NAME = "UTP IO Session out "
-
-[SF.Seq[9].Main[9].TS.SData.ViCall.Parms[6]]
-Label = "Actuator was Ready?"
-ArgVal = "Locals.ActuatorWasReady"
-Type = 2
-WireRequirement = 1
-DisplayType = "Boolean"
-Direction = 1
-ConnectorNumber = 2
-
-[DEF, SF.Seq[9].Main[9].TS.SData.ViCall.Parms[6]]
-%NAME = "Actuator was Ready?"
-
-[SF.Seq[9].Main[9].TS.SData.ViCall.Parms[7]]
-Label = "ExpiredTimeToWait?"
-ArgVal = "Locals.ExpiredTimeToWait"
-Type = 2
-WireRequirement = 1
-DisplayType = "Boolean"
-Direction = 1
-ConnectorNumber = 1
-
-[DEF, SF.Seq[9].Main[9].TS.SData.ViCall.Parms[7]]
-%NAME = "ExpiredTimeToWait?"
-
-[SF.Seq[9].Main[9].TS.SData.ViCall.Parms[8]]
-Label = "error out "
-ArgVal = "Step.Result.Error"
-Type = 3
-WireRequirement = 1
-DisplayType = "Container"
-%HI: ArrayClusterEls = [2]
-Direction = 1
-ConnectorNumber = 0
-LegacyClusterType = 2
-
-[DEF, SF.Seq[9].Main[9].TS.SData.ViCall.Parms[8].ArrayClusterEls]
-%[0] = "TYPE, VIParameterElement"
-%[1] = "TYPE, VIParameterElement"
-%[2] = "TYPE, VIParameterElement"
-
-[SF.Seq[9].Main[9].TS.SData.ViCall.Parms[8].ArrayClusterEls[0]]
-Label = "status"
-ArgVal = "Step.Result.Error.Occurred"
-Type = 2
-WireRequirement = 1
-DisplayType = "Boolean"
-
-[DEF, SF.Seq[9].Main[9].TS.SData.ViCall.Parms[8].ArrayClusterEls[0]]
-%NAME = "status"
-
-[SF.Seq[9].Main[9].TS.SData.ViCall.Parms[8].ArrayClusterEls[1]]
-Label = "code"
-ArgVal = "Step.Result.Error.Code"
-Type = 0
-WireRequirement = 1
-NumType = 4
-DisplayType = "Number (I32)"
-
-[DEF, SF.Seq[9].Main[9].TS.SData.ViCall.Parms[8].ArrayClusterEls[1]]
-%NAME = "code"
-
-[SF.Seq[9].Main[9].TS.SData.ViCall.Parms[8].ArrayClusterEls[2]]
-Label = "source"
-ArgVal = "Step.Result.Error.Msg"
-Type = 1
-WireRequirement = 1
-DisplayType = "ASCII String"
-
-[DEF, SF.Seq[9].Main[9].TS.SData.ViCall.Parms[8].ArrayClusterEls[2]]
-%NAME = "source"
-
-[DEF, SF.Seq[9].Main[9].TS.SData.ViCall.Parms[8]]
-%NAME = "error out "
-
-[DEF, SF.Seq[9].Main[9]]
-%NAME = "Activate actuator"
-
-[SF.Seq[9].Main[10].TS]
-Id = "ID#:UbZImeho7hG3adQli0T1uC"
-PreCond = "Parameters.Actuator_Name != \"ST5_CAMERA\""
-
-[DEF, SF.Seq[9].Main[10].TS]
-SData = "TYPE, FlexGStepAdditions"
-
-[SF.Seq[9].Main[10].TS.SData.ViCall]
-VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\Actuators\\Check if Actuator is in Target position.vi"
-Namespace = "Actuators.lvlib"
-TDChecksum = 1527109532
-%HI: Parms = [6]
-
-[DEF, SF.Seq[9].Main[10].TS.SData.ViCall.Parms]
-%[0] = "TYPE, VIParameter"
-%[1] = "TYPE, VIParameter"
-%[2] = "TYPE, VIParameter"
-%[3] = "TYPE, VIParameter"
-%[4] = "TYPE, VIParameter"
-%[5] = "TYPE, VIParameter"
-%[6] = "TYPE, VIParameter"
-
 [SF.Seq[9].Main[10].TS.SData.ViCall.Parms[0]]
 Label = "UTP IO Session in"
 ArgVal = "StationGlobals.UTPIOSession"
@@ -15637,7 +15483,7 @@ Type = 4
 WireRequirement = 1
 ReferenceType = 3
 DisplayType = "Number (U32)"
-ConnectorNumber = 11
+ConnectorNumber = 10
 
 [DEF, SF.Seq[9].Main[10].TS.SData.ViCall.Parms[0]]
 %NAME = "UTP IO Session in"
@@ -15648,7 +15494,7 @@ ArgVal = "Parameters.Actuator_Name"
 Type = 1
 WireRequirement = 1
 DisplayType = "ASCII String"
-ConnectorNumber = 10
+ConnectorNumber = 9
 
 [DEF, SF.Seq[9].Main[10].TS.SData.ViCall.Parms[1]]
 %NAME = "Actuator name"
@@ -15660,7 +15506,7 @@ Type = 0
 WireRequirement = 1
 NumType = 2
 DisplayType = "Number (I16)"
-ConnectorNumber = 9
+ConnectorNumber = 8
 
 [DEF, SF.Seq[9].Main[10].TS.SData.ViCall.Parms[2]]
 %NAME = "Target"
@@ -15672,7 +15518,7 @@ WireRequirement = 1
 DisplayType = "Container"
 UseDefaultValues = True
 %HI: ArrayClusterEls = [2]
-ConnectorNumber = 8
+ConnectorNumber = 7
 
 [DEF, SF.Seq[9].Main[10].TS.SData.ViCall.Parms[3].ArrayClusterEls]
 %[0] = "TYPE, VIParameterElement"
@@ -15717,7 +15563,19 @@ UseDefaultValues = True
 %NAME = "error in "
 
 [SF.Seq[9].Main[10].TS.SData.ViCall.Parms[4]]
-Label = "UTP IO Session out"
+Label = "Time to wait"
+ArgVal = "Parameters.Actuator_Name == \"ST5_CAMERA\" ? 2000  : 1000 // 20s/10s"
+Type = 0
+WireRequirement = 1
+NumType = 4
+DisplayType = "Number (I32)"
+ConnectorNumber = 5
+
+[DEF, SF.Seq[9].Main[10].TS.SData.ViCall.Parms[4]]
+%NAME = "Time to wait"
+
+[SF.Seq[9].Main[10].TS.SData.ViCall.Parms[5]]
+Label = "UTP IO Session out "
 Type = 4
 WireRequirement = 1
 ReferenceType = 3
@@ -15725,23 +15583,35 @@ DisplayType = "Number (U32)"
 Direction = 1
 ConnectorNumber = 3
 
-[DEF, SF.Seq[9].Main[10].TS.SData.ViCall.Parms[4]]
-%NAME = "UTP IO Session out"
+[DEF, SF.Seq[9].Main[10].TS.SData.ViCall.Parms[5]]
+%NAME = "UTP IO Session out "
 
-[SF.Seq[9].Main[10].TS.SData.ViCall.Parms[5]]
-Label = "Target Position Reached?"
-ArgVal = "Locals.TargetPositionReached"
+[SF.Seq[9].Main[10].TS.SData.ViCall.Parms[6]]
+Label = "Actuator was Ready?"
+ArgVal = "Locals.ActuatorWasReady"
 Type = 2
 WireRequirement = 1
 DisplayType = "Boolean"
 Direction = 1
 ConnectorNumber = 2
 
-[DEF, SF.Seq[9].Main[10].TS.SData.ViCall.Parms[5]]
-%NAME = "Target Position Reached?"
+[DEF, SF.Seq[9].Main[10].TS.SData.ViCall.Parms[6]]
+%NAME = "Actuator was Ready?"
 
-[SF.Seq[9].Main[10].TS.SData.ViCall.Parms[6]]
-Label = "error out"
+[SF.Seq[9].Main[10].TS.SData.ViCall.Parms[7]]
+Label = "ExpiredTimeToWait?"
+ArgVal = "Locals.ExpiredTimeToWait"
+Type = 2
+WireRequirement = 1
+DisplayType = "Boolean"
+Direction = 1
+ConnectorNumber = 1
+
+[DEF, SF.Seq[9].Main[10].TS.SData.ViCall.Parms[7]]
+%NAME = "ExpiredTimeToWait?"
+
+[SF.Seq[9].Main[10].TS.SData.ViCall.Parms[8]]
+Label = "error out "
 ArgVal = "Step.Result.Error"
 Type = 3
 WireRequirement = 1
@@ -15751,22 +15621,22 @@ Direction = 1
 ConnectorNumber = 0
 LegacyClusterType = 2
 
-[DEF, SF.Seq[9].Main[10].TS.SData.ViCall.Parms[6].ArrayClusterEls]
+[DEF, SF.Seq[9].Main[10].TS.SData.ViCall.Parms[8].ArrayClusterEls]
 %[0] = "TYPE, VIParameterElement"
 %[1] = "TYPE, VIParameterElement"
 %[2] = "TYPE, VIParameterElement"
 
-[SF.Seq[9].Main[10].TS.SData.ViCall.Parms[6].ArrayClusterEls[0]]
+[SF.Seq[9].Main[10].TS.SData.ViCall.Parms[8].ArrayClusterEls[0]]
 Label = "status"
 ArgVal = "Step.Result.Error.Occurred"
 Type = 2
 WireRequirement = 1
 DisplayType = "Boolean"
 
-[DEF, SF.Seq[9].Main[10].TS.SData.ViCall.Parms[6].ArrayClusterEls[0]]
+[DEF, SF.Seq[9].Main[10].TS.SData.ViCall.Parms[8].ArrayClusterEls[0]]
 %NAME = "status"
 
-[SF.Seq[9].Main[10].TS.SData.ViCall.Parms[6].ArrayClusterEls[1]]
+[SF.Seq[9].Main[10].TS.SData.ViCall.Parms[8].ArrayClusterEls[1]]
 Label = "code"
 ArgVal = "Step.Result.Error.Code"
 Type = 0
@@ -15774,37 +15644,37 @@ WireRequirement = 1
 NumType = 4
 DisplayType = "Number (I32)"
 
-[DEF, SF.Seq[9].Main[10].TS.SData.ViCall.Parms[6].ArrayClusterEls[1]]
+[DEF, SF.Seq[9].Main[10].TS.SData.ViCall.Parms[8].ArrayClusterEls[1]]
 %NAME = "code"
 
-[SF.Seq[9].Main[10].TS.SData.ViCall.Parms[6].ArrayClusterEls[2]]
+[SF.Seq[9].Main[10].TS.SData.ViCall.Parms[8].ArrayClusterEls[2]]
 Label = "source"
 ArgVal = "Step.Result.Error.Msg"
 Type = 1
 WireRequirement = 1
 DisplayType = "ASCII String"
 
-[DEF, SF.Seq[9].Main[10].TS.SData.ViCall.Parms[6].ArrayClusterEls[2]]
+[DEF, SF.Seq[9].Main[10].TS.SData.ViCall.Parms[8].ArrayClusterEls[2]]
 %NAME = "source"
 
-[DEF, SF.Seq[9].Main[10].TS.SData.ViCall.Parms[6]]
-%NAME = "error out"
+[DEF, SF.Seq[9].Main[10].TS.SData.ViCall.Parms[8]]
+%NAME = "error out "
 
 [DEF, SF.Seq[9].Main[10]]
-%NAME = "Check if actuator is in Target position"
+%NAME = "Activate actuator"
 
 [SF.Seq[9].Main[11].TS]
-Id = "ID#:UrZImeho7hG3adQli0T1uC"
+Id = "ID#:UbZImeho7hG3adQli0T1uC"
+PreCond = "Parameters.Actuator_Name != \"ST5_CAMERA\""
 
 [DEF, SF.Seq[9].Main[11].TS]
 SData = "TYPE, FlexGStepAdditions"
 
 [SF.Seq[9].Main[11].TS.SData.ViCall]
-VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\Actuators\\Check if Actuator has Error.vi"
+VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\Actuators\\Check if Actuator is in Target position.vi"
 Namespace = "Actuators.lvlib"
-VIDescription = "Check if Actuator has Error"
-TDChecksum = 925771036
-%HI: Parms = [5]
+TDChecksum = 1527109532
+%HI: Parms = [6]
 
 [DEF, SF.Seq[9].Main[11].TS.SData.ViCall.Parms]
 %[0] = "TYPE, VIParameter"
@@ -15813,6 +15683,7 @@ TDChecksum = 925771036
 %[3] = "TYPE, VIParameter"
 %[4] = "TYPE, VIParameter"
 %[5] = "TYPE, VIParameter"
+%[6] = "TYPE, VIParameter"
 
 [SF.Seq[9].Main[11].TS.SData.ViCall.Parms[0]]
 Label = "UTP IO Session in"
@@ -15821,222 +15692,35 @@ Type = 4
 WireRequirement = 1
 ReferenceType = 3
 DisplayType = "Number (U32)"
-ConnectorNumber = 10
+ConnectorNumber = 11
 
 [DEF, SF.Seq[9].Main[11].TS.SData.ViCall.Parms[0]]
 %NAME = "UTP IO Session in"
 
 [SF.Seq[9].Main[11].TS.SData.ViCall.Parms[1]]
-Label = "Actuator Name"
-ArgVal = "Parameters.Actuator_Name"
-Type = 1
-WireRequirement = 1
-DisplayType = "ASCII String"
-ConnectorNumber = 9
-
-[DEF, SF.Seq[9].Main[11].TS.SData.ViCall.Parms[1]]
-%NAME = "Actuator Name"
-
-[SF.Seq[9].Main[11].TS.SData.ViCall.Parms[2]]
-Label = "error in (no error)"
-Type = 3
-WireRequirement = 1
-DisplayType = "Container"
-UseDefaultValues = True
-%HI: ArrayClusterEls = [2]
-ConnectorNumber = 7
-
-[DEF, SF.Seq[9].Main[11].TS.SData.ViCall.Parms[2].ArrayClusterEls]
-%[0] = "TYPE, VIParameterElement"
-%[1] = "TYPE, VIParameterElement"
-%[2] = "TYPE, VIParameterElement"
-
-[SF.Seq[9].Main[11].TS.SData.ViCall.Parms[2].ArrayClusterEls[0]]
-Label = "status"
-ArgVal = "False"
-Type = 2
-WireRequirement = 1
-DisplayType = "Boolean"
-UseDefaultValues = True
-
-[DEF, SF.Seq[9].Main[11].TS.SData.ViCall.Parms[2].ArrayClusterEls[0]]
-%NAME = "status"
-
-[SF.Seq[9].Main[11].TS.SData.ViCall.Parms[2].ArrayClusterEls[1]]
-Label = "code"
-ArgVal = "0"
-Type = 0
-WireRequirement = 1
-NumType = 4
-DisplayType = "Number (I32)"
-UseDefaultValues = True
-
-[DEF, SF.Seq[9].Main[11].TS.SData.ViCall.Parms[2].ArrayClusterEls[1]]
-%NAME = "code"
-
-[SF.Seq[9].Main[11].TS.SData.ViCall.Parms[2].ArrayClusterEls[2]]
-Label = "source"
-ArgVal = "\"\""
-Type = 1
-WireRequirement = 1
-DisplayType = "ASCII String"
-UseDefaultValues = True
-
-[DEF, SF.Seq[9].Main[11].TS.SData.ViCall.Parms[2].ArrayClusterEls[2]]
-%NAME = "source"
-
-[DEF, SF.Seq[9].Main[11].TS.SData.ViCall.Parms[2]]
-%NAME = "error in (no error)"
-
-[SF.Seq[9].Main[11].TS.SData.ViCall.Parms[3]]
-Label = "UTP IO Session out"
-Type = 4
-WireRequirement = 1
-ReferenceType = 3
-DisplayType = "Number (U32)"
-Direction = 1
-ConnectorNumber = 3
-
-[DEF, SF.Seq[9].Main[11].TS.SData.ViCall.Parms[3]]
-%NAME = "UTP IO Session out"
-
-[SF.Seq[9].Main[11].TS.SData.ViCall.Parms[4]]
-Label = "Actuator has Error?"
-ArgVal = "Locals.Actuator_Error"
-Type = 2
-WireRequirement = 1
-DisplayType = "Boolean"
-Direction = 1
-ConnectorNumber = 2
-
-[DEF, SF.Seq[9].Main[11].TS.SData.ViCall.Parms[4]]
-%NAME = "Actuator has Error?"
-
-[SF.Seq[9].Main[11].TS.SData.ViCall.Parms[5]]
-Label = "error out"
-ArgVal = "Step.Result.Error"
-Type = 3
-WireRequirement = 1
-DisplayType = "Container"
-%HI: ArrayClusterEls = [2]
-Direction = 1
-ConnectorNumber = 0
-LegacyClusterType = 2
-
-[DEF, SF.Seq[9].Main[11].TS.SData.ViCall.Parms[5].ArrayClusterEls]
-%[0] = "TYPE, VIParameterElement"
-%[1] = "TYPE, VIParameterElement"
-%[2] = "TYPE, VIParameterElement"
-
-[SF.Seq[9].Main[11].TS.SData.ViCall.Parms[5].ArrayClusterEls[0]]
-Label = "status"
-ArgVal = "Step.Result.Error.Occurred"
-Type = 2
-WireRequirement = 1
-DisplayType = "Boolean"
-
-[DEF, SF.Seq[9].Main[11].TS.SData.ViCall.Parms[5].ArrayClusterEls[0]]
-%NAME = "status"
-
-[SF.Seq[9].Main[11].TS.SData.ViCall.Parms[5].ArrayClusterEls[1]]
-Label = "code"
-ArgVal = "Step.Result.Error.Code"
-Type = 0
-WireRequirement = 1
-NumType = 4
-DisplayType = "Number (I32)"
-
-[DEF, SF.Seq[9].Main[11].TS.SData.ViCall.Parms[5].ArrayClusterEls[1]]
-%NAME = "code"
-
-[SF.Seq[9].Main[11].TS.SData.ViCall.Parms[5].ArrayClusterEls[2]]
-Label = "source"
-ArgVal = "Step.Result.Error.Msg"
-Type = 1
-WireRequirement = 1
-DisplayType = "ASCII String"
-
-[DEF, SF.Seq[9].Main[11].TS.SData.ViCall.Parms[5].ArrayClusterEls[2]]
-%NAME = "source"
-
-[DEF, SF.Seq[9].Main[11].TS.SData.ViCall.Parms[5]]
-%NAME = "error out"
-
-[DEF, SF.Seq[9].Main[11]]
-%NAME = "Check actuator Error"
-
-[SF.Seq[9].Main[12].TS]
-Id = "ID#:U7ZImeho7hG3adQli0T1uC"
-Icon = "ni_blank.ico"
-StatusExpr = "\"\""
-%FLG: StatusExpr = 1
-
-[SF.Seq[9].Main[13].TS]
-Id = "ID#:VLZImeho7hG3adQli0T1uC"
-
-[SF.Seq[9].Main[13]]
-ConditionExpr = "Locals.ExpiredTimeToWait != True"
-%COMMENT Line0001 = "In case that TimeToWait was not expired continue;\nElse, stop working => Something is wrong with communication between P"
-%COMMENT Line0002 = "LC and PC"
-
-[DEF, SF.Seq[9].Main[13]]
-%NAME = "If"
-
-[SF.Seq[9].Main[14].TS]
-Id = "ID#:VbZImeho7hG3adQli0T1uC"
-
-[SF.Seq[9].Main[14]]
-ConditionExpr = "Locals.Actuator_Error == True && Locals.Rework > 0"
-%COMMENT = "In case that we have an error, we will try to execute actuator action 2 more times"
-
-[DEF, SF.Seq[9].Main[14]]
-%NAME = "If"
-
-[SF.Seq[9].Main[15].TS]
-Id = "ID#:VrZImeho7hG3adQli0T1uC"
-
-[DEF, SF.Seq[9].Main[15].TS]
-SData = "TYPE, FlexGStepAdditions"
-
-[SF.Seq[9].Main[15].TS.SData.ViCall]
-VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\Actuators\\Read Error Code.vi"
-Namespace = "Actuators.lvlib"
-VIDescription = "Read Error Code and Error Text"
-TDChecksum = 800915831
-%HI: Parms = [5]
-
-[DEF, SF.Seq[9].Main[15].TS.SData.ViCall.Parms]
-%[0] = "TYPE, VIParameter"
-%[1] = "TYPE, VIParameter"
-%[2] = "TYPE, VIParameter"
-%[3] = "TYPE, VIParameter"
-%[4] = "TYPE, VIParameter"
-%[5] = "TYPE, VIParameter"
-
-[SF.Seq[9].Main[15].TS.SData.ViCall.Parms[0]]
-Label = "UTP IO Session in"
-ArgVal = "StationGlobals.UTPIOSession"
-Type = 4
-WireRequirement = 1
-ReferenceType = 3
-DisplayType = "Number (U32)"
-ConnectorNumber = 11
-
-[DEF, SF.Seq[9].Main[15].TS.SData.ViCall.Parms[0]]
-%NAME = "UTP IO Session in"
-
-[SF.Seq[9].Main[15].TS.SData.ViCall.Parms[1]]
-Label = "Actuator Name"
+Label = "Actuator name"
 ArgVal = "Parameters.Actuator_Name"
 Type = 1
 WireRequirement = 1
 DisplayType = "ASCII String"
 ConnectorNumber = 10
 
-[DEF, SF.Seq[9].Main[15].TS.SData.ViCall.Parms[1]]
-%NAME = "Actuator Name"
+[DEF, SF.Seq[9].Main[11].TS.SData.ViCall.Parms[1]]
+%NAME = "Actuator name"
 
-[SF.Seq[9].Main[15].TS.SData.ViCall.Parms[2]]
+[SF.Seq[9].Main[11].TS.SData.ViCall.Parms[2]]
+Label = "Target"
+ArgVal = "Parameters.Actuator_Target"
+Type = 0
+WireRequirement = 1
+NumType = 2
+DisplayType = "Number (I16)"
+ConnectorNumber = 9
+
+[DEF, SF.Seq[9].Main[11].TS.SData.ViCall.Parms[2]]
+%NAME = "Target"
+
+[SF.Seq[9].Main[11].TS.SData.ViCall.Parms[3]]
 Label = "error in "
 Type = 3
 WireRequirement = 1
@@ -16045,12 +15729,12 @@ UseDefaultValues = True
 %HI: ArrayClusterEls = [2]
 ConnectorNumber = 8
 
-[DEF, SF.Seq[9].Main[15].TS.SData.ViCall.Parms[2].ArrayClusterEls]
+[DEF, SF.Seq[9].Main[11].TS.SData.ViCall.Parms[3].ArrayClusterEls]
 %[0] = "TYPE, VIParameterElement"
 %[1] = "TYPE, VIParameterElement"
 %[2] = "TYPE, VIParameterElement"
 
-[SF.Seq[9].Main[15].TS.SData.ViCall.Parms[2].ArrayClusterEls[0]]
+[SF.Seq[9].Main[11].TS.SData.ViCall.Parms[3].ArrayClusterEls[0]]
 Label = "status"
 ArgVal = "False"
 Type = 2
@@ -16058,10 +15742,10 @@ WireRequirement = 1
 DisplayType = "Boolean"
 UseDefaultValues = True
 
-[DEF, SF.Seq[9].Main[15].TS.SData.ViCall.Parms[2].ArrayClusterEls[0]]
+[DEF, SF.Seq[9].Main[11].TS.SData.ViCall.Parms[3].ArrayClusterEls[0]]
 %NAME = "status"
 
-[SF.Seq[9].Main[15].TS.SData.ViCall.Parms[2].ArrayClusterEls[1]]
+[SF.Seq[9].Main[11].TS.SData.ViCall.Parms[3].ArrayClusterEls[1]]
 Label = "code"
 ArgVal = "0"
 Type = 0
@@ -16070,10 +15754,10 @@ NumType = 4
 DisplayType = "Number (I32)"
 UseDefaultValues = True
 
-[DEF, SF.Seq[9].Main[15].TS.SData.ViCall.Parms[2].ArrayClusterEls[1]]
+[DEF, SF.Seq[9].Main[11].TS.SData.ViCall.Parms[3].ArrayClusterEls[1]]
 %NAME = "code"
 
-[SF.Seq[9].Main[15].TS.SData.ViCall.Parms[2].ArrayClusterEls[2]]
+[SF.Seq[9].Main[11].TS.SData.ViCall.Parms[3].ArrayClusterEls[2]]
 Label = "source"
 ArgVal = "\"\""
 Type = 1
@@ -16081,13 +15765,13 @@ WireRequirement = 1
 DisplayType = "ASCII String"
 UseDefaultValues = True
 
-[DEF, SF.Seq[9].Main[15].TS.SData.ViCall.Parms[2].ArrayClusterEls[2]]
+[DEF, SF.Seq[9].Main[11].TS.SData.ViCall.Parms[3].ArrayClusterEls[2]]
 %NAME = "source"
 
-[DEF, SF.Seq[9].Main[15].TS.SData.ViCall.Parms[2]]
+[DEF, SF.Seq[9].Main[11].TS.SData.ViCall.Parms[3]]
 %NAME = "error in "
 
-[SF.Seq[9].Main[15].TS.SData.ViCall.Parms[3]]
+[SF.Seq[9].Main[11].TS.SData.ViCall.Parms[4]]
 Label = "UTP IO Session out"
 Type = 4
 WireRequirement = 1
@@ -16096,23 +15780,22 @@ DisplayType = "Number (U32)"
 Direction = 1
 ConnectorNumber = 3
 
-[DEF, SF.Seq[9].Main[15].TS.SData.ViCall.Parms[3]]
+[DEF, SF.Seq[9].Main[11].TS.SData.ViCall.Parms[4]]
 %NAME = "UTP IO Session out"
 
-[SF.Seq[9].Main[15].TS.SData.ViCall.Parms[4]]
-Label = "Error Code"
-ArgVal = "Locals.Actuator_ErrorCode"
-Type = 0
+[SF.Seq[9].Main[11].TS.SData.ViCall.Parms[5]]
+Label = "Target Position Reached?"
+ArgVal = "Locals.TargetPositionReached"
+Type = 2
 WireRequirement = 1
-NumType = 2
-DisplayType = "Number (I16)"
+DisplayType = "Boolean"
 Direction = 1
 ConnectorNumber = 2
 
-[DEF, SF.Seq[9].Main[15].TS.SData.ViCall.Parms[4]]
-%NAME = "Error Code"
+[DEF, SF.Seq[9].Main[11].TS.SData.ViCall.Parms[5]]
+%NAME = "Target Position Reached?"
 
-[SF.Seq[9].Main[15].TS.SData.ViCall.Parms[5]]
+[SF.Seq[9].Main[11].TS.SData.ViCall.Parms[6]]
 Label = "error out"
 ArgVal = "Step.Result.Error"
 Type = 3
@@ -16123,22 +15806,22 @@ Direction = 1
 ConnectorNumber = 0
 LegacyClusterType = 2
 
-[DEF, SF.Seq[9].Main[15].TS.SData.ViCall.Parms[5].ArrayClusterEls]
+[DEF, SF.Seq[9].Main[11].TS.SData.ViCall.Parms[6].ArrayClusterEls]
 %[0] = "TYPE, VIParameterElement"
 %[1] = "TYPE, VIParameterElement"
 %[2] = "TYPE, VIParameterElement"
 
-[SF.Seq[9].Main[15].TS.SData.ViCall.Parms[5].ArrayClusterEls[0]]
+[SF.Seq[9].Main[11].TS.SData.ViCall.Parms[6].ArrayClusterEls[0]]
 Label = "status"
 ArgVal = "Step.Result.Error.Occurred"
 Type = 2
 WireRequirement = 1
 DisplayType = "Boolean"
 
-[DEF, SF.Seq[9].Main[15].TS.SData.ViCall.Parms[5].ArrayClusterEls[0]]
+[DEF, SF.Seq[9].Main[11].TS.SData.ViCall.Parms[6].ArrayClusterEls[0]]
 %NAME = "status"
 
-[SF.Seq[9].Main[15].TS.SData.ViCall.Parms[5].ArrayClusterEls[1]]
+[SF.Seq[9].Main[11].TS.SData.ViCall.Parms[6].ArrayClusterEls[1]]
 Label = "code"
 ArgVal = "Step.Result.Error.Code"
 Type = 0
@@ -16146,40 +15829,236 @@ WireRequirement = 1
 NumType = 4
 DisplayType = "Number (I32)"
 
-[DEF, SF.Seq[9].Main[15].TS.SData.ViCall.Parms[5].ArrayClusterEls[1]]
+[DEF, SF.Seq[9].Main[11].TS.SData.ViCall.Parms[6].ArrayClusterEls[1]]
 %NAME = "code"
 
-[SF.Seq[9].Main[15].TS.SData.ViCall.Parms[5].ArrayClusterEls[2]]
+[SF.Seq[9].Main[11].TS.SData.ViCall.Parms[6].ArrayClusterEls[2]]
 Label = "source"
 ArgVal = "Step.Result.Error.Msg"
 Type = 1
 WireRequirement = 1
 DisplayType = "ASCII String"
 
-[DEF, SF.Seq[9].Main[15].TS.SData.ViCall.Parms[5].ArrayClusterEls[2]]
+[DEF, SF.Seq[9].Main[11].TS.SData.ViCall.Parms[6].ArrayClusterEls[2]]
 %NAME = "source"
 
-[DEF, SF.Seq[9].Main[15].TS.SData.ViCall.Parms[5]]
+[DEF, SF.Seq[9].Main[11].TS.SData.ViCall.Parms[6]]
 %NAME = "error out"
 
+[DEF, SF.Seq[9].Main[11]]
+%NAME = "Check if actuator is in Target position"
+
+[SF.Seq[9].Main[12].TS]
+Id = "ID#:UrZImeho7hG3adQli0T1uC"
+
+[DEF, SF.Seq[9].Main[12].TS]
+SData = "TYPE, FlexGStepAdditions"
+
+[SF.Seq[9].Main[12].TS.SData.ViCall]
+VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\Actuators\\Check if Actuator has Error.vi"
+Namespace = "Actuators.lvlib"
+VIDescription = "Check if Actuator has Error"
+TDChecksum = 925771036
+%HI: Parms = [5]
+
+[DEF, SF.Seq[9].Main[12].TS.SData.ViCall.Parms]
+%[0] = "TYPE, VIParameter"
+%[1] = "TYPE, VIParameter"
+%[2] = "TYPE, VIParameter"
+%[3] = "TYPE, VIParameter"
+%[4] = "TYPE, VIParameter"
+%[5] = "TYPE, VIParameter"
+
+[SF.Seq[9].Main[12].TS.SData.ViCall.Parms[0]]
+Label = "UTP IO Session in"
+ArgVal = "StationGlobals.UTPIOSession"
+Type = 4
+WireRequirement = 1
+ReferenceType = 3
+DisplayType = "Number (U32)"
+ConnectorNumber = 10
+
+[DEF, SF.Seq[9].Main[12].TS.SData.ViCall.Parms[0]]
+%NAME = "UTP IO Session in"
+
+[SF.Seq[9].Main[12].TS.SData.ViCall.Parms[1]]
+Label = "Actuator Name"
+ArgVal = "Parameters.Actuator_Name"
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+ConnectorNumber = 9
+
+[DEF, SF.Seq[9].Main[12].TS.SData.ViCall.Parms[1]]
+%NAME = "Actuator Name"
+
+[SF.Seq[9].Main[12].TS.SData.ViCall.Parms[2]]
+Label = "error in (no error)"
+Type = 3
+WireRequirement = 1
+DisplayType = "Container"
+UseDefaultValues = True
+%HI: ArrayClusterEls = [2]
+ConnectorNumber = 7
+
+[DEF, SF.Seq[9].Main[12].TS.SData.ViCall.Parms[2].ArrayClusterEls]
+%[0] = "TYPE, VIParameterElement"
+%[1] = "TYPE, VIParameterElement"
+%[2] = "TYPE, VIParameterElement"
+
+[SF.Seq[9].Main[12].TS.SData.ViCall.Parms[2].ArrayClusterEls[0]]
+Label = "status"
+ArgVal = "False"
+Type = 2
+WireRequirement = 1
+DisplayType = "Boolean"
+UseDefaultValues = True
+
+[DEF, SF.Seq[9].Main[12].TS.SData.ViCall.Parms[2].ArrayClusterEls[0]]
+%NAME = "status"
+
+[SF.Seq[9].Main[12].TS.SData.ViCall.Parms[2].ArrayClusterEls[1]]
+Label = "code"
+ArgVal = "0"
+Type = 0
+WireRequirement = 1
+NumType = 4
+DisplayType = "Number (I32)"
+UseDefaultValues = True
+
+[DEF, SF.Seq[9].Main[12].TS.SData.ViCall.Parms[2].ArrayClusterEls[1]]
+%NAME = "code"
+
+[SF.Seq[9].Main[12].TS.SData.ViCall.Parms[2].ArrayClusterEls[2]]
+Label = "source"
+ArgVal = "\"\""
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+UseDefaultValues = True
+
+[DEF, SF.Seq[9].Main[12].TS.SData.ViCall.Parms[2].ArrayClusterEls[2]]
+%NAME = "source"
+
+[DEF, SF.Seq[9].Main[12].TS.SData.ViCall.Parms[2]]
+%NAME = "error in (no error)"
+
+[SF.Seq[9].Main[12].TS.SData.ViCall.Parms[3]]
+Label = "UTP IO Session out"
+Type = 4
+WireRequirement = 1
+ReferenceType = 3
+DisplayType = "Number (U32)"
+Direction = 1
+ConnectorNumber = 3
+
+[DEF, SF.Seq[9].Main[12].TS.SData.ViCall.Parms[3]]
+%NAME = "UTP IO Session out"
+
+[SF.Seq[9].Main[12].TS.SData.ViCall.Parms[4]]
+Label = "Actuator has Error?"
+ArgVal = "Locals.Actuator_Error"
+Type = 2
+WireRequirement = 1
+DisplayType = "Boolean"
+Direction = 1
+ConnectorNumber = 2
+
+[DEF, SF.Seq[9].Main[12].TS.SData.ViCall.Parms[4]]
+%NAME = "Actuator has Error?"
+
+[SF.Seq[9].Main[12].TS.SData.ViCall.Parms[5]]
+Label = "error out"
+ArgVal = "Step.Result.Error"
+Type = 3
+WireRequirement = 1
+DisplayType = "Container"
+%HI: ArrayClusterEls = [2]
+Direction = 1
+ConnectorNumber = 0
+LegacyClusterType = 2
+
+[DEF, SF.Seq[9].Main[12].TS.SData.ViCall.Parms[5].ArrayClusterEls]
+%[0] = "TYPE, VIParameterElement"
+%[1] = "TYPE, VIParameterElement"
+%[2] = "TYPE, VIParameterElement"
+
+[SF.Seq[9].Main[12].TS.SData.ViCall.Parms[5].ArrayClusterEls[0]]
+Label = "status"
+ArgVal = "Step.Result.Error.Occurred"
+Type = 2
+WireRequirement = 1
+DisplayType = "Boolean"
+
+[DEF, SF.Seq[9].Main[12].TS.SData.ViCall.Parms[5].ArrayClusterEls[0]]
+%NAME = "status"
+
+[SF.Seq[9].Main[12].TS.SData.ViCall.Parms[5].ArrayClusterEls[1]]
+Label = "code"
+ArgVal = "Step.Result.Error.Code"
+Type = 0
+WireRequirement = 1
+NumType = 4
+DisplayType = "Number (I32)"
+
+[DEF, SF.Seq[9].Main[12].TS.SData.ViCall.Parms[5].ArrayClusterEls[1]]
+%NAME = "code"
+
+[SF.Seq[9].Main[12].TS.SData.ViCall.Parms[5].ArrayClusterEls[2]]
+Label = "source"
+ArgVal = "Step.Result.Error.Msg"
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+
+[DEF, SF.Seq[9].Main[12].TS.SData.ViCall.Parms[5].ArrayClusterEls[2]]
+%NAME = "source"
+
+[DEF, SF.Seq[9].Main[12].TS.SData.ViCall.Parms[5]]
+%NAME = "error out"
+
+[DEF, SF.Seq[9].Main[12]]
+%NAME = "Check actuator Error"
+
+[SF.Seq[9].Main[13].TS]
+Id = "ID#:U7ZImeho7hG3adQli0T1uC"
+Icon = "ni_blank.ico"
+StatusExpr = "\"\""
+%FLG: StatusExpr = 1
+
+[SF.Seq[9].Main[14].TS]
+Id = "ID#:VLZImeho7hG3adQli0T1uC"
+
+[SF.Seq[9].Main[14]]
+ConditionExpr = "Locals.ExpiredTimeToWait != True"
+%COMMENT Line0001 = "In case that TimeToWait was not expired continue;\nElse, stop working => Something is wrong with communication between P"
+%COMMENT Line0002 = "LC and PC"
+
+[DEF, SF.Seq[9].Main[14]]
+%NAME = "If"
+
+[SF.Seq[9].Main[15].TS]
+Id = "ID#:VbZImeho7hG3adQli0T1uC"
+
+[SF.Seq[9].Main[15]]
+ConditionExpr = "Locals.Actuator_Error == True && Locals.Rework > 0 && Parameters.Actuator_Name != \"ST1_TURN_TABLE\""
+%COMMENT = "In case that we have an error, we will try to execute actuator action 2 more times"
+
 [DEF, SF.Seq[9].Main[15]]
-%NAME = "Read Error Code"
+%NAME = "If"
 
 [SF.Seq[9].Main[16].TS]
-Id = "ID#:V7ZImeho7hG3adQli0T1uC"
-CustExpr = "Locals.Actuator_ResetFailed == True"
-CustTrueAct = "Goto"
-CustTrueActTarget = "\"ID#:W7ZImeho7hG3adQli0T1uC\""
+Id = "ID#:VrZImeho7hG3adQli0T1uC"
 
 [DEF, SF.Seq[9].Main[16].TS]
 SData = "TYPE, FlexGStepAdditions"
 
 [SF.Seq[9].Main[16].TS.SData.ViCall]
-VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\Actuators\\Reset Actuator.vi"
+VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\Actuators\\Read Error Code.vi"
 Namespace = "Actuators.lvlib"
-VIDescription = "Reset Actuator"
-TDChecksum = -884018803
-%HI: Parms = [6]
+VIDescription = "Read Error Code and Error Text"
+TDChecksum = 800915831
+%HI: Parms = [5]
 
 [DEF, SF.Seq[9].Main[16].TS.SData.ViCall.Parms]
 %[0] = "TYPE, VIParameter"
@@ -16188,7 +16067,6 @@ TDChecksum = -884018803
 %[3] = "TYPE, VIParameter"
 %[4] = "TYPE, VIParameter"
 %[5] = "TYPE, VIParameter"
-%[6] = "TYPE, VIParameter"
 
 [SF.Seq[9].Main[16].TS.SData.ViCall.Parms[0]]
 Label = "UTP IO Session in"
@@ -16214,18 +16092,6 @@ ConnectorNumber = 10
 %NAME = "Actuator Name"
 
 [SF.Seq[9].Main[16].TS.SData.ViCall.Parms[2]]
-Label = "Time to wait"
-ArgVal = "1000 //10s"
-Type = 0
-WireRequirement = 1
-NumType = 4
-DisplayType = "Number (I32)"
-ConnectorNumber = 9
-
-[DEF, SF.Seq[9].Main[16].TS.SData.ViCall.Parms[2]]
-%NAME = "Time to wait"
-
-[SF.Seq[9].Main[16].TS.SData.ViCall.Parms[3]]
 Label = "error in "
 Type = 3
 WireRequirement = 1
@@ -16234,12 +16100,12 @@ UseDefaultValues = True
 %HI: ArrayClusterEls = [2]
 ConnectorNumber = 8
 
-[DEF, SF.Seq[9].Main[16].TS.SData.ViCall.Parms[3].ArrayClusterEls]
+[DEF, SF.Seq[9].Main[16].TS.SData.ViCall.Parms[2].ArrayClusterEls]
 %[0] = "TYPE, VIParameterElement"
 %[1] = "TYPE, VIParameterElement"
 %[2] = "TYPE, VIParameterElement"
 
-[SF.Seq[9].Main[16].TS.SData.ViCall.Parms[3].ArrayClusterEls[0]]
+[SF.Seq[9].Main[16].TS.SData.ViCall.Parms[2].ArrayClusterEls[0]]
 Label = "status"
 ArgVal = "False"
 Type = 2
@@ -16247,10 +16113,10 @@ WireRequirement = 1
 DisplayType = "Boolean"
 UseDefaultValues = True
 
-[DEF, SF.Seq[9].Main[16].TS.SData.ViCall.Parms[3].ArrayClusterEls[0]]
+[DEF, SF.Seq[9].Main[16].TS.SData.ViCall.Parms[2].ArrayClusterEls[0]]
 %NAME = "status"
 
-[SF.Seq[9].Main[16].TS.SData.ViCall.Parms[3].ArrayClusterEls[1]]
+[SF.Seq[9].Main[16].TS.SData.ViCall.Parms[2].ArrayClusterEls[1]]
 Label = "code"
 ArgVal = "0"
 Type = 0
@@ -16259,10 +16125,10 @@ NumType = 4
 DisplayType = "Number (I32)"
 UseDefaultValues = True
 
-[DEF, SF.Seq[9].Main[16].TS.SData.ViCall.Parms[3].ArrayClusterEls[1]]
+[DEF, SF.Seq[9].Main[16].TS.SData.ViCall.Parms[2].ArrayClusterEls[1]]
 %NAME = "code"
 
-[SF.Seq[9].Main[16].TS.SData.ViCall.Parms[3].ArrayClusterEls[2]]
+[SF.Seq[9].Main[16].TS.SData.ViCall.Parms[2].ArrayClusterEls[2]]
 Label = "source"
 ArgVal = "\"\""
 Type = 1
@@ -16270,13 +16136,13 @@ WireRequirement = 1
 DisplayType = "ASCII String"
 UseDefaultValues = True
 
-[DEF, SF.Seq[9].Main[16].TS.SData.ViCall.Parms[3].ArrayClusterEls[2]]
+[DEF, SF.Seq[9].Main[16].TS.SData.ViCall.Parms[2].ArrayClusterEls[2]]
 %NAME = "source"
 
-[DEF, SF.Seq[9].Main[16].TS.SData.ViCall.Parms[3]]
+[DEF, SF.Seq[9].Main[16].TS.SData.ViCall.Parms[2]]
 %NAME = "error in "
 
-[SF.Seq[9].Main[16].TS.SData.ViCall.Parms[4]]
+[SF.Seq[9].Main[16].TS.SData.ViCall.Parms[3]]
 Label = "UTP IO Session out"
 Type = 4
 WireRequirement = 1
@@ -16285,22 +16151,23 @@ DisplayType = "Number (U32)"
 Direction = 1
 ConnectorNumber = 3
 
-[DEF, SF.Seq[9].Main[16].TS.SData.ViCall.Parms[4]]
+[DEF, SF.Seq[9].Main[16].TS.SData.ViCall.Parms[3]]
 %NAME = "UTP IO Session out"
 
-[SF.Seq[9].Main[16].TS.SData.ViCall.Parms[5]]
-Label = "ExpiredTimeToWait?"
-ArgVal = "Locals.Actuator_ResetFailed"
-Type = 2
+[SF.Seq[9].Main[16].TS.SData.ViCall.Parms[4]]
+Label = "Error Code"
+ArgVal = "Locals.Actuator_ErrorCode"
+Type = 0
 WireRequirement = 1
-DisplayType = "Boolean"
+NumType = 2
+DisplayType = "Number (I16)"
 Direction = 1
 ConnectorNumber = 2
 
-[DEF, SF.Seq[9].Main[16].TS.SData.ViCall.Parms[5]]
-%NAME = "ExpiredTimeToWait?"
+[DEF, SF.Seq[9].Main[16].TS.SData.ViCall.Parms[4]]
+%NAME = "Error Code"
 
-[SF.Seq[9].Main[16].TS.SData.ViCall.Parms[6]]
+[SF.Seq[9].Main[16].TS.SData.ViCall.Parms[5]]
 Label = "error out"
 ArgVal = "Step.Result.Error"
 Type = 3
@@ -16311,22 +16178,22 @@ Direction = 1
 ConnectorNumber = 0
 LegacyClusterType = 2
 
-[DEF, SF.Seq[9].Main[16].TS.SData.ViCall.Parms[6].ArrayClusterEls]
+[DEF, SF.Seq[9].Main[16].TS.SData.ViCall.Parms[5].ArrayClusterEls]
 %[0] = "TYPE, VIParameterElement"
 %[1] = "TYPE, VIParameterElement"
 %[2] = "TYPE, VIParameterElement"
 
-[SF.Seq[9].Main[16].TS.SData.ViCall.Parms[6].ArrayClusterEls[0]]
+[SF.Seq[9].Main[16].TS.SData.ViCall.Parms[5].ArrayClusterEls[0]]
 Label = "status"
 ArgVal = "Step.Result.Error.Occurred"
 Type = 2
 WireRequirement = 1
 DisplayType = "Boolean"
 
-[DEF, SF.Seq[9].Main[16].TS.SData.ViCall.Parms[6].ArrayClusterEls[0]]
+[DEF, SF.Seq[9].Main[16].TS.SData.ViCall.Parms[5].ArrayClusterEls[0]]
 %NAME = "status"
 
-[SF.Seq[9].Main[16].TS.SData.ViCall.Parms[6].ArrayClusterEls[1]]
+[SF.Seq[9].Main[16].TS.SData.ViCall.Parms[5].ArrayClusterEls[1]]
 Label = "code"
 ArgVal = "Step.Result.Error.Code"
 Type = 0
@@ -16334,69 +16201,51 @@ WireRequirement = 1
 NumType = 4
 DisplayType = "Number (I32)"
 
-[DEF, SF.Seq[9].Main[16].TS.SData.ViCall.Parms[6].ArrayClusterEls[1]]
+[DEF, SF.Seq[9].Main[16].TS.SData.ViCall.Parms[5].ArrayClusterEls[1]]
 %NAME = "code"
 
-[SF.Seq[9].Main[16].TS.SData.ViCall.Parms[6].ArrayClusterEls[2]]
+[SF.Seq[9].Main[16].TS.SData.ViCall.Parms[5].ArrayClusterEls[2]]
 Label = "source"
 ArgVal = "Step.Result.Error.Msg"
 Type = 1
 WireRequirement = 1
 DisplayType = "ASCII String"
 
-[DEF, SF.Seq[9].Main[16].TS.SData.ViCall.Parms[6].ArrayClusterEls[2]]
+[DEF, SF.Seq[9].Main[16].TS.SData.ViCall.Parms[5].ArrayClusterEls[2]]
 %NAME = "source"
 
-[DEF, SF.Seq[9].Main[16].TS.SData.ViCall.Parms[6]]
+[DEF, SF.Seq[9].Main[16].TS.SData.ViCall.Parms[5]]
 %NAME = "error out"
 
-[SF.Seq[9].Main[16]]
-%COMMENT = "If Reset Failed, immediately stop reworking"
-
 [DEF, SF.Seq[9].Main[16]]
-%NAME = "Reset Actuator"
+%NAME = "Read Error Code"
 
 [SF.Seq[9].Main[17].TS]
-Id = "ID#:WLZImeho7hG3adQli0T1uC"
-CustExpr = "True"
+Id = "ID#:V7ZImeho7hG3adQli0T1uC"
+CustExpr = "Locals.Actuator_ResetFailed == True"
 CustTrueAct = "Goto"
-CustTrueActTarget = "\"ID#:ULZImeho7hG3adQli0T1uC\""
-PostExpr = "Locals.Rework = Locals.Rework - 1"
+CustTrueActTarget = "\"ID#:W7ZImeho7hG3adQli0T1uC\""
 
-[SF.Seq[9].Main[17]]
-%COMMENT = "Post Action goes again to try to Activate actuator"
-
-[DEF, SF.Seq[9].Main[17]]
-%NAME = "Decrease Rework by one"
-
-[SF.Seq[9].Main[18].TS]
-Id = "ID#:WbZImeho7hG3adQli0T1uC"
-
-[DEF, SF.Seq[9].Main[18]]
-%NAME = "Else"
-
-[SF.Seq[9].Main[19].TS]
-Id = "ID#:WrZImeho7hG3adQli0T1uC"
-
-[DEF, SF.Seq[9].Main[19].TS]
+[DEF, SF.Seq[9].Main[17].TS]
 SData = "TYPE, FlexGStepAdditions"
 
-[SF.Seq[9].Main[19].TS.SData.ViCall]
-VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\Actuators\\Check Result of the actuation.vi"
+[SF.Seq[9].Main[17].TS.SData.ViCall]
+VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\Actuators\\Reset Actuator.vi"
 Namespace = "Actuators.lvlib"
-VIDescription = "Check result of the actuation"
-TDChecksum = -27966825
-%HI: Parms = [5]
+VIDescription = "Reset Actuator"
+TDChecksum = -884018803
+%HI: Parms = [6]
 
-[DEF, SF.Seq[9].Main[19].TS.SData.ViCall.Parms]
+[DEF, SF.Seq[9].Main[17].TS.SData.ViCall.Parms]
 %[0] = "TYPE, VIParameter"
 %[1] = "TYPE, VIParameter"
 %[2] = "TYPE, VIParameter"
 %[3] = "TYPE, VIParameter"
 %[4] = "TYPE, VIParameter"
 %[5] = "TYPE, VIParameter"
+%[6] = "TYPE, VIParameter"
 
-[SF.Seq[9].Main[19].TS.SData.ViCall.Parms[0]]
+[SF.Seq[9].Main[17].TS.SData.ViCall.Parms[0]]
 Label = "UTP IO Session in"
 ArgVal = "StationGlobals.UTPIOSession"
 Type = 4
@@ -16405,21 +16254,33 @@ ReferenceType = 3
 DisplayType = "Number (U32)"
 ConnectorNumber = 11
 
-[DEF, SF.Seq[9].Main[19].TS.SData.ViCall.Parms[0]]
+[DEF, SF.Seq[9].Main[17].TS.SData.ViCall.Parms[0]]
 %NAME = "UTP IO Session in"
 
-[SF.Seq[9].Main[19].TS.SData.ViCall.Parms[1]]
-Label = "Actuator name"
+[SF.Seq[9].Main[17].TS.SData.ViCall.Parms[1]]
+Label = "Actuator Name"
 ArgVal = "Parameters.Actuator_Name"
 Type = 1
 WireRequirement = 1
 DisplayType = "ASCII String"
 ConnectorNumber = 10
 
-[DEF, SF.Seq[9].Main[19].TS.SData.ViCall.Parms[1]]
-%NAME = "Actuator name"
+[DEF, SF.Seq[9].Main[17].TS.SData.ViCall.Parms[1]]
+%NAME = "Actuator Name"
 
-[SF.Seq[9].Main[19].TS.SData.ViCall.Parms[2]]
+[SF.Seq[9].Main[17].TS.SData.ViCall.Parms[2]]
+Label = "Time to wait"
+ArgVal = "1000 //10s"
+Type = 0
+WireRequirement = 1
+NumType = 4
+DisplayType = "Number (I32)"
+ConnectorNumber = 9
+
+[DEF, SF.Seq[9].Main[17].TS.SData.ViCall.Parms[2]]
+%NAME = "Time to wait"
+
+[SF.Seq[9].Main[17].TS.SData.ViCall.Parms[3]]
 Label = "error in "
 Type = 3
 WireRequirement = 1
@@ -16428,12 +16289,12 @@ UseDefaultValues = True
 %HI: ArrayClusterEls = [2]
 ConnectorNumber = 8
 
-[DEF, SF.Seq[9].Main[19].TS.SData.ViCall.Parms[2].ArrayClusterEls]
+[DEF, SF.Seq[9].Main[17].TS.SData.ViCall.Parms[3].ArrayClusterEls]
 %[0] = "TYPE, VIParameterElement"
 %[1] = "TYPE, VIParameterElement"
 %[2] = "TYPE, VIParameterElement"
 
-[SF.Seq[9].Main[19].TS.SData.ViCall.Parms[2].ArrayClusterEls[0]]
+[SF.Seq[9].Main[17].TS.SData.ViCall.Parms[3].ArrayClusterEls[0]]
 Label = "status"
 ArgVal = "False"
 Type = 2
@@ -16441,10 +16302,10 @@ WireRequirement = 1
 DisplayType = "Boolean"
 UseDefaultValues = True
 
-[DEF, SF.Seq[9].Main[19].TS.SData.ViCall.Parms[2].ArrayClusterEls[0]]
+[DEF, SF.Seq[9].Main[17].TS.SData.ViCall.Parms[3].ArrayClusterEls[0]]
 %NAME = "status"
 
-[SF.Seq[9].Main[19].TS.SData.ViCall.Parms[2].ArrayClusterEls[1]]
+[SF.Seq[9].Main[17].TS.SData.ViCall.Parms[3].ArrayClusterEls[1]]
 Label = "code"
 ArgVal = "0"
 Type = 0
@@ -16453,10 +16314,10 @@ NumType = 4
 DisplayType = "Number (I32)"
 UseDefaultValues = True
 
-[DEF, SF.Seq[9].Main[19].TS.SData.ViCall.Parms[2].ArrayClusterEls[1]]
+[DEF, SF.Seq[9].Main[17].TS.SData.ViCall.Parms[3].ArrayClusterEls[1]]
 %NAME = "code"
 
-[SF.Seq[9].Main[19].TS.SData.ViCall.Parms[2].ArrayClusterEls[2]]
+[SF.Seq[9].Main[17].TS.SData.ViCall.Parms[3].ArrayClusterEls[2]]
 Label = "source"
 ArgVal = "\"\""
 Type = 1
@@ -16464,13 +16325,13 @@ WireRequirement = 1
 DisplayType = "ASCII String"
 UseDefaultValues = True
 
-[DEF, SF.Seq[9].Main[19].TS.SData.ViCall.Parms[2].ArrayClusterEls[2]]
+[DEF, SF.Seq[9].Main[17].TS.SData.ViCall.Parms[3].ArrayClusterEls[2]]
 %NAME = "source"
 
-[DEF, SF.Seq[9].Main[19].TS.SData.ViCall.Parms[2]]
+[DEF, SF.Seq[9].Main[17].TS.SData.ViCall.Parms[3]]
 %NAME = "error in "
 
-[SF.Seq[9].Main[19].TS.SData.ViCall.Parms[3]]
+[SF.Seq[9].Main[17].TS.SData.ViCall.Parms[4]]
 Label = "UTP IO Session out"
 Type = 4
 WireRequirement = 1
@@ -16479,23 +16340,22 @@ DisplayType = "Number (U32)"
 Direction = 1
 ConnectorNumber = 3
 
-[DEF, SF.Seq[9].Main[19].TS.SData.ViCall.Parms[3]]
+[DEF, SF.Seq[9].Main[17].TS.SData.ViCall.Parms[4]]
 %NAME = "UTP IO Session out"
 
-[SF.Seq[9].Main[19].TS.SData.ViCall.Parms[4]]
-Label = "Result"
-ArgVal = "Locals.Actuator_Result"
-Type = 0
+[SF.Seq[9].Main[17].TS.SData.ViCall.Parms[5]]
+Label = "ExpiredTimeToWait?"
+ArgVal = "Locals.Actuator_ResetFailed"
+Type = 2
 WireRequirement = 1
-NumType = 2
-DisplayType = "Number (I16)"
+DisplayType = "Boolean"
 Direction = 1
 ConnectorNumber = 2
 
-[DEF, SF.Seq[9].Main[19].TS.SData.ViCall.Parms[4]]
-%NAME = "Result"
+[DEF, SF.Seq[9].Main[17].TS.SData.ViCall.Parms[5]]
+%NAME = "ExpiredTimeToWait?"
 
-[SF.Seq[9].Main[19].TS.SData.ViCall.Parms[5]]
+[SF.Seq[9].Main[17].TS.SData.ViCall.Parms[6]]
 Label = "error out"
 ArgVal = "Step.Result.Error"
 Type = 3
@@ -16506,22 +16366,22 @@ Direction = 1
 ConnectorNumber = 0
 LegacyClusterType = 2
 
-[DEF, SF.Seq[9].Main[19].TS.SData.ViCall.Parms[5].ArrayClusterEls]
+[DEF, SF.Seq[9].Main[17].TS.SData.ViCall.Parms[6].ArrayClusterEls]
 %[0] = "TYPE, VIParameterElement"
 %[1] = "TYPE, VIParameterElement"
 %[2] = "TYPE, VIParameterElement"
 
-[SF.Seq[9].Main[19].TS.SData.ViCall.Parms[5].ArrayClusterEls[0]]
+[SF.Seq[9].Main[17].TS.SData.ViCall.Parms[6].ArrayClusterEls[0]]
 Label = "status"
 ArgVal = "Step.Result.Error.Occurred"
 Type = 2
 WireRequirement = 1
 DisplayType = "Boolean"
 
-[DEF, SF.Seq[9].Main[19].TS.SData.ViCall.Parms[5].ArrayClusterEls[0]]
+[DEF, SF.Seq[9].Main[17].TS.SData.ViCall.Parms[6].ArrayClusterEls[0]]
 %NAME = "status"
 
-[SF.Seq[9].Main[19].TS.SData.ViCall.Parms[5].ArrayClusterEls[1]]
+[SF.Seq[9].Main[17].TS.SData.ViCall.Parms[6].ArrayClusterEls[1]]
 Label = "code"
 ArgVal = "Step.Result.Error.Code"
 Type = 0
@@ -16529,64 +16389,436 @@ WireRequirement = 1
 NumType = 4
 DisplayType = "Number (I32)"
 
-[DEF, SF.Seq[9].Main[19].TS.SData.ViCall.Parms[5].ArrayClusterEls[1]]
+[DEF, SF.Seq[9].Main[17].TS.SData.ViCall.Parms[6].ArrayClusterEls[1]]
 %NAME = "code"
 
-[SF.Seq[9].Main[19].TS.SData.ViCall.Parms[5].ArrayClusterEls[2]]
+[SF.Seq[9].Main[17].TS.SData.ViCall.Parms[6].ArrayClusterEls[2]]
 Label = "source"
 ArgVal = "Step.Result.Error.Msg"
 Type = 1
 WireRequirement = 1
 DisplayType = "ASCII String"
 
-[DEF, SF.Seq[9].Main[19].TS.SData.ViCall.Parms[5].ArrayClusterEls[2]]
+[DEF, SF.Seq[9].Main[17].TS.SData.ViCall.Parms[6].ArrayClusterEls[2]]
 %NAME = "source"
 
-[DEF, SF.Seq[9].Main[19].TS.SData.ViCall.Parms[5]]
+[DEF, SF.Seq[9].Main[17].TS.SData.ViCall.Parms[6]]
 %NAME = "error out"
 
+[SF.Seq[9].Main[17]]
+%COMMENT = "If Reset Failed, immediately stop reworking"
+
+[DEF, SF.Seq[9].Main[17]]
+%NAME = "Reset Actuator"
+
+[SF.Seq[9].Main[18].TS]
+Id = "ID#:WLZImeho7hG3adQli0T1uC"
+CustExpr = "True"
+CustTrueAct = "Goto"
+CustTrueActTarget = "\"ID#:ULZImeho7hG3adQli0T1uC\""
+PostExpr = "Locals.Rework = Locals.Rework - 1"
+
+[SF.Seq[9].Main[18]]
+%COMMENT = "Post Action goes again to try to Activate actuator"
+
+[DEF, SF.Seq[9].Main[18]]
+%NAME = "Decrease Rework by one"
+
+[SF.Seq[9].Main[19].TS]
+Id = "ID#:Q/JpyV/d7hGczDAvHim4wD"
+
+[SF.Seq[9].Main[19]]
+ConditionExpr = "Locals.Actuator_Error == True && Parameters.Actuator_Name == \"ST1_TURN_TABLE\""
+
 [DEF, SF.Seq[9].Main[19]]
-%NAME = "Check Result of the actuation"
+%NAME = "Else If"
 
 [SF.Seq[9].Main[20].TS]
-Id = "ID#:W7ZImeho7hG3adQli0T1uC"
+Id = "ID#:ACf53l/d7hGczDAvHim4wD"
+CustTrueAct = "Goto"
+CustTrueActTarget = "\"ID#:XLZImeho7hG3adQli0T1uC\""
+
+[DEF, SF.Seq[9].Main[20].TS]
+SData = "TYPE, FlexGStepAdditions"
+
+[SF.Seq[9].Main[20].TS.SData.ViCall]
+VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\Actuators\\Reset Actuator.vi"
+Namespace = "Actuators.lvlib"
+VIDescription = "Reset Actuator"
+TDChecksum = -884018803
+%HI: Parms = [6]
+
+[DEF, SF.Seq[9].Main[20].TS.SData.ViCall.Parms]
+%[0] = "TYPE, VIParameter"
+%[1] = "TYPE, VIParameter"
+%[2] = "TYPE, VIParameter"
+%[3] = "TYPE, VIParameter"
+%[4] = "TYPE, VIParameter"
+%[5] = "TYPE, VIParameter"
+%[6] = "TYPE, VIParameter"
+
+[SF.Seq[9].Main[20].TS.SData.ViCall.Parms[0]]
+Label = "UTP IO Session in"
+ArgVal = "StationGlobals.UTPIOSession"
+Type = 4
+WireRequirement = 1
+ReferenceType = 3
+DisplayType = "Number (U32)"
+ConnectorNumber = 11
+
+[DEF, SF.Seq[9].Main[20].TS.SData.ViCall.Parms[0]]
+%NAME = "UTP IO Session in"
+
+[SF.Seq[9].Main[20].TS.SData.ViCall.Parms[1]]
+Label = "Actuator Name"
+ArgVal = "Parameters.Actuator_Name"
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+ConnectorNumber = 10
+
+[DEF, SF.Seq[9].Main[20].TS.SData.ViCall.Parms[1]]
+%NAME = "Actuator Name"
+
+[SF.Seq[9].Main[20].TS.SData.ViCall.Parms[2]]
+Label = "Time to wait"
+ArgVal = "1000 //10s"
+Type = 0
+WireRequirement = 1
+NumType = 4
+DisplayType = "Number (I32)"
+ConnectorNumber = 9
+
+[DEF, SF.Seq[9].Main[20].TS.SData.ViCall.Parms[2]]
+%NAME = "Time to wait"
+
+[SF.Seq[9].Main[20].TS.SData.ViCall.Parms[3]]
+Label = "error in "
+Type = 3
+WireRequirement = 1
+DisplayType = "Container"
+UseDefaultValues = True
+%HI: ArrayClusterEls = [2]
+ConnectorNumber = 8
+
+[DEF, SF.Seq[9].Main[20].TS.SData.ViCall.Parms[3].ArrayClusterEls]
+%[0] = "TYPE, VIParameterElement"
+%[1] = "TYPE, VIParameterElement"
+%[2] = "TYPE, VIParameterElement"
+
+[SF.Seq[9].Main[20].TS.SData.ViCall.Parms[3].ArrayClusterEls[0]]
+Label = "status"
+ArgVal = "False"
+Type = 2
+WireRequirement = 1
+DisplayType = "Boolean"
+UseDefaultValues = True
+
+[DEF, SF.Seq[9].Main[20].TS.SData.ViCall.Parms[3].ArrayClusterEls[0]]
+%NAME = "status"
+
+[SF.Seq[9].Main[20].TS.SData.ViCall.Parms[3].ArrayClusterEls[1]]
+Label = "code"
+ArgVal = "0"
+Type = 0
+WireRequirement = 1
+NumType = 4
+DisplayType = "Number (I32)"
+UseDefaultValues = True
+
+[DEF, SF.Seq[9].Main[20].TS.SData.ViCall.Parms[3].ArrayClusterEls[1]]
+%NAME = "code"
+
+[SF.Seq[9].Main[20].TS.SData.ViCall.Parms[3].ArrayClusterEls[2]]
+Label = "source"
+ArgVal = "\"\""
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+UseDefaultValues = True
+
+[DEF, SF.Seq[9].Main[20].TS.SData.ViCall.Parms[3].ArrayClusterEls[2]]
+%NAME = "source"
+
+[DEF, SF.Seq[9].Main[20].TS.SData.ViCall.Parms[3]]
+%NAME = "error in "
+
+[SF.Seq[9].Main[20].TS.SData.ViCall.Parms[4]]
+Label = "UTP IO Session out"
+Type = 4
+WireRequirement = 1
+ReferenceType = 3
+DisplayType = "Number (U32)"
+Direction = 1
+ConnectorNumber = 3
+
+[DEF, SF.Seq[9].Main[20].TS.SData.ViCall.Parms[4]]
+%NAME = "UTP IO Session out"
+
+[SF.Seq[9].Main[20].TS.SData.ViCall.Parms[5]]
+Label = "ExpiredTimeToWait?"
+ArgVal = "Locals.Actuator_ResetFailed"
+Type = 2
+WireRequirement = 1
+DisplayType = "Boolean"
+Direction = 1
+ConnectorNumber = 2
+
+[DEF, SF.Seq[9].Main[20].TS.SData.ViCall.Parms[5]]
+%NAME = "ExpiredTimeToWait?"
+
+[SF.Seq[9].Main[20].TS.SData.ViCall.Parms[6]]
+Label = "error out"
+ArgVal = "Step.Result.Error"
+Type = 3
+WireRequirement = 1
+DisplayType = "Container"
+%HI: ArrayClusterEls = [2]
+Direction = 1
+ConnectorNumber = 0
+LegacyClusterType = 2
+
+[DEF, SF.Seq[9].Main[20].TS.SData.ViCall.Parms[6].ArrayClusterEls]
+%[0] = "TYPE, VIParameterElement"
+%[1] = "TYPE, VIParameterElement"
+%[2] = "TYPE, VIParameterElement"
+
+[SF.Seq[9].Main[20].TS.SData.ViCall.Parms[6].ArrayClusterEls[0]]
+Label = "status"
+ArgVal = "Step.Result.Error.Occurred"
+Type = 2
+WireRequirement = 1
+DisplayType = "Boolean"
+
+[DEF, SF.Seq[9].Main[20].TS.SData.ViCall.Parms[6].ArrayClusterEls[0]]
+%NAME = "status"
+
+[SF.Seq[9].Main[20].TS.SData.ViCall.Parms[6].ArrayClusterEls[1]]
+Label = "code"
+ArgVal = "Step.Result.Error.Code"
+Type = 0
+WireRequirement = 1
+NumType = 4
+DisplayType = "Number (I32)"
+
+[DEF, SF.Seq[9].Main[20].TS.SData.ViCall.Parms[6].ArrayClusterEls[1]]
+%NAME = "code"
+
+[SF.Seq[9].Main[20].TS.SData.ViCall.Parms[6].ArrayClusterEls[2]]
+Label = "source"
+ArgVal = "Step.Result.Error.Msg"
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+
+[DEF, SF.Seq[9].Main[20].TS.SData.ViCall.Parms[6].ArrayClusterEls[2]]
+%NAME = "source"
+
+[DEF, SF.Seq[9].Main[20].TS.SData.ViCall.Parms[6]]
+%NAME = "error out"
+
+[SF.Seq[9].Main[20]]
+%COMMENT = "If Reset Failed, immediately stop reworking"
 
 [DEF, SF.Seq[9].Main[20]]
-%NAME = "End"
+%NAME = "Reset Actuator"
 
 [SF.Seq[9].Main[21].TS]
-Id = "ID#:XLZImeho7hG3adQli0T1uC"
+Id = "ID#:mA2haWDd7hGczDAvHim4wD"
+PostExpr = "Locals.Rework = 0"
 
 [DEF, SF.Seq[9].Main[21]]
-%NAME = "End"
+%NAME = "Set Rework to 0"
 
 [SF.Seq[9].Main[22].TS]
-Id = "ID#:XbZImeho7hG3adQli0T1uC"
-Icon = "ni_blank.ico"
-StatusExpr = "\"\""
-%FLG: StatusExpr = 1
+Id = "ID#:nhDPX2Dd7hGczDAvHim4wD"
+
+[DEF, SF.Seq[9].Main[22].TS]
+SData = "TYPE, FlexGStepAdditions"
+
+[SF.Seq[9].Main[22].TS.SData.ViCall]
+VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\Actuators\\Check if Actuator has Error.vi"
+Namespace = "Actuators.lvlib"
+VIDescription = "Check if Actuator has Error"
+TDChecksum = 925771036
+%HI: Parms = [5]
+
+[DEF, SF.Seq[9].Main[22].TS.SData.ViCall.Parms]
+%[0] = "TYPE, VIParameter"
+%[1] = "TYPE, VIParameter"
+%[2] = "TYPE, VIParameter"
+%[3] = "TYPE, VIParameter"
+%[4] = "TYPE, VIParameter"
+%[5] = "TYPE, VIParameter"
+
+[SF.Seq[9].Main[22].TS.SData.ViCall.Parms[0]]
+Label = "UTP IO Session in"
+ArgVal = "StationGlobals.UTPIOSession"
+Type = 4
+WireRequirement = 1
+ReferenceType = 3
+DisplayType = "Number (U32)"
+ConnectorNumber = 10
+
+[DEF, SF.Seq[9].Main[22].TS.SData.ViCall.Parms[0]]
+%NAME = "UTP IO Session in"
+
+[SF.Seq[9].Main[22].TS.SData.ViCall.Parms[1]]
+Label = "Actuator Name"
+ArgVal = "Parameters.Actuator_Name"
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+ConnectorNumber = 9
+
+[DEF, SF.Seq[9].Main[22].TS.SData.ViCall.Parms[1]]
+%NAME = "Actuator Name"
+
+[SF.Seq[9].Main[22].TS.SData.ViCall.Parms[2]]
+Label = "error in (no error)"
+Type = 3
+WireRequirement = 1
+DisplayType = "Container"
+UseDefaultValues = True
+%HI: ArrayClusterEls = [2]
+ConnectorNumber = 7
+
+[DEF, SF.Seq[9].Main[22].TS.SData.ViCall.Parms[2].ArrayClusterEls]
+%[0] = "TYPE, VIParameterElement"
+%[1] = "TYPE, VIParameterElement"
+%[2] = "TYPE, VIParameterElement"
+
+[SF.Seq[9].Main[22].TS.SData.ViCall.Parms[2].ArrayClusterEls[0]]
+Label = "status"
+ArgVal = "False"
+Type = 2
+WireRequirement = 1
+DisplayType = "Boolean"
+UseDefaultValues = True
+
+[DEF, SF.Seq[9].Main[22].TS.SData.ViCall.Parms[2].ArrayClusterEls[0]]
+%NAME = "status"
+
+[SF.Seq[9].Main[22].TS.SData.ViCall.Parms[2].ArrayClusterEls[1]]
+Label = "code"
+ArgVal = "0"
+Type = 0
+WireRequirement = 1
+NumType = 4
+DisplayType = "Number (I32)"
+UseDefaultValues = True
+
+[DEF, SF.Seq[9].Main[22].TS.SData.ViCall.Parms[2].ArrayClusterEls[1]]
+%NAME = "code"
+
+[SF.Seq[9].Main[22].TS.SData.ViCall.Parms[2].ArrayClusterEls[2]]
+Label = "source"
+ArgVal = "\"\""
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+UseDefaultValues = True
+
+[DEF, SF.Seq[9].Main[22].TS.SData.ViCall.Parms[2].ArrayClusterEls[2]]
+%NAME = "source"
+
+[DEF, SF.Seq[9].Main[22].TS.SData.ViCall.Parms[2]]
+%NAME = "error in (no error)"
+
+[SF.Seq[9].Main[22].TS.SData.ViCall.Parms[3]]
+Label = "UTP IO Session out"
+Type = 4
+WireRequirement = 1
+ReferenceType = 3
+DisplayType = "Number (U32)"
+Direction = 1
+ConnectorNumber = 3
+
+[DEF, SF.Seq[9].Main[22].TS.SData.ViCall.Parms[3]]
+%NAME = "UTP IO Session out"
+
+[SF.Seq[9].Main[22].TS.SData.ViCall.Parms[4]]
+Label = "Actuator has Error?"
+ArgVal = "Locals.Actuator_Error"
+Type = 2
+WireRequirement = 1
+DisplayType = "Boolean"
+Direction = 1
+ConnectorNumber = 2
+
+[DEF, SF.Seq[9].Main[22].TS.SData.ViCall.Parms[4]]
+%NAME = "Actuator has Error?"
+
+[SF.Seq[9].Main[22].TS.SData.ViCall.Parms[5]]
+Label = "error out"
+ArgVal = "Step.Result.Error"
+Type = 3
+WireRequirement = 1
+DisplayType = "Container"
+%HI: ArrayClusterEls = [2]
+Direction = 1
+ConnectorNumber = 0
+LegacyClusterType = 2
+
+[DEF, SF.Seq[9].Main[22].TS.SData.ViCall.Parms[5].ArrayClusterEls]
+%[0] = "TYPE, VIParameterElement"
+%[1] = "TYPE, VIParameterElement"
+%[2] = "TYPE, VIParameterElement"
+
+[SF.Seq[9].Main[22].TS.SData.ViCall.Parms[5].ArrayClusterEls[0]]
+Label = "status"
+ArgVal = "Step.Result.Error.Occurred"
+Type = 2
+WireRequirement = 1
+DisplayType = "Boolean"
+
+[DEF, SF.Seq[9].Main[22].TS.SData.ViCall.Parms[5].ArrayClusterEls[0]]
+%NAME = "status"
+
+[SF.Seq[9].Main[22].TS.SData.ViCall.Parms[5].ArrayClusterEls[1]]
+Label = "code"
+ArgVal = "Step.Result.Error.Code"
+Type = 0
+WireRequirement = 1
+NumType = 4
+DisplayType = "Number (I32)"
+
+[DEF, SF.Seq[9].Main[22].TS.SData.ViCall.Parms[5].ArrayClusterEls[1]]
+%NAME = "code"
+
+[SF.Seq[9].Main[22].TS.SData.ViCall.Parms[5].ArrayClusterEls[2]]
+Label = "source"
+ArgVal = "Step.Result.Error.Msg"
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+
+[DEF, SF.Seq[9].Main[22].TS.SData.ViCall.Parms[5].ArrayClusterEls[2]]
+%NAME = "source"
+
+[DEF, SF.Seq[9].Main[22].TS.SData.ViCall.Parms[5]]
+%NAME = "error out"
+
+[DEF, SF.Seq[9].Main[22]]
+%NAME = "Check actuator Error"
 
 [SF.Seq[9].Main[23].TS]
-Id = "ID#:XrZImeho7hG3adQli0T1uC"
-
-[SF.Seq[9].Main[23]]
-ConditionExpr = "(Locals.Actuator_Error == True && Locals.Rework == 0)  || (Locals.ActuatorWasReady == False)"
-%COMMENT = "In case that we have an error after rework 2 times => Complete Error"
+Id = "ID#:WbZImeho7hG3adQli0T1uC"
 
 [DEF, SF.Seq[9].Main[23]]
-%NAME = "If"
+%NAME = "Else"
 
 [SF.Seq[9].Main[24].TS]
-Id = "ID#:X7ZImeho7hG3adQli0T1uC"
+Id = "ID#:WrZImeho7hG3adQli0T1uC"
 
 [DEF, SF.Seq[9].Main[24].TS]
 SData = "TYPE, FlexGStepAdditions"
 
 [SF.Seq[9].Main[24].TS.SData.ViCall]
-VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\Actuators\\Read Error Code.vi"
+VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\Actuators\\Check Result of the actuation.vi"
 Namespace = "Actuators.lvlib"
-VIDescription = "Read Error Code and Error Text"
-TDChecksum = 800915831
+VIDescription = "Check result of the actuation"
+TDChecksum = -27966825
 %HI: Parms = [5]
 
 [DEF, SF.Seq[9].Main[24].TS.SData.ViCall.Parms]
@@ -16610,7 +16842,7 @@ ConnectorNumber = 11
 %NAME = "UTP IO Session in"
 
 [SF.Seq[9].Main[24].TS.SData.ViCall.Parms[1]]
-Label = "Actuator Name"
+Label = "Actuator name"
 ArgVal = "Parameters.Actuator_Name"
 Type = 1
 WireRequirement = 1
@@ -16618,7 +16850,7 @@ DisplayType = "ASCII String"
 ConnectorNumber = 10
 
 [DEF, SF.Seq[9].Main[24].TS.SData.ViCall.Parms[1]]
-%NAME = "Actuator Name"
+%NAME = "Actuator name"
 
 [SF.Seq[9].Main[24].TS.SData.ViCall.Parms[2]]
 Label = "error in "
@@ -16684,8 +16916,8 @@ ConnectorNumber = 3
 %NAME = "UTP IO Session out"
 
 [SF.Seq[9].Main[24].TS.SData.ViCall.Parms[4]]
-Label = "Error Code"
-ArgVal = "Locals.Actuator_ErrorCode"
+Label = "Result"
+ArgVal = "Locals.Actuator_Result"
 Type = 0
 WireRequirement = 1
 NumType = 2
@@ -16694,7 +16926,7 @@ Direction = 1
 ConnectorNumber = 2
 
 [DEF, SF.Seq[9].Main[24].TS.SData.ViCall.Parms[4]]
-%NAME = "Error Code"
+%NAME = "Result"
 
 [SF.Seq[9].Main[24].TS.SData.ViCall.Parms[5]]
 Label = "error out"
@@ -16747,80 +16979,1202 @@ DisplayType = "ASCII String"
 %NAME = "error out"
 
 [DEF, SF.Seq[9].Main[24]]
-%NAME = "Read Error Code"
+%NAME = "Check Result of the actuation"
 
 [SF.Seq[9].Main[25].TS]
+Id = "ID#:W7ZImeho7hG3adQli0T1uC"
+
+[DEF, SF.Seq[9].Main[25]]
+%NAME = "End"
+
+[SF.Seq[9].Main[26].TS]
+Id = "ID#:XLZImeho7hG3adQli0T1uC"
+
+[DEF, SF.Seq[9].Main[26]]
+%NAME = "End"
+
+[SF.Seq[9].Main[27].TS]
+Id = "ID#:EFvcDpTf7hGcziqHuqTN1A"
+
+[DEF, SF.Seq[9].Main[27]]
+%NAME = "Else"
+
+[SF.Seq[9].Main[28].TS]
+Id = "ID#:mmhjZZbf7hGcziqHuqTN1A"
+
+[DEF, SF.Seq[9].Main[28].TS]
+SData = "TYPE, FlexGStepAdditions"
+
+[SF.Seq[9].Main[28].TS.SData.ViCall]
+VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\Actuators\\Set Target.vi"
+Namespace = "Actuators.lvlib"
+VIDescription Line0001 = "Target 100 - Home position\nTarget 101 - Work position\nExpiredTimeToWait? => Rising/Falling edge wasn't detected\nThis "
+VIDescription Line0002 = "VI will perform actuator action, if actutor is Ready (No errors)\nReading period is 10ms\n"
+TDChecksum = 602567706
+%HI: Parms = [6]
+
+[DEF, SF.Seq[9].Main[28].TS.SData.ViCall.Parms]
+%[0] = "TYPE, VIParameter"
+%[1] = "TYPE, VIParameter"
+%[2] = "TYPE, VIParameter"
+%[3] = "TYPE, VIParameter"
+%[4] = "TYPE, VIParameter"
+%[5] = "TYPE, VIParameter"
+%[6] = "TYPE, VIParameter"
+
+[SF.Seq[9].Main[28].TS.SData.ViCall.Parms[0]]
+Label = "UTP IO Session in"
+ArgVal = "StationGlobals.UTPIOSession"
+Type = 4
+WireRequirement = 1
+ReferenceType = 3
+DisplayType = "Number (U32)"
+ConnectorNumber = 10
+
+[DEF, SF.Seq[9].Main[28].TS.SData.ViCall.Parms[0]]
+%NAME = "UTP IO Session in"
+
+[SF.Seq[9].Main[28].TS.SData.ViCall.Parms[1]]
+Label = "Actuator name"
+ArgVal = "Parameters.Actuator_Name"
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+ConnectorNumber = 9
+
+[DEF, SF.Seq[9].Main[28].TS.SData.ViCall.Parms[1]]
+%NAME = "Actuator name"
+
+[SF.Seq[9].Main[28].TS.SData.ViCall.Parms[2]]
+Label = "Target"
+ArgVal = "Parameters.Actuator_Target"
+Type = 0
+WireRequirement = 1
+NumType = 2
+DisplayType = "Number (I16)"
+ConnectorNumber = 8
+
+[DEF, SF.Seq[9].Main[28].TS.SData.ViCall.Parms[2]]
+%NAME = "Target"
+
+[SF.Seq[9].Main[28].TS.SData.ViCall.Parms[3]]
+Label = "error in "
+Type = 3
+WireRequirement = 1
+DisplayType = "Container"
+UseDefaultValues = True
+%HI: ArrayClusterEls = [2]
+ConnectorNumber = 7
+
+[DEF, SF.Seq[9].Main[28].TS.SData.ViCall.Parms[3].ArrayClusterEls]
+%[0] = "TYPE, VIParameterElement"
+%[1] = "TYPE, VIParameterElement"
+%[2] = "TYPE, VIParameterElement"
+
+[SF.Seq[9].Main[28].TS.SData.ViCall.Parms[3].ArrayClusterEls[0]]
+Label = "status"
+ArgVal = "False"
+Type = 2
+WireRequirement = 1
+DisplayType = "Boolean"
+UseDefaultValues = True
+
+[DEF, SF.Seq[9].Main[28].TS.SData.ViCall.Parms[3].ArrayClusterEls[0]]
+%NAME = "status"
+
+[SF.Seq[9].Main[28].TS.SData.ViCall.Parms[3].ArrayClusterEls[1]]
+Label = "code"
+ArgVal = "0"
+Type = 0
+WireRequirement = 1
+NumType = 4
+DisplayType = "Number (I32)"
+UseDefaultValues = True
+
+[DEF, SF.Seq[9].Main[28].TS.SData.ViCall.Parms[3].ArrayClusterEls[1]]
+%NAME = "code"
+
+[SF.Seq[9].Main[28].TS.SData.ViCall.Parms[3].ArrayClusterEls[2]]
+Label = "source"
+ArgVal = "\"\""
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+UseDefaultValues = True
+
+[DEF, SF.Seq[9].Main[28].TS.SData.ViCall.Parms[3].ArrayClusterEls[2]]
+%NAME = "source"
+
+[DEF, SF.Seq[9].Main[28].TS.SData.ViCall.Parms[3]]
+%NAME = "error in "
+
+[SF.Seq[9].Main[28].TS.SData.ViCall.Parms[4]]
+Label = "UTP IO Session out "
+Type = 4
+WireRequirement = 1
+ReferenceType = 3
+DisplayType = "Number (U32)"
+Direction = 1
+ConnectorNumber = 3
+
+[DEF, SF.Seq[9].Main[28].TS.SData.ViCall.Parms[4]]
+%NAME = "UTP IO Session out "
+
+[SF.Seq[9].Main[28].TS.SData.ViCall.Parms[5]]
+Label = "Actuator was Ready?"
+ArgVal = "Locals.ActuatorWasReady"
+Type = 2
+WireRequirement = 1
+DisplayType = "Boolean"
+Direction = 1
+ConnectorNumber = 2
+
+[DEF, SF.Seq[9].Main[28].TS.SData.ViCall.Parms[5]]
+%NAME = "Actuator was Ready?"
+
+[SF.Seq[9].Main[28].TS.SData.ViCall.Parms[6]]
+Label = "error out "
+Type = 3
+WireRequirement = 1
+DisplayType = "Container"
+%HI: ArrayClusterEls = [2]
+Direction = 1
+ConnectorNumber = 0
+
+[DEF, SF.Seq[9].Main[28].TS.SData.ViCall.Parms[6].ArrayClusterEls]
+%[0] = "TYPE, VIParameterElement"
+%[1] = "TYPE, VIParameterElement"
+%[2] = "TYPE, VIParameterElement"
+
+[SF.Seq[9].Main[28].TS.SData.ViCall.Parms[6].ArrayClusterEls[0]]
+Label = "status"
+Type = 2
+WireRequirement = 1
+DisplayType = "Boolean"
+
+[DEF, SF.Seq[9].Main[28].TS.SData.ViCall.Parms[6].ArrayClusterEls[0]]
+%NAME = "status"
+
+[SF.Seq[9].Main[28].TS.SData.ViCall.Parms[6].ArrayClusterEls[1]]
+Label = "code"
+Type = 0
+WireRequirement = 1
+NumType = 4
+DisplayType = "Number (I32)"
+
+[DEF, SF.Seq[9].Main[28].TS.SData.ViCall.Parms[6].ArrayClusterEls[1]]
+%NAME = "code"
+
+[SF.Seq[9].Main[28].TS.SData.ViCall.Parms[6].ArrayClusterEls[2]]
+Label = "source"
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+
+[DEF, SF.Seq[9].Main[28].TS.SData.ViCall.Parms[6].ArrayClusterEls[2]]
+%NAME = "source"
+
+[DEF, SF.Seq[9].Main[28].TS.SData.ViCall.Parms[6]]
+%NAME = "error out "
+
+[DEF, SF.Seq[9].Main[28]]
+%NAME = "Set Target"
+
+[SF.Seq[9].Main[29].TS]
+Id = "ID#:ElvcDpTf7hGcziqHuqTN1A"
+
+[DEF, SF.Seq[9].Main[29].TS]
+SData = "TYPE, FlexGStepAdditions"
+
+[SF.Seq[9].Main[29].TS.SData.ViCall]
+VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\Actuators\\Processing the actuator action without wait for Running Signal.vi"
+Namespace = "Actuators.lvlib"
+VIDescription = "Processing actutor action\nPeriod for reading is 10ms"
+TDChecksum = -1346249713
+%HI: Parms = [3]
+
+[DEF, SF.Seq[9].Main[29].TS.SData.ViCall.Parms]
+%[0] = "TYPE, VIParameter"
+%[1] = "TYPE, VIParameter"
+%[2] = "TYPE, VIParameter"
+%[3] = "TYPE, VIParameter"
+
+[SF.Seq[9].Main[29].TS.SData.ViCall.Parms[0]]
+Label = "UTP IO Session in"
+ArgVal = "StationGlobals.UTPIOSession"
+Type = 4
+WireRequirement = 1
+ReferenceType = 3
+DisplayType = "Number (U32)"
+ConnectorNumber = 10
+
+[DEF, SF.Seq[9].Main[29].TS.SData.ViCall.Parms[0]]
+%NAME = "UTP IO Session in"
+
+[SF.Seq[9].Main[29].TS.SData.ViCall.Parms[1]]
+Label = "Time to wait"
+ArgVal = "999"
+Type = 0
+WireRequirement = 1
+NumType = 4
+DisplayType = "Number (I32)"
+UseDefaultValues = True
+ConnectorNumber = 9
+
+[DEF, SF.Seq[9].Main[29].TS.SData.ViCall.Parms[1]]
+%NAME = "Time to wait"
+
+[SF.Seq[9].Main[29].TS.SData.ViCall.Parms[2]]
+Label = "Actuator Name"
+ArgVal = "Parameters.Actuator_Name"
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+ConnectorNumber = 8
+
+[DEF, SF.Seq[9].Main[29].TS.SData.ViCall.Parms[2]]
+%NAME = "Actuator Name"
+
+[SF.Seq[9].Main[29].TS.SData.ViCall.Parms[3]]
+Label = "error in (no error)"
+Type = 3
+WireRequirement = 1
+DisplayType = "Container"
+UseDefaultValues = True
+%HI: ArrayClusterEls = [2]
+ConnectorNumber = 7
+
+[DEF, SF.Seq[9].Main[29].TS.SData.ViCall.Parms[3].ArrayClusterEls]
+%[0] = "TYPE, VIParameterElement"
+%[1] = "TYPE, VIParameterElement"
+%[2] = "TYPE, VIParameterElement"
+
+[SF.Seq[9].Main[29].TS.SData.ViCall.Parms[3].ArrayClusterEls[0]]
+Label = "status"
+ArgVal = "False"
+Type = 2
+WireRequirement = 1
+DisplayType = "Boolean"
+UseDefaultValues = True
+
+[DEF, SF.Seq[9].Main[29].TS.SData.ViCall.Parms[3].ArrayClusterEls[0]]
+%NAME = "status"
+
+[SF.Seq[9].Main[29].TS.SData.ViCall.Parms[3].ArrayClusterEls[1]]
+Label = "code"
+ArgVal = "0"
+Type = 0
+WireRequirement = 1
+NumType = 4
+DisplayType = "Number (I32)"
+UseDefaultValues = True
+
+[DEF, SF.Seq[9].Main[29].TS.SData.ViCall.Parms[3].ArrayClusterEls[1]]
+%NAME = "code"
+
+[SF.Seq[9].Main[29].TS.SData.ViCall.Parms[3].ArrayClusterEls[2]]
+Label = "source"
+ArgVal = "\"\""
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+UseDefaultValues = True
+
+[DEF, SF.Seq[9].Main[29].TS.SData.ViCall.Parms[3].ArrayClusterEls[2]]
+%NAME = "source"
+
+[DEF, SF.Seq[9].Main[29].TS.SData.ViCall.Parms[3]]
+%NAME = "error in (no error)"
+
+[DEF, SF.Seq[9].Main[29]]
+%NAME = "Send Execute Signal"
+
+[SF.Seq[9].Main[30].TS]
+Id = "ID#:7Nx9rZTf7hGcziqHuqTN1A"
+PreCond = "Parameters.Actuator_Name != \"ST5_CAMERA\""
+
+[DEF, SF.Seq[9].Main[30].TS]
+SData = "TYPE, FlexGStepAdditions"
+
+[SF.Seq[9].Main[30].TS.SData.ViCall]
+VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\Actuators\\Check if Actuator is in Target position.vi"
+Namespace = "Actuators.lvlib"
+TDChecksum = 1527109532
+%HI: Parms = [6]
+
+[DEF, SF.Seq[9].Main[30].TS.SData.ViCall.Parms]
+%[0] = "TYPE, VIParameter"
+%[1] = "TYPE, VIParameter"
+%[2] = "TYPE, VIParameter"
+%[3] = "TYPE, VIParameter"
+%[4] = "TYPE, VIParameter"
+%[5] = "TYPE, VIParameter"
+%[6] = "TYPE, VIParameter"
+
+[SF.Seq[9].Main[30].TS.SData.ViCall.Parms[0]]
+Label = "UTP IO Session in"
+ArgVal = "StationGlobals.UTPIOSession"
+Type = 4
+WireRequirement = 1
+ReferenceType = 3
+DisplayType = "Number (U32)"
+ConnectorNumber = 11
+
+[DEF, SF.Seq[9].Main[30].TS.SData.ViCall.Parms[0]]
+%NAME = "UTP IO Session in"
+
+[SF.Seq[9].Main[30].TS.SData.ViCall.Parms[1]]
+Label = "Actuator name"
+ArgVal = "Parameters.Actuator_Name"
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+ConnectorNumber = 10
+
+[DEF, SF.Seq[9].Main[30].TS.SData.ViCall.Parms[1]]
+%NAME = "Actuator name"
+
+[SF.Seq[9].Main[30].TS.SData.ViCall.Parms[2]]
+Label = "Target"
+ArgVal = "Parameters.Actuator_Target"
+Type = 0
+WireRequirement = 1
+NumType = 2
+DisplayType = "Number (I16)"
+ConnectorNumber = 9
+
+[DEF, SF.Seq[9].Main[30].TS.SData.ViCall.Parms[2]]
+%NAME = "Target"
+
+[SF.Seq[9].Main[30].TS.SData.ViCall.Parms[3]]
+Label = "error in "
+Type = 3
+WireRequirement = 1
+DisplayType = "Container"
+UseDefaultValues = True
+%HI: ArrayClusterEls = [2]
+ConnectorNumber = 8
+
+[DEF, SF.Seq[9].Main[30].TS.SData.ViCall.Parms[3].ArrayClusterEls]
+%[0] = "TYPE, VIParameterElement"
+%[1] = "TYPE, VIParameterElement"
+%[2] = "TYPE, VIParameterElement"
+
+[SF.Seq[9].Main[30].TS.SData.ViCall.Parms[3].ArrayClusterEls[0]]
+Label = "status"
+ArgVal = "False"
+Type = 2
+WireRequirement = 1
+DisplayType = "Boolean"
+UseDefaultValues = True
+
+[DEF, SF.Seq[9].Main[30].TS.SData.ViCall.Parms[3].ArrayClusterEls[0]]
+%NAME = "status"
+
+[SF.Seq[9].Main[30].TS.SData.ViCall.Parms[3].ArrayClusterEls[1]]
+Label = "code"
+ArgVal = "0"
+Type = 0
+WireRequirement = 1
+NumType = 4
+DisplayType = "Number (I32)"
+UseDefaultValues = True
+
+[DEF, SF.Seq[9].Main[30].TS.SData.ViCall.Parms[3].ArrayClusterEls[1]]
+%NAME = "code"
+
+[SF.Seq[9].Main[30].TS.SData.ViCall.Parms[3].ArrayClusterEls[2]]
+Label = "source"
+ArgVal = "\"\""
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+UseDefaultValues = True
+
+[DEF, SF.Seq[9].Main[30].TS.SData.ViCall.Parms[3].ArrayClusterEls[2]]
+%NAME = "source"
+
+[DEF, SF.Seq[9].Main[30].TS.SData.ViCall.Parms[3]]
+%NAME = "error in "
+
+[SF.Seq[9].Main[30].TS.SData.ViCall.Parms[4]]
+Label = "UTP IO Session out"
+Type = 4
+WireRequirement = 1
+ReferenceType = 3
+DisplayType = "Number (U32)"
+Direction = 1
+ConnectorNumber = 3
+
+[DEF, SF.Seq[9].Main[30].TS.SData.ViCall.Parms[4]]
+%NAME = "UTP IO Session out"
+
+[SF.Seq[9].Main[30].TS.SData.ViCall.Parms[5]]
+Label = "Target Position Reached?"
+ArgVal = "Locals.TargetPositionReached"
+Type = 2
+WireRequirement = 1
+DisplayType = "Boolean"
+Direction = 1
+ConnectorNumber = 2
+
+[DEF, SF.Seq[9].Main[30].TS.SData.ViCall.Parms[5]]
+%NAME = "Target Position Reached?"
+
+[SF.Seq[9].Main[30].TS.SData.ViCall.Parms[6]]
+Label = "error out"
+ArgVal = "Step.Result.Error"
+Type = 3
+WireRequirement = 1
+DisplayType = "Container"
+%HI: ArrayClusterEls = [2]
+Direction = 1
+ConnectorNumber = 0
+LegacyClusterType = 2
+
+[DEF, SF.Seq[9].Main[30].TS.SData.ViCall.Parms[6].ArrayClusterEls]
+%[0] = "TYPE, VIParameterElement"
+%[1] = "TYPE, VIParameterElement"
+%[2] = "TYPE, VIParameterElement"
+
+[SF.Seq[9].Main[30].TS.SData.ViCall.Parms[6].ArrayClusterEls[0]]
+Label = "status"
+ArgVal = "Step.Result.Error.Occurred"
+Type = 2
+WireRequirement = 1
+DisplayType = "Boolean"
+
+[DEF, SF.Seq[9].Main[30].TS.SData.ViCall.Parms[6].ArrayClusterEls[0]]
+%NAME = "status"
+
+[SF.Seq[9].Main[30].TS.SData.ViCall.Parms[6].ArrayClusterEls[1]]
+Label = "code"
+ArgVal = "Step.Result.Error.Code"
+Type = 0
+WireRequirement = 1
+NumType = 4
+DisplayType = "Number (I32)"
+
+[DEF, SF.Seq[9].Main[30].TS.SData.ViCall.Parms[6].ArrayClusterEls[1]]
+%NAME = "code"
+
+[SF.Seq[9].Main[30].TS.SData.ViCall.Parms[6].ArrayClusterEls[2]]
+Label = "source"
+ArgVal = "Step.Result.Error.Msg"
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+
+[DEF, SF.Seq[9].Main[30].TS.SData.ViCall.Parms[6].ArrayClusterEls[2]]
+%NAME = "source"
+
+[DEF, SF.Seq[9].Main[30].TS.SData.ViCall.Parms[6]]
+%NAME = "error out"
+
+[DEF, SF.Seq[9].Main[30]]
+%NAME = "Check if actuator is in Target position"
+
+[SF.Seq[9].Main[31].TS]
+Id = "ID#:r1MBY5jf7hGcziqHuqTN1A"
+PostExpr = "Locals.TwoSecondesElapsed = False,\nLocals.Counter = 0"
+
+[DEF, SF.Seq[9].Main[31]]
+%NAME = "Set Error Parameters"
+
+[SF.Seq[9].Main[32].TS]
+Id = "ID#:MIi0SJjf7hGcziqHuqTN1A"
+
+[SF.Seq[9].Main[32]]
+ConditionExpr = "Locals.TargetPositionReached == False && Locals.TwoSecondesElapsed == False"
+
+[DEF, SF.Seq[9].Main[32]]
+%NAME = "While"
+
+[SF.Seq[9].Main[33].TS]
+Id = "ID#:UuE9nJjf7hGcziqHuqTN1A"
+PreCond = "Parameters.Actuator_Name != \"ST5_CAMERA\""
+
+[DEF, SF.Seq[9].Main[33].TS]
+SData = "TYPE, FlexGStepAdditions"
+
+[SF.Seq[9].Main[33].TS.SData.ViCall]
+VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\Actuators\\Check if Actuator is in Target position.vi"
+Namespace = "Actuators.lvlib"
+TDChecksum = 1527109532
+%HI: Parms = [6]
+
+[DEF, SF.Seq[9].Main[33].TS.SData.ViCall.Parms]
+%[0] = "TYPE, VIParameter"
+%[1] = "TYPE, VIParameter"
+%[2] = "TYPE, VIParameter"
+%[3] = "TYPE, VIParameter"
+%[4] = "TYPE, VIParameter"
+%[5] = "TYPE, VIParameter"
+%[6] = "TYPE, VIParameter"
+
+[SF.Seq[9].Main[33].TS.SData.ViCall.Parms[0]]
+Label = "UTP IO Session in"
+ArgVal = "StationGlobals.UTPIOSession"
+Type = 4
+WireRequirement = 1
+ReferenceType = 3
+DisplayType = "Number (U32)"
+ConnectorNumber = 11
+
+[DEF, SF.Seq[9].Main[33].TS.SData.ViCall.Parms[0]]
+%NAME = "UTP IO Session in"
+
+[SF.Seq[9].Main[33].TS.SData.ViCall.Parms[1]]
+Label = "Actuator name"
+ArgVal = "Parameters.Actuator_Name"
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+ConnectorNumber = 10
+
+[DEF, SF.Seq[9].Main[33].TS.SData.ViCall.Parms[1]]
+%NAME = "Actuator name"
+
+[SF.Seq[9].Main[33].TS.SData.ViCall.Parms[2]]
+Label = "Target"
+ArgVal = "Parameters.Actuator_Target"
+Type = 0
+WireRequirement = 1
+NumType = 2
+DisplayType = "Number (I16)"
+ConnectorNumber = 9
+
+[DEF, SF.Seq[9].Main[33].TS.SData.ViCall.Parms[2]]
+%NAME = "Target"
+
+[SF.Seq[9].Main[33].TS.SData.ViCall.Parms[3]]
+Label = "error in "
+Type = 3
+WireRequirement = 1
+DisplayType = "Container"
+UseDefaultValues = True
+%HI: ArrayClusterEls = [2]
+ConnectorNumber = 8
+
+[DEF, SF.Seq[9].Main[33].TS.SData.ViCall.Parms[3].ArrayClusterEls]
+%[0] = "TYPE, VIParameterElement"
+%[1] = "TYPE, VIParameterElement"
+%[2] = "TYPE, VIParameterElement"
+
+[SF.Seq[9].Main[33].TS.SData.ViCall.Parms[3].ArrayClusterEls[0]]
+Label = "status"
+ArgVal = "False"
+Type = 2
+WireRequirement = 1
+DisplayType = "Boolean"
+UseDefaultValues = True
+
+[DEF, SF.Seq[9].Main[33].TS.SData.ViCall.Parms[3].ArrayClusterEls[0]]
+%NAME = "status"
+
+[SF.Seq[9].Main[33].TS.SData.ViCall.Parms[3].ArrayClusterEls[1]]
+Label = "code"
+ArgVal = "0"
+Type = 0
+WireRequirement = 1
+NumType = 4
+DisplayType = "Number (I32)"
+UseDefaultValues = True
+
+[DEF, SF.Seq[9].Main[33].TS.SData.ViCall.Parms[3].ArrayClusterEls[1]]
+%NAME = "code"
+
+[SF.Seq[9].Main[33].TS.SData.ViCall.Parms[3].ArrayClusterEls[2]]
+Label = "source"
+ArgVal = "\"\""
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+UseDefaultValues = True
+
+[DEF, SF.Seq[9].Main[33].TS.SData.ViCall.Parms[3].ArrayClusterEls[2]]
+%NAME = "source"
+
+[DEF, SF.Seq[9].Main[33].TS.SData.ViCall.Parms[3]]
+%NAME = "error in "
+
+[SF.Seq[9].Main[33].TS.SData.ViCall.Parms[4]]
+Label = "UTP IO Session out"
+Type = 4
+WireRequirement = 1
+ReferenceType = 3
+DisplayType = "Number (U32)"
+Direction = 1
+ConnectorNumber = 3
+
+[DEF, SF.Seq[9].Main[33].TS.SData.ViCall.Parms[4]]
+%NAME = "UTP IO Session out"
+
+[SF.Seq[9].Main[33].TS.SData.ViCall.Parms[5]]
+Label = "Target Position Reached?"
+ArgVal = "Locals.TargetPositionReached"
+Type = 2
+WireRequirement = 1
+DisplayType = "Boolean"
+Direction = 1
+ConnectorNumber = 2
+
+[DEF, SF.Seq[9].Main[33].TS.SData.ViCall.Parms[5]]
+%NAME = "Target Position Reached?"
+
+[SF.Seq[9].Main[33].TS.SData.ViCall.Parms[6]]
+Label = "error out"
+ArgVal = "Step.Result.Error"
+Type = 3
+WireRequirement = 1
+DisplayType = "Container"
+%HI: ArrayClusterEls = [2]
+Direction = 1
+ConnectorNumber = 0
+LegacyClusterType = 2
+
+[DEF, SF.Seq[9].Main[33].TS.SData.ViCall.Parms[6].ArrayClusterEls]
+%[0] = "TYPE, VIParameterElement"
+%[1] = "TYPE, VIParameterElement"
+%[2] = "TYPE, VIParameterElement"
+
+[SF.Seq[9].Main[33].TS.SData.ViCall.Parms[6].ArrayClusterEls[0]]
+Label = "status"
+ArgVal = "Step.Result.Error.Occurred"
+Type = 2
+WireRequirement = 1
+DisplayType = "Boolean"
+
+[DEF, SF.Seq[9].Main[33].TS.SData.ViCall.Parms[6].ArrayClusterEls[0]]
+%NAME = "status"
+
+[SF.Seq[9].Main[33].TS.SData.ViCall.Parms[6].ArrayClusterEls[1]]
+Label = "code"
+ArgVal = "Step.Result.Error.Code"
+Type = 0
+WireRequirement = 1
+NumType = 4
+DisplayType = "Number (I32)"
+
+[DEF, SF.Seq[9].Main[33].TS.SData.ViCall.Parms[6].ArrayClusterEls[1]]
+%NAME = "code"
+
+[SF.Seq[9].Main[33].TS.SData.ViCall.Parms[6].ArrayClusterEls[2]]
+Label = "source"
+ArgVal = "Step.Result.Error.Msg"
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+
+[DEF, SF.Seq[9].Main[33].TS.SData.ViCall.Parms[6].ArrayClusterEls[2]]
+%NAME = "source"
+
+[DEF, SF.Seq[9].Main[33].TS.SData.ViCall.Parms[6]]
+%NAME = "error out"
+
+[DEF, SF.Seq[9].Main[33]]
+%NAME = "Check if actuator is in Target position"
+
+[SF.Seq[9].Main[34].TS]
+Id = "ID#:Dag6NJjf7hGcziqHuqTN1A"
+%HI: AdditionalResultsHints = [0]
+
+[DEF, SF.Seq[9].Main[34].TS.AdditionalResultsHints]
+%[0] = "TYPE, NI_CustomResult"
+
+[SF.Seq[9].Main[34].TS.AdditionalResultsHints[0]]
+Name = "ResStr(\"NI_WAIT_STEP_TYPE\", \"TIME_TO_WAIT\")"
+ValueToLog = "Evaluate(Step.TimeExpr)"
+
+[SF.Seq[9].Main[34]]
+SeqCallName = "End"
+TimeExpr = "0.05"
+
+[DEF, SF.Seq[9].Main[34]]
+%NAME = "Wait 50ms"
+
+[SF.Seq[9].Main[35].TS]
+Id = "ID#:PB4wjJjf7hGcziqHuqTN1A"
+PostExpr = "Locals.Counter++"
+
+[DEF, SF.Seq[9].Main[35]]
+%NAME = "Increase Counter"
+
+[SF.Seq[9].Main[36].TS]
+Id = "ID#:x91arJjf7hGcziqHuqTN1A"
+
+[SF.Seq[9].Main[36]]
+ConditionExpr = "Locals.Counter > 40"
+
+[DEF, SF.Seq[9].Main[36]]
+%NAME = "If"
+
+[SF.Seq[9].Main[37].TS]
+Id = "ID#:nFj0w5jf7hGcziqHuqTN1A"
+PostExpr = "Locals.TwoSecondesElapsed = True"
+
+[DEF, SF.Seq[9].Main[37]]
+%NAME = "Increase Counter"
+
+[SF.Seq[9].Main[38].TS]
+Id = "ID#:yN1arJjf7hGcziqHuqTN1A"
+
+[DEF, SF.Seq[9].Main[38]]
+%NAME = "End"
+
+[SF.Seq[9].Main[39].TS]
+Id = "ID#:Moi0SJjf7hGcziqHuqTN1A"
+
+[DEF, SF.Seq[9].Main[39]]
+%NAME = "End"
+
+[SF.Seq[9].Main[40].TS]
+Id = "ID#:y8Rwy5jf7hGcziqHuqTN1A"
+
+[DEF, SF.Seq[9].Main[40].TS]
+SData = "TYPE, FlexGStepAdditions"
+
+[SF.Seq[9].Main[40].TS.SData.ViCall]
+VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\Actuators\\Read Error Code.vi"
+Namespace = "Actuators.lvlib"
+VIDescription = "Read Error Code and Error Text"
+TDChecksum = 800915831
+%HI: Parms = [5]
+
+[DEF, SF.Seq[9].Main[40].TS.SData.ViCall.Parms]
+%[0] = "TYPE, VIParameter"
+%[1] = "TYPE, VIParameter"
+%[2] = "TYPE, VIParameter"
+%[3] = "TYPE, VIParameter"
+%[4] = "TYPE, VIParameter"
+%[5] = "TYPE, VIParameter"
+
+[SF.Seq[9].Main[40].TS.SData.ViCall.Parms[0]]
+Label = "UTP IO Session in"
+ArgVal = "StationGlobals.UTPIOSession"
+Type = 4
+WireRequirement = 1
+ReferenceType = 3
+DisplayType = "Number (U32)"
+ConnectorNumber = 11
+
+[DEF, SF.Seq[9].Main[40].TS.SData.ViCall.Parms[0]]
+%NAME = "UTP IO Session in"
+
+[SF.Seq[9].Main[40].TS.SData.ViCall.Parms[1]]
+Label = "Actuator Name"
+ArgVal = "Parameters.Actuator_Name"
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+ConnectorNumber = 10
+
+[DEF, SF.Seq[9].Main[40].TS.SData.ViCall.Parms[1]]
+%NAME = "Actuator Name"
+
+[SF.Seq[9].Main[40].TS.SData.ViCall.Parms[2]]
+Label = "error in "
+Type = 3
+WireRequirement = 1
+DisplayType = "Container"
+UseDefaultValues = True
+%HI: ArrayClusterEls = [2]
+ConnectorNumber = 8
+
+[DEF, SF.Seq[9].Main[40].TS.SData.ViCall.Parms[2].ArrayClusterEls]
+%[0] = "TYPE, VIParameterElement"
+%[1] = "TYPE, VIParameterElement"
+%[2] = "TYPE, VIParameterElement"
+
+[SF.Seq[9].Main[40].TS.SData.ViCall.Parms[2].ArrayClusterEls[0]]
+Label = "status"
+ArgVal = "False"
+Type = 2
+WireRequirement = 1
+DisplayType = "Boolean"
+UseDefaultValues = True
+
+[DEF, SF.Seq[9].Main[40].TS.SData.ViCall.Parms[2].ArrayClusterEls[0]]
+%NAME = "status"
+
+[SF.Seq[9].Main[40].TS.SData.ViCall.Parms[2].ArrayClusterEls[1]]
+Label = "code"
+ArgVal = "0"
+Type = 0
+WireRequirement = 1
+NumType = 4
+DisplayType = "Number (I32)"
+UseDefaultValues = True
+
+[DEF, SF.Seq[9].Main[40].TS.SData.ViCall.Parms[2].ArrayClusterEls[1]]
+%NAME = "code"
+
+[SF.Seq[9].Main[40].TS.SData.ViCall.Parms[2].ArrayClusterEls[2]]
+Label = "source"
+ArgVal = "\"\""
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+UseDefaultValues = True
+
+[DEF, SF.Seq[9].Main[40].TS.SData.ViCall.Parms[2].ArrayClusterEls[2]]
+%NAME = "source"
+
+[DEF, SF.Seq[9].Main[40].TS.SData.ViCall.Parms[2]]
+%NAME = "error in "
+
+[SF.Seq[9].Main[40].TS.SData.ViCall.Parms[3]]
+Label = "UTP IO Session out"
+Type = 4
+WireRequirement = 1
+ReferenceType = 3
+DisplayType = "Number (U32)"
+Direction = 1
+ConnectorNumber = 3
+
+[DEF, SF.Seq[9].Main[40].TS.SData.ViCall.Parms[3]]
+%NAME = "UTP IO Session out"
+
+[SF.Seq[9].Main[40].TS.SData.ViCall.Parms[4]]
+Label = "Error Code"
+ArgVal = "Locals.Actuator_ErrorCode"
+Type = 0
+WireRequirement = 1
+NumType = 2
+DisplayType = "Number (I16)"
+Direction = 1
+ConnectorNumber = 2
+
+[DEF, SF.Seq[9].Main[40].TS.SData.ViCall.Parms[4]]
+%NAME = "Error Code"
+
+[SF.Seq[9].Main[40].TS.SData.ViCall.Parms[5]]
+Label = "error out"
+ArgVal = "Step.Result.Error"
+Type = 3
+WireRequirement = 1
+DisplayType = "Container"
+%HI: ArrayClusterEls = [2]
+Direction = 1
+ConnectorNumber = 0
+LegacyClusterType = 2
+
+[DEF, SF.Seq[9].Main[40].TS.SData.ViCall.Parms[5].ArrayClusterEls]
+%[0] = "TYPE, VIParameterElement"
+%[1] = "TYPE, VIParameterElement"
+%[2] = "TYPE, VIParameterElement"
+
+[SF.Seq[9].Main[40].TS.SData.ViCall.Parms[5].ArrayClusterEls[0]]
+Label = "status"
+ArgVal = "Step.Result.Error.Occurred"
+Type = 2
+WireRequirement = 1
+DisplayType = "Boolean"
+
+[DEF, SF.Seq[9].Main[40].TS.SData.ViCall.Parms[5].ArrayClusterEls[0]]
+%NAME = "status"
+
+[SF.Seq[9].Main[40].TS.SData.ViCall.Parms[5].ArrayClusterEls[1]]
+Label = "code"
+ArgVal = "Step.Result.Error.Code"
+Type = 0
+WireRequirement = 1
+NumType = 4
+DisplayType = "Number (I32)"
+
+[DEF, SF.Seq[9].Main[40].TS.SData.ViCall.Parms[5].ArrayClusterEls[1]]
+%NAME = "code"
+
+[SF.Seq[9].Main[40].TS.SData.ViCall.Parms[5].ArrayClusterEls[2]]
+Label = "source"
+ArgVal = "Step.Result.Error.Msg"
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+
+[DEF, SF.Seq[9].Main[40].TS.SData.ViCall.Parms[5].ArrayClusterEls[2]]
+%NAME = "source"
+
+[DEF, SF.Seq[9].Main[40].TS.SData.ViCall.Parms[5]]
+%NAME = "error out"
+
+[DEF, SF.Seq[9].Main[40]]
+%NAME = "Read Error Code"
+
+[SF.Seq[9].Main[41].TS]
+Id = "ID#:4uCV05jf7hGcziqHuqTN1A"
+PostExpr = "Locals.Rework = 0"
+
+[DEF, SF.Seq[9].Main[41]]
+%NAME = "Set Rework to 0"
+
+[SF.Seq[9].Main[42].TS]
+Id = "ID#:wqfIr5Pf7hGcziqHuqTN1A"
+
+[DEF, SF.Seq[9].Main[42]]
+%NAME = "End"
+
+[SF.Seq[9].Main[43].TS]
+Id = "ID#:XbZImeho7hG3adQli0T1uC"
+Icon = "ni_blank.ico"
+StatusExpr = "\"\""
+%FLG: StatusExpr = 1
+
+[SF.Seq[9].Main[44].TS]
+Id = "ID#:XrZImeho7hG3adQli0T1uC"
+
+[SF.Seq[9].Main[44]]
+ConditionExpr = "(Locals.Actuator_Error == True && Locals.Rework == 0)  || (Locals.ActuatorWasReady == False)"
+%COMMENT = "In case that we have an error after rework 2 times => Complete Error"
+
+[DEF, SF.Seq[9].Main[44]]
+%NAME = "If"
+
+[SF.Seq[9].Main[45].TS]
+Id = "ID#:X7ZImeho7hG3adQli0T1uC"
+
+[DEF, SF.Seq[9].Main[45].TS]
+SData = "TYPE, FlexGStepAdditions"
+
+[SF.Seq[9].Main[45].TS.SData.ViCall]
+VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\Actuators\\Read Error Code.vi"
+Namespace = "Actuators.lvlib"
+VIDescription = "Read Error Code and Error Text"
+TDChecksum = 800915831
+%HI: Parms = [5]
+
+[DEF, SF.Seq[9].Main[45].TS.SData.ViCall.Parms]
+%[0] = "TYPE, VIParameter"
+%[1] = "TYPE, VIParameter"
+%[2] = "TYPE, VIParameter"
+%[3] = "TYPE, VIParameter"
+%[4] = "TYPE, VIParameter"
+%[5] = "TYPE, VIParameter"
+
+[SF.Seq[9].Main[45].TS.SData.ViCall.Parms[0]]
+Label = "UTP IO Session in"
+ArgVal = "StationGlobals.UTPIOSession"
+Type = 4
+WireRequirement = 1
+ReferenceType = 3
+DisplayType = "Number (U32)"
+ConnectorNumber = 11
+
+[DEF, SF.Seq[9].Main[45].TS.SData.ViCall.Parms[0]]
+%NAME = "UTP IO Session in"
+
+[SF.Seq[9].Main[45].TS.SData.ViCall.Parms[1]]
+Label = "Actuator Name"
+ArgVal = "Parameters.Actuator_Name"
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+ConnectorNumber = 10
+
+[DEF, SF.Seq[9].Main[45].TS.SData.ViCall.Parms[1]]
+%NAME = "Actuator Name"
+
+[SF.Seq[9].Main[45].TS.SData.ViCall.Parms[2]]
+Label = "error in "
+Type = 3
+WireRequirement = 1
+DisplayType = "Container"
+UseDefaultValues = True
+%HI: ArrayClusterEls = [2]
+ConnectorNumber = 8
+
+[DEF, SF.Seq[9].Main[45].TS.SData.ViCall.Parms[2].ArrayClusterEls]
+%[0] = "TYPE, VIParameterElement"
+%[1] = "TYPE, VIParameterElement"
+%[2] = "TYPE, VIParameterElement"
+
+[SF.Seq[9].Main[45].TS.SData.ViCall.Parms[2].ArrayClusterEls[0]]
+Label = "status"
+ArgVal = "False"
+Type = 2
+WireRequirement = 1
+DisplayType = "Boolean"
+UseDefaultValues = True
+
+[DEF, SF.Seq[9].Main[45].TS.SData.ViCall.Parms[2].ArrayClusterEls[0]]
+%NAME = "status"
+
+[SF.Seq[9].Main[45].TS.SData.ViCall.Parms[2].ArrayClusterEls[1]]
+Label = "code"
+ArgVal = "0"
+Type = 0
+WireRequirement = 1
+NumType = 4
+DisplayType = "Number (I32)"
+UseDefaultValues = True
+
+[DEF, SF.Seq[9].Main[45].TS.SData.ViCall.Parms[2].ArrayClusterEls[1]]
+%NAME = "code"
+
+[SF.Seq[9].Main[45].TS.SData.ViCall.Parms[2].ArrayClusterEls[2]]
+Label = "source"
+ArgVal = "\"\""
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+UseDefaultValues = True
+
+[DEF, SF.Seq[9].Main[45].TS.SData.ViCall.Parms[2].ArrayClusterEls[2]]
+%NAME = "source"
+
+[DEF, SF.Seq[9].Main[45].TS.SData.ViCall.Parms[2]]
+%NAME = "error in "
+
+[SF.Seq[9].Main[45].TS.SData.ViCall.Parms[3]]
+Label = "UTP IO Session out"
+Type = 4
+WireRequirement = 1
+ReferenceType = 3
+DisplayType = "Number (U32)"
+Direction = 1
+ConnectorNumber = 3
+
+[DEF, SF.Seq[9].Main[45].TS.SData.ViCall.Parms[3]]
+%NAME = "UTP IO Session out"
+
+[SF.Seq[9].Main[45].TS.SData.ViCall.Parms[4]]
+Label = "Error Code"
+ArgVal = "Locals.Actuator_ErrorCode"
+Type = 0
+WireRequirement = 1
+NumType = 2
+DisplayType = "Number (I16)"
+Direction = 1
+ConnectorNumber = 2
+
+[DEF, SF.Seq[9].Main[45].TS.SData.ViCall.Parms[4]]
+%NAME = "Error Code"
+
+[SF.Seq[9].Main[45].TS.SData.ViCall.Parms[5]]
+Label = "error out"
+ArgVal = "Step.Result.Error"
+Type = 3
+WireRequirement = 1
+DisplayType = "Container"
+%HI: ArrayClusterEls = [2]
+Direction = 1
+ConnectorNumber = 0
+LegacyClusterType = 2
+
+[DEF, SF.Seq[9].Main[45].TS.SData.ViCall.Parms[5].ArrayClusterEls]
+%[0] = "TYPE, VIParameterElement"
+%[1] = "TYPE, VIParameterElement"
+%[2] = "TYPE, VIParameterElement"
+
+[SF.Seq[9].Main[45].TS.SData.ViCall.Parms[5].ArrayClusterEls[0]]
+Label = "status"
+ArgVal = "Step.Result.Error.Occurred"
+Type = 2
+WireRequirement = 1
+DisplayType = "Boolean"
+
+[DEF, SF.Seq[9].Main[45].TS.SData.ViCall.Parms[5].ArrayClusterEls[0]]
+%NAME = "status"
+
+[SF.Seq[9].Main[45].TS.SData.ViCall.Parms[5].ArrayClusterEls[1]]
+Label = "code"
+ArgVal = "Step.Result.Error.Code"
+Type = 0
+WireRequirement = 1
+NumType = 4
+DisplayType = "Number (I32)"
+
+[DEF, SF.Seq[9].Main[45].TS.SData.ViCall.Parms[5].ArrayClusterEls[1]]
+%NAME = "code"
+
+[SF.Seq[9].Main[45].TS.SData.ViCall.Parms[5].ArrayClusterEls[2]]
+Label = "source"
+ArgVal = "Step.Result.Error.Msg"
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+
+[DEF, SF.Seq[9].Main[45].TS.SData.ViCall.Parms[5].ArrayClusterEls[2]]
+%NAME = "source"
+
+[DEF, SF.Seq[9].Main[45].TS.SData.ViCall.Parms[5]]
+%NAME = "error out"
+
+[DEF, SF.Seq[9].Main[45]]
+%NAME = "Read Error Code"
+
+[SF.Seq[9].Main[46].TS]
 Id = "ID#:YLZImeho7hG3adQli0T1uC"
 PostExpr Line0001 = "Parameters.Actuator_Error = True,\nParameters.Actuator_ErrorCode = Locals.Actuator_ErrorCode,\nParameters.Actuator_Error"
 PostExpr Line0002 = "Text = Locals.Actuator_ErrorText,\nParameters.Actuator_Result = -1"
 
-[DEF, SF.Seq[9].Main[25]]
+[DEF, SF.Seq[9].Main[46]]
 %NAME = "Set Error Parameters"
 
-[SF.Seq[9].Main[26].TS]
+[SF.Seq[9].Main[47].TS]
 Id = "ID#:h8cYv1W87hG3zdQli0T1uC"
 
-[SF.Seq[9].Main[26]]
+[SF.Seq[9].Main[47]]
 ConditionExpr = "Locals.ExpiredTimeToWait== True"
 
-[DEF, SF.Seq[9].Main[26]]
+[DEF, SF.Seq[9].Main[47]]
 %NAME = "Else If"
 
-[SF.Seq[9].Main[27].TS]
+[SF.Seq[9].Main[48].TS]
 Id = "ID#:aOie4FW87hG3zdQli0T1uC"
 PostExpr Line0001 = "Parameters.Actuator_Error = True,\nParameters.Actuator_ErrorCode = -100,\nParameters.Actuator_ErrorText = \"Communicatio"
 PostExpr Line0002 = "n between PC and PLC failed\",\nParameters.Actuator_Result = -1"
 
-[DEF, SF.Seq[9].Main[27]]
+[DEF, SF.Seq[9].Main[48]]
 %NAME = "Set Error Parameters"
 
-[SF.Seq[9].Main[28].TS]
+[SF.Seq[9].Main[49].TS]
 Id = "ID#:vn//H1a87hG3zdQli0T1uC"
 
-[SF.Seq[9].Main[28]]
+[SF.Seq[9].Main[49]]
 ConditionExpr = "Locals.Actuator_ResetFailed == True"
 
-[DEF, SF.Seq[9].Main[28]]
+[DEF, SF.Seq[9].Main[49]]
 %NAME = "Else If"
 
-[SF.Seq[9].Main[29].TS]
+[SF.Seq[9].Main[50].TS]
 Id = "ID#:tW+bLFa87hG3zdQli0T1uC"
 PostExpr Line0001 = "Parameters.Actuator_Error = True,\nParameters.Actuator_ErrorCode = -101,\nParameters.Actuator_ErrorText = \"Reset Failed"
 PostExpr Line0002 = "\",\nParameters.Actuator_Result = -1"
 
-[DEF, SF.Seq[9].Main[29]]
+[DEF, SF.Seq[9].Main[50]]
 %NAME = "Set Error Parameters"
 
-[SF.Seq[9].Main[30].TS]
+[SF.Seq[9].Main[51].TS]
 Id = "ID#:YbZImeho7hG3adQli0T1uC"
 
-[DEF, SF.Seq[9].Main[30]]
+[DEF, SF.Seq[9].Main[51]]
 %NAME = "Else"
 
-[SF.Seq[9].Main[31].TS]
+[SF.Seq[9].Main[52].TS]
 Id = "ID#:YrZImeho7hG3adQli0T1uC"
 PostExpr Line0001 = "Parameters.Actuator_Error = False,\nParameters.Actuator_ErrorCode = 0,\nParameters.Actuator_ErrorText = \"\",\nParameter"
 PostExpr Line0002 = "s.Actuator_Result = Locals.Actuator_Result"
 
-[DEF, SF.Seq[9].Main[31]]
+[DEF, SF.Seq[9].Main[52]]
 %NAME = "Set Result Parameters"
 
-[SF.Seq[9].Main[32].TS]
+[SF.Seq[9].Main[53].TS]
 Id = "ID#:Y7ZImeho7hG3adQli0T1uC"
 
-[DEF, SF.Seq[9].Main[32]]
+[DEF, SF.Seq[9].Main[53]]
 %NAME = "End"
 
-[SF.Seq[9].Main[33].TS]
+[SF.Seq[9].Main[54].TS]
 Id = "ID#:u6CxOV2l7hG3tNQli0T1uC"
 Icon = "ni_blank.ico"
 StatusExpr = "\"\""
 %FLG: StatusExpr = 1
 
-[SF.Seq[9].Main[34].TS]
+[SF.Seq[9].Main[55].TS]
 Id = "ID#:U7dUKF2l7hG3tNQli0T1uC"
 
-[DEF, SF.Seq[9].Main[34]]
+[DEF, SF.Seq[9].Main[55]]
 %NAME = "End"
 
 [DEF, SF.Seq[9].RTS]
