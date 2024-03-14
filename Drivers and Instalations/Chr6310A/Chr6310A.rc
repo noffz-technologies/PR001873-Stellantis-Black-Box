@@ -1,0 +1,2357 @@
+library: Chr6310A.dll
+
+class: "Chr6310A"
+implements: ivi, iviResourceMgr
+attribute: "Range Check"
+	"Inherent IVI Attributes:User Options:Range Check"
+	bool readwrite local 00100592
+"Specifies whether to validate property values and function parameters.  If enabled, the instrument driver validates the parameter values that you pass to driver functions.  Range checking parameters is very useful for debugging.  After you validate your program, you can set this property to FALSE to disable range checking and maximize performance.
+    The default value is TRUE.   Use the Chr6310A_InitWithOptions function to override this value.
+    
+VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "Query Instrument Status"
+	"Inherent IVI Attributes:User Options:Query Instrument Status"
+	bool readwrite local 00100593
+"Specifies whether the instrument driver queries the instrument status after each operation.  Querying the instrument status is very useful for debugging.  After you validate your program, you can set this property to FALSE to disable status checking and maximize performance
+    The instrument driver can choose to ignore status checking for particular properties regardless of the setting of this property.
+    The default value is TRUE.   Use the Chr6310A_InitWithOptions function to override this value.
+    
+VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "Cache"
+	"Inherent IVI Attributes:User Options:Cache"
+	bool readwrite local 00100594
+"Specifies whether to cache the value of properties.  When caching is enabled, the instrument driver keeps track of the current instrument settings and avoids sending redundant commands to the instrument.  Thus, you can significantly increase execution speed.
+    The instrument driver can choose always to cache or never to cache particular properties regardless of the setting of this property.
+    The default value is TRUE.   Use the Chr6310A_InitWithOptions function to override this value.
+    
+VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "Simulate"
+	"Inherent IVI Attributes:User Options:Simulate"
+	bool readwrite local 00100595
+"Specifies whether or not to simulate instrument driver I/O operations.  If simulation is enabled, instrument driver functions perform range checking and call Ivi_GetAttribute and Ivi_SetAttribute functions, but they do not perform instrument I/O.  For output parameters that represent instrument data, the instrument driver functions return calculated values.
+    The default value is FALSE.   Use the Chr6310A_InitWithOptions function to override this value.
+    
+VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "Record Value Coercions"
+	"Inherent IVI Attributes:User Options:Record Value Coercions"
+	bool readwrite local 00100596
+"Specifies whether the IVI engine keeps a list of the value coercions it makes for ViInt32 and ViReal64 properties.  You call Chr6310A_GetNextCoercionRecord to extract and delete the oldest coercion record from the list.
+    The default value is FALSE.   Use the Chr6310A_InitWithOptions function to override this value.
+    
+VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "Description"
+	"Inherent IVI Attributes:Driver Identification:Description"
+	string readonly local 00100792
+"A string that contains a brief description of the specific driver
+    "
+attribute: "Driver Prefix"
+	"Inherent IVI Attributes:Driver Identification:Driver Prefix"
+	string readonly local 001006BE
+"A string that contains the prefix for the instrument driver.  The name of each user-callable function in this driver starts with this prefix.
+    "
+attribute: "Driver Vendor"
+	"Inherent IVI Attributes:Driver Identification:Driver Vendor"
+	string readonly local 00100791
+"A string that contains the name of the vendor that supplies this driver.
+    "
+attribute: "Major Version"
+	"Inherent IVI Attributes:Driver Identification:Major Version"
+	iL readonly local 00100787
+"The major version number of this instrument driver.
+    "
+attribute: "Minor Version"
+	"Inherent IVI Attributes:Driver Identification:Minor Version"
+	iL readonly local 00100788
+"The minor version number of this instrument driver.
+    "
+attribute: "Revision"
+	"Inherent IVI Attributes:Driver Identification:Revision"
+	string readonly local 001007B7
+"A string that contains additional version information about this instrument driver.
+    "
+attribute: "Class Specification Major Version"
+	"Inherent IVI Attributes:Driver Identification:Class Specification Major Version"
+	iL readonly local 00100793
+"The major version number of the class specification with which this driver is compliant.
+    "
+attribute: "Class Specification Minor Version"
+	"Inherent IVI Attributes:Driver Identification:Class Specification Minor Version"
+	iL readonly local 00100794
+"The minor version number of the class specification with which this driver is compliant.
+    "
+attribute: "Supported Instrument Models"
+	"Inherent IVI Attributes:Driver Capabilities:Supported Instrument Models"
+	string readonly local 001006D7
+"Contains a model code of the instrument. For drivers that support more than one device, this property contains a comma-separated list of supported instrument models.
+    "
+attribute: "Class Group Capabilities"
+	"Inherent IVI Attributes:Driver Capabilities:Class Group Capabilities"
+	string readonly local 00100721
+"A string that contains a comma-separated list of class-extention groups that this driver implements.
+    "
+attribute: "Number of Channels"
+	"Inherent IVI Attributes:Driver Capabilities:Number of Channels"
+	iL readonly local 0010065B
+"Indicates the number of channels that the specific instrument driver supports.  
+    For each property for which the IVI_VAL_MULTI_CHANNEL flag property is set, the IVI engine maintains a separate cache value for each channel.
+    "
+attribute: "Manufacturer"
+	"Inherent IVI Attributes:Instrument Identification:Manufacturer"
+	string readonly local 0010078F
+"A string that contains the name of the instrument manufacturer you are currently using.
+    "
+attribute: "Model"
+	"Inherent IVI Attributes:Instrument Identification:Model"
+	string readonly local 00100790
+"A string that contains the model number or name of the instrument that you are currently using.
+    "
+attribute: "Firmware Revision"
+	"Inherent IVI Attributes:Instrument Identification:Firmware Revision"
+	string readonly local 0010078E
+"A string that contains the firmware revision information for the instrument you are currently using.
+    "
+attribute: "Primary Error"
+	"Inherent IVI Attributes:Error Info:Primary Error"
+	iL readwrite local 001005F5
+"A code that describes the first error that occurred since the last call to Chr6310A_GetErrorInfo on the session.  The value follows the VXIplug&play completion code conventions.  A negative value describes an error condition.  A positive value describes a warning condition and indicates that no error occurred.  A zero indicates that no error or warning occurred. The error and warning values can be status codes defined by IVI, VISA, class drivers, or specific drivers.
+    "
+attribute: "Secondary Error"
+	"Inherent IVI Attributes:Error Info:Secondary Error"
+	iL readwrite local 001005F6
+"An optional code that provides additional information concerning the primary error condition.  The error and warning values can be status codes defined by IVI, VISA, class drivers, or specific drivers.  Zero indicates no additional information.
+    "
+attribute: "Error Elaboration"
+	"Inherent IVI Attributes:Error Info:Error Elaboration"
+	string readwrite local 001005F7
+"An optional string that contains additional information concerning the primary error condition.
+    "
+attribute: "Logical Name"
+	"Inherent IVI Attributes:Advanced Session Information:Logical Name"
+	string readonly local 001006C1
+"A string containing the logical name you specified when opening the current IVI session.
+     You may pass a logical name to the Chr6310A_init or Chr6310A_InitWithOptions functions.  The IVI Configuration utility must contain an entry for the logical name.  The logical name entry refers to a virtual instrument section in the IVI Configuration file.  The virtual instrument section specifies a physical device and initial user options.
+    "
+attribute: "Resource Descriptor"
+	"Inherent IVI Attributes:Advanced Session Information:Resource Descriptor"
+	string readonly local 001006C0
+"Indicates the resource descriptor the driver uses to identify the physical device.
+    If you initialize the driver with a logical name, this property contains the resource descriptor that corresponds to the entry in the IVI Configuration utility.  
+    If you initialize the instrument driver with the resource descriptor, this property contains that value.
+    "
+attribute: "I/O Session Type"
+	"Inherent IVI Attributes:Advanced Session Information:I/O Session Type"
+	string readonly local 001006D4
+"Contains the type of the I/O session that this driver uses to communicate with the instrument.     "
+attribute: "ID Query Response"
+	"Miscellaneous Attributes:ID Query Response"
+	string readonly local 00118C31
+"Returns the ID Query response string.  The instrument driver gets the value of this property when you pass TRUE for the ID Query parameter to the Chr6310A_init or Chr6310A_InitWithOptions function.
+    "
+attribute: "CHR6310A_ATTR_STANDARD_EVENT_STATUS_ENABLE"
+	"COMMON COMMANDS:CHR6310A_ATTR_STANDARD_EVENT_STATUS_ENABLE"
+	iL readwrite local 00118C32
+"This command sets the condition of the Standard Event Status Enable register, which determines which events of the Standard Event Status Event register (see *ESR?) are allowed to set the ESB (Event Summary Bit) of the Status Byte register."
+attribute: "CHR6310A_ATTR_STANDARD_EVENT_STATUS_REGISTER"
+	"COMMON COMMANDS:CHR6310A_ATTR_STANDARD_EVENT_STATUS_REGISTER"
+	iL readwrite local 00118C33
+"This query reads the Standard Event Status register.  Reading the register clears it.  See detailed explanation of this register in Chapter 8 Status Reporting."
+attribute: "CHR6310A_ATTR_RECALL_INSTRUMENT_STATE"
+	"COMMON COMMANDS:CHR6310A_ATTR_RECALL_INSTRUMENT_STATE"
+	iL readwrite local 00118C34
+"This command restores the electronic load to a state that was previously stored in memory with the *SAV command to the specified location.
+
+Range: 1 to 101"
+attribute: "CHR6310A_ATTR_SERVICE_REQUEST_ENABLE"
+	"COMMON COMMANDS:CHR6310A_ATTR_SERVICE_REQUEST_ENABLE"
+	iL readwrite local 00118C36
+"This command sets the condition of the Service Request Enable register, which determines which events of the Status Byte register (see *STB) are allowed to set the MSS( Master Status Summary) bit.
+
+Range: 0 ~ 255"
+attribute: "CHR6310A_ATTR_SAVE_INSTRUMENT_STATE"
+	"COMMON COMMANDS:CHR6310A_ATTR_SAVE_INSTRUMENT_STATE"
+	iL readwrite local 00118C35
+"This command stores the present state of the single electronic load and the states of all channels of the multiple loads in a specified location in memory.
+
+Range: 1 to 100"
+attribute: "CHR6310A_ATTR_CHANNEL_LOAD"
+	"CHANNEL Subsystem:CHR6310A_ATTR_CHANNEL_LOAD"
+	iL enum { 1=1, 2=2, 3=3, 4=4, 5=5, 6=6, 7=7, 8=8} readwrite local 00118C37
+"It selects a specific channel by which the coming channel-specific command will be received and executed.
+
+Range: 6312A (1 ~ 4)
+       6314A (1 ~ 8) 
+1 1
+
+2 2
+
+3 3
+
+4 4
+
+5 5
+
+6 6
+
+7 7
+
+8 8"
+attribute: "CHR6310A_ATTR_QUERY_MIN_CHANNEL_LOAD"
+	"CHANNEL Subsystem:CHR6310A_ATTR_QUERY_MIN_CHANNEL_LOAD"
+	iL readwrite local 00118C38
+"It returns the current min specific channel."
+attribute: "CHR6310A_ATTR_QUERY_MAX_CHANNEL_LOAD"
+	"CHANNEL Subsystem:CHR6310A_ATTR_QUERY_MAX_CHANNEL_LOAD"
+	iL readwrite local 00118C39
+"It returns the current max specific channel."
+attribute: "CHR6310A_ATTR_CHANNEL_ACTIVE"
+	"CHANNEL Subsystem:CHR6310A_ATTR_CHANNEL_ACTIVE"
+	bool readwrite local 00118C3A
+"It enables or disables the load module.
+
+Parameter: 0|OFF , 1|ON
+VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "CHR6310A_ATTR_CHANNEL_SYNCHRONIZED"
+	"CHANNEL Subsystem:CHR6310A_ATTR_CHANNEL_SYNCHRONIZED"
+	bool readwrite local 00118C3B
+"It sets the load module to receive synchronized command action of RUN ABORT or not.
+
+Parameter: 0|OFF , 1|ON
+VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "CHR6310A_ATTR_CONFIGURE_VON"
+	"CONFIGURE Subsystem:CHR6310A_ATTR_CONFIGURE_VON"
+	fD readwrite local 00118C3C
+"It sets the voltage of sink current on.
+
+Model Range:
+when mode is CCL,CCH,CCDL,CCDH 
+63101A|63102A|63103A|63106A|63107A|63112A|63123A  
+Low:0 ~ 16(V) , High:0 ~ 80(V)
+63105A|63108A  
+Low:0 ~ 125(V) , High:0 ~ 500(V)
+63110A
+Low:0 ~ 100(V) , High:0 ~ 500(V)
+
+when mode is CRL
+63101A|63102A|63103A|63106A|63107A|63112A|63123A :0 ~ 16(V)
+63105A|63108A :0 ~ 125(V)
+63110A :0 ~ 100(V)
+
+when mode is CRH,CV
+63101A|63102A|63103A|63106A|63107A|63112A|63123A :0 ~ 80(V)
+63105A|63108A|63110A :0 ~ 500(V)
+
+when mode is CPL,CPH
+63101A|63102A|63103A|63106A|63107A|63112A|63123A :0 ~ 80(V)
+63105A|63108A :0 ~ 500(V)
+
+when mode is LEDL
+63110A :0 ~ 100(V)
+
+when mode is LEDH
+63110A :0 ~ 500(V)"
+attribute: "CHR6310A_ATTR_CONFIGURE_VOLTAGE_RANGE"
+	"CONFIGURE Subsystem:CHR6310A_ATTR_CONFIGURE_VOLTAGE_RANGE"
+	fD readwrite local 00118C3D
+"It sets the voltage measurement range in CC mode.
+
+Model Range: 
+63101A|63102A|63103A|63106A|63107A|63112A|63123A  
+0 ~ 16(V) is Low measurement range
+17 ~ 80(V) is High measurement range
+
+63105A|63108A  
+0 ~ 125(V) is Low measurement range
+126 ~ 500(V) is High measurement range
+
+63110A
+0 ~ 100(V) is Low measurement range
+101 ~ 500(V) is High measurement range"
+attribute: "CHR6310A_ATTR_GET_CONFIGURE_VOLTAGE_RANGE"
+	"CONFIGURE Subsystem:CHR6310A_ATTR_GET_CONFIGURE_VOLTAGE_RANGE"
+	fD readwrite local 00118C3E
+"It returns the Voltage range."
+attribute: "CHR6310A_ATTR_CONFIGURE_VOLTAGE_LATCH"
+	"CONFIGURE Subsystem:CHR6310A_ATTR_CONFIGURE_VOLTAGE_LATCH"
+	bool readwrite local 00118C3F
+"It sets the action type of Von.
+
+Parameter: 0|OFF , 1|ON
+VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "CHR6310A_ATTR_CONFIGURE_AUTO_LOAD"
+	"CONFIGURE Subsystem:CHR6310A_ATTR_CONFIGURE_AUTO_LOAD"
+	bool readwrite local 00118C40
+"It sets if the load module will do Auto Load On during power-on.
+
+Parameter: 0|OFF , 1|ON
+VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "CHR6310A_ATTR_CONFIGURE_AUTO_MODE"
+	"CONFIGURE Subsystem:CHR6310A_ATTR_CONFIGURE_AUTO_MODE"
+	bool readwrite local 00118C41
+"It sets the Auto Load On to LOAD ON or PROGRAM.
+
+Parameter: 0|PROGRAM , 1|LOAD
+VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "CHR6310A_ATTR_CONFIGURE_SOUND"
+	"CONFIGURE Subsystem:CHR6310A_ATTR_CONFIGURE_SOUND"
+	bool readwrite local 00118C42
+"It sets the buffer sound of load module to ON or OFF.
+
+Parameter: 0|OFF , 1|ON
+VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "CHR6310A_ATTR_CONFIGURE_REMOTE"
+	"CONFIGURE Subsystem:CHR6310A_ATTR_CONFIGURE_REMOTE"
+	bool readwrite local 00118C43
+"It sets the status of remote control (only effective in RS232C).
+
+Parameter: 0|OFF , 1|ON
+VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "CHR6310A_ATTR_CONFIGURE_LOAD"
+	"CONFIGURE Subsystem:CHR6310A_ATTR_CONFIGURE_LOAD"
+	bool readwrite local 00118C44
+"The value at the setting of load module as LOADON is the one changed by the rotary knob (UPDATED/1) or the original set value (OLD/0).
+
+Parameter: 0|OLD , 1|UPDATE
+VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "CHR6310A_ATTR_CONFIGURE_TIMING_STATE"
+	"CONFIGURE Subsystem:CHR6310A_ATTR_CONFIGURE_TIMING_STATE"
+	bool readwrite local 00118C45
+"It sets the timing function to ON or OFF.
+
+Parameter: 0|OFF , 1|ON
+VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "CHR6310A_ATTR_CONFIGURE_TIMING_TRIGGER"
+	"CONFIGURE Subsystem:CHR6310A_ATTR_CONFIGURE_TIMING_TRIGGER"
+	fD readwrite local 00118C46
+"It sets the voltage for Timing function at time out.
+
+Model Range: 
+63101A|63102A|63103A|63106A|63107A|63112A|63123A  
+Low:0 ~ 16(V) , High:0 ~ 80(V)
+
+63105A|63108A|63110A  
+Low:0 ~ 125(V) , High:0 ~ 500(V)"
+attribute: "CHR6310A_ATTR_CONFIGURE_TIMING_TIMEOUT"
+	"CONFIGURE Subsystem:CHR6310A_ATTR_CONFIGURE_TIMING_TIMEOUT"
+	iL readwrite local 00118C47
+"It sets timeout for Timing function from 1ms to 24 hr.
+
+Range: 1 ~ 86400000(ms)"
+attribute: "CHR6310A_ATTR_CONFIGURE_VOFF_STATE"
+	"CONFIGURE Subsystem:CHR6310A_ATTR_CONFIGURE_VOFF_STATE"
+	bool readwrite local 00118C48
+"It sets VOFF function ON or OFF.
+
+Parameter: 0|OFF , 1|ON
+VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "CHR6310A_ATTR_CONFIGURE_VOFF_FINAL_V"
+	"CONFIGURE Subsystem:CHR6310A_ATTR_CONFIGURE_VOFF_FINAL_V"
+	fD readwrite local 00118C49
+"It sets the final loading voltage.
+
+Model Range:
+when mode is CCL,CCH,CCDL,CCDH 
+63101A|63102A|63103A|63106A|63107A|63112A|63123A  
+Low:0 ~ 16(V) , High:0 ~ 80(V)
+63105A|63108A  
+Low:0 ~ 125(V) , High:0 ~ 500(V)
+63110A
+Low:0 ~ 100(V) , High:0 ~ 500(V)
+
+when mode is CRL
+63101A|63102A|63103A|63106A|63107A|63112A|63123A :0 ~ 16(V)
+63105A|63108A :0 ~ 125(V)
+63110A :0 ~ 100(V)
+
+when mode is CRH,CV
+63101A|63102A|63103A|63106A|63107A|63112A|63123A :0 ~ 80(V)
+63105A|63108A|63110A :0 ~ 500(V)
+
+when mode is CPL,CPH
+63101A|63102A|63103A|63106A|63107A|63112A|63123A :0 ~ 80(V)
+63105A|63108A :0 ~ 500(V)
+
+when mode is LEDL
+63110A :0 ~ 100(V)
+
+when mode is LEDH
+63110A :0 ~ 500(V)"
+attribute: "CHR6310A_ATTR_CONFIGURE_MEASURE_AVERAGE"
+	"CONFIGURE Subsystem:CHR6310A_ATTR_CONFIGURE_MEASURE_AVERAGE"
+	iL readwrite local 00118C4A
+"It sets the average number of times for measurement.
+
+Range: 1 ~ 64"
+attribute: "CHR6310A_ATTR_CONFIGURE_DIGITAL_IO"
+	"CONFIGURE Subsystem:CHR6310A_ATTR_CONFIGURE_DIGITAL_IO"
+	bool readwrite local 00118C4B
+"It sets the Digital IO to ON or OFF.
+
+Parameter: 0|OFF , 1|ON
+VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "CHR6310A_ATTR_CONFIGURE_KEY"
+	"CONFIGURE Subsystem:CHR6310A_ATTR_CONFIGURE_KEY"
+	bool readwrite local 00118C4C
+"It sets if change the MEAS key on the Module to Static/Dynamic.
+
+Parameter: 0|OFF , 1|ON
+VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "CHR6310A_ATTR_CONFIGURE_LEDLCRL"
+	"CONFIGURE Subsystem:CHR6310A_ATTR_CONFIGURE_LEDLCRL"
+	bool readwrite local 00118CEE
+"VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "CHR6310A_ATTR_CONFIGURE_ECHO"
+	"CONFIGURE Subsystem:CHR6310A_ATTR_CONFIGURE_ECHO"
+	bool readwrite local 00118C4D
+"It sets to reply new or old Model Name when querying the device's model name.
+
+Parameter: 0|NEW , 1|OLD
+VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "CHR6310A_ATTR_CURRENT_STATIC_L1"
+	"CURRENT Subsystem:CHR6310A_ATTR_CURRENT_STATIC_L1"
+	fD readwrite local 00118C4E
+"It sets the Static Load Current of constant current mode.
+
+Model Range: 
+63101A  
+Low:0 ~ 4(A) , High:0 ~ 40(A)
+
+63102A  
+Low:0 ~ 2(A) , High:0 ~ 20(A)
+
+63103A  
+Low:0 ~ 6(A) , High:0 ~ 60(A)
+
+63105A (V Range is HIGH) High:0 ~ 10(A)
+63105A (V Range is LOW)  Low: 0 ~ 1(A) , High:0 ~ 10(A)
+
+63106A  
+Low:0 ~ 12(A) , High:0 ~ 120(A)
+
+63107A(R) Low:0 ~ 5(A)
+63107A(L) Low:0 ~ 4(A) , High:0 ~ 40(A)
+
+63108A (V Range is HIGH) High:0 ~ 20(A)
+63108A (V Range is LOW)  Low:0 ~ 2(A) , High:0 ~ 20(A)
+
+63110A  
+Low:0 ~ 0.6(A) , High:0 ~ 2(A)
+
+63112A  
+Low:0 ~ 24(A) , High:0 ~ 240(A)
+
+63123A  
+Low:0 ~ 6(A) , High:0 ~ 60(A)"
+attribute: "CHR6310A_ATTR_CURRENT_STATIC_L2"
+	"CURRENT Subsystem:CHR6310A_ATTR_CURRENT_STATIC_L2"
+	fD readwrite local 00118C50
+"It sets the Static Load Current of constant current mode.
+
+Model Range: 
+63101A  
+Low:0 ~ 4(A) , High:0 ~ 40(A)
+
+63102A  
+Low:0 ~ 2(A) , High:0 ~ 20(A)
+
+63103A  
+Low:0 ~ 6(A) , High:0 ~ 60(A)
+
+63105A (V Range is HIGH) High:0 ~ 10(A)
+63105A (V Range is LOW)  Low: 0 ~ 1(A) , High:0 ~ 10(A)
+
+63106A  
+Low:0 ~ 12(A) , High:0 ~ 120(A)
+
+63107A(R) Low:0 ~ 5(A)
+63107A(L) Low:0 ~ 4(A) , High:0 ~ 40(A)
+
+63108A (V Range is HIGH) High:0 ~ 20(A)
+63108A (V Range is LOW)  Low:0 ~ 2(A) , High:0 ~ 20(A)
+
+63110A  
+Low:0 ~ 0.6(A) , High:0 ~ 2(A)
+
+63112A  
+Low:0 ~ 24(A) , High:0 ~ 240(A)
+
+63123A  
+Low:0 ~ 6(A) , High:0 ~ 60(A)"
+attribute: "CHR6310A_ATTR_CURRENT_STATIC_RISE_SLEW"
+	"CURRENT Subsystem:CHR6310A_ATTR_CURRENT_STATIC_RISE_SLEW"
+	fD readwrite local 00118C5F
+"It sets the current rise slew rate of constant current static mode.
+
+Model Range: 
+63101A  
+Low:0.00064 ~ 0.160(A/us) , High:0.0064 ~ 1.6(A/us)
+
+63102A 
+Low:0.00032 ~ 0.008(A/us) , High:0.0032 ~ 0.8(A/us)
+
+63103A 
+Low:0.001 ~ 0.25(A/us) , High:0.01 ~ 2.5(A/us)
+
+63105A (V Range is HIGH) High:0.0016 ~ 0.4(A/us)
+63105A (V Range is LOW)  Low:0.00016 ~ 0.04(A/us)
+63105A (V Range is LOW)  High:0.0016 ~ 0.4(A/us)
+
+63106A 
+Low:0.002 ~ 0.5(A/us) , High:0.02 ~ 5(A/us)
+
+63107A(R) Low:0.0008 ~ 0.2(A/us)
+63107A(L) Low:0.00064 ~ 0.16(A/us) , High:0.0064 ~ 1.6(A/us)
+
+63108A (V Range is HIGH) High:0.0032 ~ 0.8(A/us)
+63108A (V Range is LOW)  Low:0.00032 ~ 0.08(A/us)
+63108A (V Range is LOW)  High:0.0032 ~ 0.8(A/us)
+
+63110A 
+Not Support
+
+63112A 
+Low:0.004 ~ 1(A/us) , High:0.04 ~ 10(A/us)
+
+63123A 
+Low:0.001 ~ 0.25(A/us) , High:0.01 ~ 2.5(A/us)"
+attribute: "CHR6310A_ATTR_CURRENT_STATIC_FALL_SLEW"
+	"CURRENT Subsystem:CHR6310A_ATTR_CURRENT_STATIC_FALL_SLEW"
+	fD readwrite local 00118C60
+"It sets the current fall slew rate of constant current static mode.
+
+Model Range: 
+63101A  
+Low:0.00064 ~ 0.160(A/us) , High:0.0064 ~ 1.6(A/us)
+
+63102A 
+Low:0.00032 ~ 0.008(A/us) , High:0.0032 ~ 0.8(A/us)
+
+63103A 
+Low:0.001 ~ 0.25(A/us) , High:0.01 ~ 2.5(A/us)
+
+63105A (V Range is HIGH) High:0.0016 ~ 0.4(A/us)
+63105A (V Range is LOW)  Low:0.00016 ~ 0.04(A/us)
+63105A (V Range is LOW)  High:0.0016 ~ 0.4(A/us)
+
+63106A 
+Low:0.002 ~ 0.5(A/us) , High:0.02 ~ 5(A/us)
+
+63107A(R) Low:0.0008 ~ 0.2(A/us)
+63107A(L) Low:0.00064 ~ 0.16(A/us) , High:0.0064 ~ 1.6(A/us)
+
+63108A (V Range is HIGH) High:0.0032 ~ 0.8(A/us)
+63108A (V Range is LOW)  Low:0.00032 ~ 0.08(A/us)
+63108A (V Range is LOW)  High:0.0032 ~ 0.8(A/us)
+
+63110A 
+Not Support
+
+63112A 
+Low:0.004 ~ 1(A/us) , High:0.04 ~ 10(A/us)
+
+63123A 
+Low:0.001 ~ 0.25(A/us) , High:0.01 ~ 2.5(A/us)"
+attribute: "CHR6310A_ATTR_CURRENT_DYNAMIC_L1"
+	"CURRENT Subsystem:CHR6310A_ATTR_CURRENT_DYNAMIC_L1"
+	fD readwrite local 00118C63
+"It sets the Dynamic Load Current during constant current mode.
+
+Model Range: 
+63101A  
+Low:0 ~ 4(A) , High:0 ~ 40(A)
+
+63102A  
+Low:0 ~ 2(A) , High:0 ~ 20(A)
+
+63103A  
+Low:0 ~ 6(A) , High:0 ~ 60(A)
+
+63105A (V Range is HIGH) High:0 ~ 10(A)
+63105A (V Range is LOW)  Low: 0 ~ 1(A) , High:0 ~ 10(A)
+
+63106A  
+Low:0 ~ 12(A) , High:0 ~ 120(A)
+
+63107A(R) Low:0 ~ 5(A)
+63107A(L) Low:0 ~ 4(A) , High:0 ~ 40(A)
+
+63108A (V Range is HIGH) High:0 ~ 20(A)
+63108A (V Range is LOW)  Low:0 ~ 2(A) , High:0 ~ 20(A)
+
+63110A  
+Low:0 ~ 0.6(A) , High:0 ~ 2(A)
+
+63112A  
+Low:0 ~ 24(A) , High:0 ~ 240(A)
+
+63123A  
+Low:0 ~ 6(A) , High:0 ~ 60(A)"
+attribute: "CHR6310A_ATTR_CURRENT_DYNAMIC_L2"
+	"CURRENT Subsystem:CHR6310A_ATTR_CURRENT_DYNAMIC_L2"
+	fD readwrite local 00118C64
+"It sets the Dynamic Load Current during constant current mode.
+
+Model Range: 
+63101A  
+Low:0 ~ 4(A) , High:0 ~ 40(A)
+
+63102A  
+Low:0 ~ 2(A) , High:0 ~ 20(A)
+
+63103A  
+Low:0 ~ 6(A) , High:0 ~ 60(A)
+
+63105A (V Range is HIGH) High:0 ~ 10(A)
+63105A (V Range is LOW)  Low: 0 ~ 1(A) , High:0 ~ 10(A)
+
+63106A  
+Low:0 ~ 12(A) , High:0 ~ 120(A)
+
+63107A(R) Low:0 ~ 5(A)
+63107A(L) Low:0 ~ 4(A) , High:0 ~ 40(A)
+
+63108A (V Range is HIGH) High:0 ~ 20(A)
+63108A (V Range is LOW)  Low:0 ~ 2(A) , High:0 ~ 20(A)
+
+63110A  
+Low:0 ~ 0.6(A) , High:0 ~ 2(A)
+
+63112A  
+Low:0 ~ 24(A) , High:0 ~ 240(A)
+
+63123A  
+Low:0 ~ 6(A) , High:0 ~ 60(A)"
+attribute: "CHR6310A_ATTR_CURRENT_DYNAMIC_RISE_SLEW"
+	"CURRENT Subsystem:CHR6310A_ATTR_CURRENT_DYNAMIC_RISE_SLEW"
+	fD readwrite local 00118C6D
+"It sets the current rise slew rate of constant current dynamic mode.
+
+Model Range: 
+63101A  
+Low:0.00064 ~ 0.160(A/us) , High:0.0064 ~ 1.6(A/us)
+
+63102A 
+Low:0.00032 ~ 0.008(A/us) , High:0.0032 ~ 0.8(A/us)
+
+63103A 
+Low:0.001 ~ 0.25(A/us) , High:0.01 ~ 2.5(A/us)
+
+63105A (V Range is HIGH) High:0.0016 ~ 0.4(A/us)
+63105A (V Range is LOW)  Low:0.00016 ~ 0.04(A/us)
+63105A (V Range is LOW)  High:0.0016 ~ 0.4(A/us)
+
+63106A 
+Low:0.002 ~ 0.5(A/us) , High:0.02 ~ 5(A/us)
+
+63107A(R) Low:0.0008 ~ 0.2(A/us)
+63107A(L) Low:0.00064 ~ 0.16(A/us) , High:0.0064 ~ 1.6(A/us)
+
+63108A (V Range is HIGH) High:0.0032 ~ 0.8(A/us)
+63108A (V Range is LOW)  Low:0.00032 ~ 0.08(A/us)
+63108A (V Range is LOW)  High:0.0032 ~ 0.8(A/us)
+
+63110A 
+Not Support
+
+63112A 
+Low:0.004 ~ 1(A/us) , High:0.04 ~ 10(A/us)
+
+63123A 
+Low:0.001 ~ 0.25(A/us) , High:0.01 ~ 2.5(A/us)"
+attribute: "CHR6310A_ATTR_CURRENT_DYNAMIC_FALL_SLEW"
+	"CURRENT Subsystem:CHR6310A_ATTR_CURRENT_DYNAMIC_FALL_SLEW"
+	fD readwrite local 00118C6E
+"It sets the current fall slew rate of constant current dynamic mode.
+
+Model Range: 
+63101A  
+Low:0.00064 ~ 0.160(A/us) , High:0.0064 ~ 1.6(A/us)
+
+63102A 
+Low:0.00032 ~ 0.008(A/us) , High:0.0032 ~ 0.8(A/us)
+
+63103A 
+Low:0.001 ~ 0.25(A/us) , High:0.01 ~ 2.5(A/us)
+
+63105A (V Range is HIGH) High:0.0016 ~ 0.4(A/us)
+63105A (V Range is LOW)  Low:0.00016 ~ 0.04(A/us)
+63105A (V Range is LOW)  High:0.0016 ~ 0.4(A/us)
+
+63106A 
+Low:0.002 ~ 0.5(A/us) , High:0.02 ~ 5(A/us)
+
+63107A(R) Low:0.0008 ~ 0.2(A/us)
+63107A(L) Low:0.00064 ~ 0.16(A/us) , High:0.0064 ~ 1.6(A/us)
+
+63108A (V Range is HIGH) High:0.0032 ~ 0.8(A/us)
+63108A (V Range is LOW)  Low:0.00032 ~ 0.08(A/us)
+63108A (V Range is LOW)  High:0.0032 ~ 0.8(A/us)
+
+63110A 
+Not Support
+
+63112A 
+Low:0.004 ~ 1(A/us) , High:0.04 ~ 10(A/us)
+
+63123A 
+Low:0.001 ~ 0.25(A/us) , High:0.01 ~ 2.5(A/us)"
+attribute: "CHR6310A_ATTR_CURRENT_DYNAMIC_T1"
+	"CURRENT Subsystem:CHR6310A_ATTR_CURRENT_DYNAMIC_T1"
+	fD readwrite local 00118C73
+"It sets the duration parameter T1 of dynamic load.
+
+Range: 0.000025 ~ 50(S)"
+attribute: "CHR6310A_ATTR_CURRENT_DYNAMIC_T2"
+	"CURRENT Subsystem:CHR6310A_ATTR_CURRENT_DYNAMIC_T2"
+	fD readwrite local 00118C74
+"It sets the duration parameter T2 of dynamic load.
+
+Range: 0.000025 ~ 50(S)"
+attribute: "CHR6310A_ATTR_RESISTANCE_STATIC_L1"
+	"RESISTANCE Subsystem:CHR6310A_ATTR_RESISTANCE_STATIC_L1"
+	fD readwrite local 00118C94
+"It sets the static resistance level of constant resistance mode.
+
+Model Range: 
+63101A  
+Low:0.0375 ~ 150(ohm) , High:1.875 ~ 7500(ohm)
+
+63102A  
+Low:0.075 ~ 300(ohm) , High:3.75 ~ 15000(ohm)
+
+63103A  
+Low:0.025 ~ 100(ohm) , High:1.25 ~ 5000(ohm)
+
+63105A  
+Low:1.25 ~ 5000(ohm) , High:50 ~ 200(ohm)
+
+63106A  
+Low:0.0125 ~ 50(ohm) , High:0.625 ~ 2500(ohm)
+
+63107A(R) Low:0.3 ~ 1200(ohm) , High:15 ~ 60000(ohm)
+63107A(L) Low:0.0375 ~ 150(ohm) , High:1.875 ~ 7500(ohm)
+
+63108A  
+Low:0.625 ~ 2500(ohm) , High:25 ~ 100000(ohm)
+
+63110A  
+Low:3 ~ 1000(ohm) , High:10 ~ 10000(ohm)
+
+63112A  
+Low:0.00625 ~ 25(ohm) , High:0.3125 ~ 1250(ohm)
+
+63123A  
+Low:0.01 ~ 100(ohm) , High:1.25 ~ 12500(ohm)"
+attribute: "CHR6310A_ATTR_RESISTANCE_STATIC_L2"
+	"RESISTANCE Subsystem:CHR6310A_ATTR_RESISTANCE_STATIC_L2"
+	fD readwrite local 00118C95
+"It sets the static resistance level of constant resistance mode.
+
+Model Range: 
+63101A  
+Low:0.0375 ~ 150(ohm) , High:1.875 ~ 7500(ohm)
+
+63102A  
+Low:0.075 ~ 300(ohm) , High:3.75 ~ 15000(ohm)
+
+63103A  
+Low:0.025 ~ 100(ohm) , High:1.25 ~ 5000(ohm)
+
+63105A  
+Low:1.25 ~ 5000(ohm) , High:50 ~ 200(ohm)
+
+63106A  
+Low:0.0125 ~ 50(ohm) , High:0.625 ~ 2500(ohm)
+
+63107A(R) Low:0.3 ~ 1200(ohm) , High:15 ~ 60000(ohm)
+63107A(L) Low:0.0375 ~ 150(ohm) , High:1.875 ~ 7500(ohm)
+
+63108A  
+Low:0.625 ~ 2500(ohm) , High:25 ~ 100000(ohm)
+
+63110A  
+Low:3 ~ 1000(ohm) , High:10 ~ 10000(ohm)
+
+63112A  
+Low:0.00625 ~ 25(ohm) , High:0.3125 ~ 1250(ohm)
+
+63123A  
+Low:0.01 ~ 100(ohm) , High:1.25 ~ 12500(ohm)"
+attribute: "CHR6310A_ATTR_RESISTANCE_STATIC_RISE_SLEW"
+	"RESISTANCE Subsystem:CHR6310A_ATTR_RESISTANCE_STATIC_RISE_SLEW"
+	fD readwrite local 00118C96
+"It sets the resistive rise slew rate of constant resistance.
+
+Model Range: 
+63101A :0.0064 ~ 1.6(A/us)
+
+63102A :0.0032 ~ 0.8(A/us)
+
+63103A :0.01 ~ 2.5(A/us)
+
+63105A :0.0016 ~ 0.4(A/us)
+
+63106A :0.02 ~ 5(A/us)
+
+63107A(R) :0.0008 ~ 0.200(A/us)
+63107A(L) :0.0064 ~ 1.6(A/us)
+
+63108A :0.0032 ~ 0.8(A/us)
+
+63110A 
+Not Support
+
+63112A :0.04 ~ 10(A/us)
+
+63123A :0.01 ~ 2.5(A/us)"
+attribute: "CHR6310A_ATTR_RESISTANCE_STATIC_FALL_SLEW"
+	"RESISTANCE Subsystem:CHR6310A_ATTR_RESISTANCE_STATIC_FALL_SLEW"
+	fD readwrite local 00118C97
+"It sets the resistive fall slew rate of constant resistance.
+
+Model Range: 
+63101A :0.0064 ~ 1.6(A/us)
+
+63102A :0.0032 ~ 0.8(A/us)
+
+63103A :0.01 ~ 2.5(A/us)
+
+63105A :0.0016 ~ 0.4(A/us)
+
+63106A :0.02 ~ 5(A/us)
+
+63107A(R) :0.0008 ~ 0.200(A/us)
+63107A(L) :0.0064 ~ 1.6(A/us)
+
+63108A :0.0032 ~ 0.8(A/us)
+
+63110A 
+Not Support
+
+63112A :0.04 ~ 10(A/us)
+
+63123A :0.01 ~ 2.5(A/us)"
+attribute: "CHR6310A_ATTR_VOLTAGE_STATIC_L1"
+	"VOLTAGE Subsystem:CHR6310A_ATTR_VOLTAGE_STATIC_L1"
+	fD readwrite local 00118CA7
+"It sets the voltage of static load during constant voltage mode.
+
+Model Range: 
+63101A|63102A|63103A|63106A|63107A|63112A|63123A :0 ~ 80(V)
+
+63105A|63108A|63110A :0 ~ 500(V)"
+attribute: "CHR6310A_ATTR_VOLTAGE_STATIC_L2"
+	"VOLTAGE Subsystem:CHR6310A_ATTR_VOLTAGE_STATIC_L2"
+	fD readwrite local 00118CA8
+"It sets the voltage of static load during constant voltage mode.
+
+Model Range: 
+63101A|63102A|63103A|63106A|63107A|63112A|63123A :0 ~ 80(V)
+
+63105A|63108A|63110A :0 ~ 500(V)"
+attribute: "CHR6310A_ATTR_VOLTAGE_CURRENT_LIMIT"
+	"VOLTAGE Subsystem:CHR6310A_ATTR_VOLTAGE_CURRENT_LIMIT"
+	fD readwrite local 00118CA9
+"It sets the current limit of constant voltage mode.
+
+Model Range: 
+63101A :0 ~ 40(A)
+
+63102A :0 ~ 20(A)
+
+63103A :0 ~ 60(A)
+
+63105A :0 ~ 10(A)
+
+63106A :0 ~ 120(A)
+
+63107A(R) :0 ~ 5(A)
+63107A(L) :0 ~ 40(A)
+
+63108A :0 ~ 20(A)
+
+63110A :0 ~ 2(A)
+
+63112A :0 ~ 240(A)
+
+63123A :0 ~ 60(A)"
+attribute: "CHR6310A_ATTR_VOLTAGE_RESPONSE_SPEED"
+	"VOLTAGE Subsystem:CHR6310A_ATTR_VOLTAGE_RESPONSE_SPEED"
+	bool readwrite local 00118CAA
+"It sets the response speed of CV mode.
+
+Parameter:
+
+0:SLOW
+1:FAST
+VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "CHR6310A_ATTR_POWER_STATIC_L1"
+	"POWER Subsystem:CHR6310A_ATTR_POWER_STATIC_L1"
+	fD readwrite local 00118CB3
+"It sets the static power level of constant power mode.
+
+Model Range: 
+63101A  
+Low:0 ~ 20(W) , High:0 ~ 200(W)
+
+63102A  
+Low:0 ~ 20(W) , High:0 ~ 100(W)
+
+63103A  
+Low:0 ~ 30(W) , High:0 ~ 300(W)
+
+63105A  
+Low:0 ~ 30(W) , High:0 ~ 300(W)
+
+63106A  
+Low:0 ~ 60(W) , High:0 ~ 600(W)
+
+63107A(R) Low:0 ~ 30(W)
+63107A(L) Low:0 ~ 30(W) , High:0 ~ 250(W)
+
+63108A  
+Low:0 ~ 60(W) , High:0 ~ 600(W)
+
+63110A
+Not Support
+
+63112A  
+Low:0 ~ 120(W) , High:0 ~ 1200(W)
+
+63123A  
+Low:0 ~ 35(W) , High:0 ~ 350(W)"
+attribute: "CHR6310A_ATTR_POWER_STATIC_L2"
+	"POWER Subsystem:CHR6310A_ATTR_POWER_STATIC_L2"
+	fD readwrite local 00118CB4
+"It sets the static power level of constant power mode.
+
+Model Range: 
+63101A  
+Low:0 ~ 20(W) , High:0 ~ 200(W)
+
+63102A  
+Low:0 ~ 20(W) , High:0 ~ 100(W)
+
+63103A  
+Low:0 ~ 30(W) , High:0 ~ 300(W)
+
+63105A  
+Low:0 ~ 30(W) , High:0 ~ 300(W)
+
+63106A  
+Low:0 ~ 60(W) , High:0 ~ 600(W)
+
+63107A(R) Low:0 ~ 30(W)
+63107A(L) Low:0 ~ 30(W) , High:0 ~ 250(W)
+
+63108A  
+Low:0 ~ 60(W) , High:0 ~ 600(W)
+
+63110A
+Not Support
+
+63112A  
+Low:0 ~ 120(W) , High:0 ~ 1200(W)
+
+63123A  
+Low:0 ~ 35(W) , High:0 ~ 350(W)"
+attribute: "CHR6310A_ATTR_POWER_STATIC_RISE_SLEW"
+	"POWER Subsystem:CHR6310A_ATTR_POWER_STATIC_RISE_SLEW"
+	fD readwrite local 00118CB5
+"It sets the resistive rise slew rate of constant power.
+
+Model Range: 
+63101A  
+Low:0.0032 ~ 0.8(W) , High:0.032 ~ 8(W)
+
+63102A  
+Low:0.0032 ~ 0.8(W) , High:0.016 ~ 4(W)
+
+63103A  
+Low:0.005 ~ 1.25(W) , High:0.050 ~ 12.5(W)
+
+63105A  
+Low:4.8 ~ 1.2(W) , High:0.048 ~ 12(W)
+
+63106A  
+Low:0.01 ~ 2.5(W) , High:0.1 ~ 25(W)
+
+63107A(R) Low:0.0048 ~ 1.2(W)
+63107A(L) Low:0.0048 ~ 1.2(W) , High:0.04 ~ 10(W)
+
+63108A  
+Low:0.0096 ~ 2.4(W) , High:0.096 ~ 24(W)
+
+63110A
+Not Support
+
+63112A  
+Low:0.02 ~ 5(W) , High:0.2 ~ 50(W)
+
+63123A
+Low:0.005 ~ 1.25(W) , High:0.05 ~ 12.5(W)"
+attribute: "CHR6310A_ATTR_POWER_STATIC_FALL_SLEW"
+	"POWER Subsystem:CHR6310A_ATTR_POWER_STATIC_FALL_SLEW"
+	fD readwrite local 00118CB6
+"It sets the resistive fall slew rate of constant power.
+
+Model Range: 
+63101A  
+Low:0.0032 ~ 0.8(W) , High:0.032 ~ 8(W)
+
+63102A  
+Low:0.0032 ~ 0.8(W) , High:0.016 ~ 4(W)
+
+63103A  
+Low:0.005 ~ 1.25(W) , High:0.050 ~ 12.5(W)
+
+63105A  
+Low:4.8 ~ 1.2(W) , High:0.048 ~ 12(W)
+
+63106A  
+Low:0.01 ~ 2.5(W) , High:0.1 ~ 25(W)
+
+63107A(R) Low:0.0048 ~ 1.2(W)
+63107A(L) Low:0.0048 ~ 1.2(W) , High:0.04 ~ 10(W)
+
+63108A  
+Low:0.0096 ~ 2.4(W) , High:0.096 ~ 24(W)
+
+63110A
+Not Support
+
+63112A  
+Low:0.02 ~ 5(W) , High:0.2 ~ 50(W)
+
+63123A
+Low:0.005 ~ 1.25(W) , High:0.05 ~ 12.5(W)"
+attribute: "CHR6310A_ATTR_OCP_TEST"
+	"OCP Subsystem:CHR6310A_ATTR_OCP_TEST"
+	bool readwrite local 00118CB7
+"It executes or cancels the OCP Test.
+
+Parameter:
+
+0:OFF
+1:ON
+VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "CHR6310A_ATTR_OCP_RANGE"
+	"OCP Subsystem:CHR6310A_ATTR_OCP_RANGE"
+	bool readwrite local 00118CB8
+"It sets the range for OCP execution.
+
+Parameter:
+
+0:LOW
+1:HIGH
+VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "CHR6310A_ATTR_OCP_START_CURRENT"
+	"OCP Subsystem:CHR6310A_ATTR_OCP_START_CURRENT"
+	fD readwrite local 00118CC3
+"It sets the start current for OCP test mode.
+
+Model Range: 
+63101A  
+Low:0 ~ 4(A) , High:0 ~ 40(A)
+
+63102A  
+Low:0 ~ 2(A) , High:0 ~ 20(A)
+
+63103A  
+Low:0 ~ 6(A) , High:0 ~ 60(A)
+
+63105A (V Range is HIGH) High:0 ~ 10(A)
+63105A (V Range is LOW)  Low: 0 ~ 1(A) , High:0 ~ 10(A)
+
+63106A  
+Low:0 ~ 12(A) , High:0 ~ 120(A)
+
+63107A(R) Low:0 ~ 5(A)
+63107A(L) Low:0 ~ 4(A) , High:0 ~ 40(A)
+
+63108A (V Range is HIGH) High:0 ~ 20(A)
+63108A (V Range is LOW)  Low:0 ~ 2(A) , High:0 ~ 20(A)
+
+63110A  
+Low:0 ~ 0.6(A) , High:0 ~ 2(A)
+
+63112A  
+Low:0 ~ 24(A) , High:0 ~ 240(A)
+
+63123A  
+Low:0 ~ 6(A) , High:0 ~ 60(A)"
+attribute: "CHR6310A_ATTR_OCP_END_CURRENT"
+	"OCP Subsystem:CHR6310A_ATTR_OCP_END_CURRENT"
+	fD readwrite local 00118CC4
+"It sets the end current for OCP test mode.
+
+Model Range: 
+63101A  
+Low:0 ~ 4(A) , High:0 ~ 40(A)
+
+63102A  
+Low:0 ~ 2(A) , High:0 ~ 20(A)
+
+63103A  
+Low:0 ~ 6(A) , High:0 ~ 60(A)
+
+63105A (V Range is HIGH) High:0 ~ 10(A)
+63105A (V Range is LOW)  Low: 0 ~ 1(A) , High:0 ~ 10(A)
+
+63106A  
+Low:0 ~ 12(A) , High:0 ~ 120(A)
+
+63107A(R) Low:0 ~ 5(A)
+63107A(L) Low:0 ~ 4(A) , High:0 ~ 40(A)
+
+63108A (V Range is HIGH) High:0 ~ 20(A)
+63108A (V Range is LOW)  Low:0 ~ 2(A) , High:0 ~ 20(A)
+
+63110A  
+Low:0 ~ 0.6(A) , High:0 ~ 2(A)
+
+63112A  
+Low:0 ~ 24(A) , High:0 ~ 240(A)
+
+63123A  
+Low:0 ~ 6(A) , High:0 ~ 60(A)"
+attribute: "CHR6310A_ATTR_OCP_STEP_COUNT"
+	"OCP Subsystem:CHR6310A_ATTR_OCP_STEP_COUNT"
+	iL readwrite local 00118CC5
+"It sets the step count for OCP test mode.
+
+Range: 1 ~ 1000"
+attribute: "CHR6310A_ATTR_OCP_DWELL_TIME"
+	"OCP Subsystem:CHR6310A_ATTR_OCP_DWELL_TIME"
+	iL readwrite local 00118CC6
+"It sets the dwell time for OCP test mode.
+
+Range: 1 ~ 1000(ms)"
+attribute: "CHR6310A_ATTR_OCP_TRIGGER_VOLTAGE"
+	"OCP Subsystem:CHR6310A_ATTR_OCP_TRIGGER_VOLTAGE"
+	fD readwrite local 00118CC7
+"It sets the trigger voltage for OCP test mode.
+
+Model Range: 
+
+63101A|63102A|63103A|63106A|63107A|63112A|63123A  
+When CC Voltage Range is Low:0 ~ 16(V) , High:0 ~ 80(V)
+
+63105A|63108A  
+When CC Voltage Range is Low:0 ~ 125(V) , High:0 ~ 500(V)
+
+63110A  
+Not Support"
+attribute: "CHR6310A_ATTR_OCP_SPECIFICATION_LOW"
+	"OCP Subsystem:CHR6310A_ATTR_OCP_SPECIFICATION_LOW"
+	fD readwrite local 00118CC8
+"It sets the low level current of specification for OCP test mode.
+
+Model Range: 
+63101A  
+Low:0 ~ 4(A) , High:0 ~ 40(A)
+
+63102A  
+Low:0 ~ 2(A) , High:0 ~ 20(A)
+
+63103A  
+Low:0 ~ 6(A) , High:0 ~ 60(A)
+
+63105A (V Range is HIGH) High:0 ~ 10(A)
+63105A (V Range is LOW)  Low: 0 ~ 1(A) , High:0 ~ 10(A)
+
+63106A  
+Low:0 ~ 12(A) , High:0 ~ 120(A)
+
+63107A(R) Low:0 ~ 5(A)
+63107A(L) Low:0 ~ 4(A) , High:0 ~ 40(A)
+
+63108A (V Range is HIGH) High:0 ~ 20(A)
+63108A (V Range is LOW)  Low:0 ~ 2(A) , High:0 ~ 20(A)
+
+63110A  
+Low:0 ~ 0.6(A) , High:0 ~ 2(A)
+
+63112A  
+Low:0 ~ 24(A) , High:0 ~ 240(A)
+
+63123A  
+Low:0 ~ 6(A) , High:0 ~ 60(A)"
+attribute: "CHR6310A_ATTR_OCP_SPECIFICATION_HIGH"
+	"OCP Subsystem:CHR6310A_ATTR_OCP_SPECIFICATION_HIGH"
+	fD readwrite local 00118CC9
+"It sets the high level current of specification for OCP test mode.
+
+Model Range: 
+63101A  
+Low:0 ~ 4(A) , High:0 ~ 40(A)
+
+63102A  
+Low:0 ~ 2(A) , High:0 ~ 20(A)
+
+63103A  
+Low:0 ~ 6(A) , High:0 ~ 60(A)
+
+63105A (V Range is HIGH) High:0 ~ 10(A)
+63105A (V Range is LOW)  Low: 0 ~ 1(A) , High:0 ~ 10(A)
+
+63106A  
+Low:0 ~ 12(A) , High:0 ~ 120(A)
+
+63107A(R) Low:0 ~ 5(A)
+63107A(L) Low:0 ~ 4(A) , High:0 ~ 40(A)
+
+63108A (V Range is HIGH) High:0 ~ 20(A)
+63108A (V Range is LOW)  Low:0 ~ 2(A) , High:0 ~ 20(A)
+
+63110A  
+Low:0 ~ 0.6(A) , High:0 ~ 2(A)
+
+63112A  
+Low:0 ~ 24(A) , High:0 ~ 240(A)
+
+63123A  
+Low:0 ~ 6(A) , High:0 ~ 60(A)"
+attribute: "CHR6310A_ATTR_OPP_TEST"
+	"OPP Subsystem:CHR6310A_ATTR_OPP_TEST"
+	bool readwrite local 00118CD4
+"It executes or cancels the OPP Test.
+
+Parameter:
+
+0:OFF
+1:ON
+VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "CHR6310A_ATTR_OPP_RANGE"
+	"OPP Subsystem:CHR6310A_ATTR_OPP_RANGE"
+	bool readwrite local 00118CD5
+"It sets the range for OPP execution.
+
+Parameter:
+
+0:LOW
+1:HIGH
+VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "CHR6310A_ATTR_OPP_START_POWER"
+	"OPP Subsystem:CHR6310A_ATTR_OPP_START_POWER"
+	fD readwrite local 00118CD6
+"It sets the start power for OPP test mode.
+
+Model Range: 
+63101A  
+Low:0 ~ 20(W) , High:0 ~ 200(W)
+
+63102A  
+Low:0 ~ 20(W) , High:0 ~ 100(W)
+
+63103A  
+Low:0 ~ 30(W) , High:0 ~ 300(W)
+
+63105A  
+Low:0 ~ 30(W) , High:0 ~ 300(W)
+
+63106A  
+Low:0 ~ 60(W) , High:0 ~ 600(W)
+
+63107A(R) Low:0 ~ 30(W)
+63107A(L) Low:0 ~ 30(W) , High:0 ~ 250(W)
+
+63108A  
+Low:0 ~ 60(W) , High:0 ~ 600(W)
+
+63110A
+Not Support
+
+63112A  
+Low:0 ~ 120(W) , High:0 ~ 1200(W)
+
+63123A  
+Low:0 ~ 35(W) , High:0 ~ 350(W)"
+attribute: "CHR6310A_ATTR_OPP_END_POWER"
+	"OPP Subsystem:CHR6310A_ATTR_OPP_END_POWER"
+	fD readwrite local 00118CD7
+"It sets the end power for OPP test mode.
+
+Model Range: 
+63101A  
+Low:0 ~ 20(W) , High:0 ~ 200(W)
+
+63102A  
+Low:0 ~ 20(W) , High:0 ~ 100(W)
+
+63103A  
+Low:0 ~ 30(W) , High:0 ~ 300(W)
+
+63105A  
+Low:0 ~ 30(W) , High:0 ~ 300(W)
+
+63106A  
+Low:0 ~ 60(W) , High:0 ~ 600(W)
+
+63107A(R) Low:0 ~ 30(W)
+63107A(L) Low:0 ~ 30(W) , High:0 ~ 250(W)
+
+63108A  
+Low:0 ~ 60(W) , High:0 ~ 600(W)
+
+63110A
+Not Support
+
+63112A  
+Low:0 ~ 120(W) , High:0 ~ 1200(W)
+
+63123A  
+Low:0 ~ 35(W) , High:0 ~ 350(W)"
+attribute: "CHR6310A_ATTR_OPP_STEP_COUNT"
+	"OPP Subsystem:CHR6310A_ATTR_OPP_STEP_COUNT"
+	iL readwrite local 00118CD8
+"It sets the step count for OPP test mode.
+
+Range: 1 ~ 1000"
+attribute: "CHR6310A_ATTR_OPP_DWELL_TIME"
+	"OPP Subsystem:CHR6310A_ATTR_OPP_DWELL_TIME"
+	iL readwrite local 00118CD9
+"It sets the dwell time for OPP test mode.
+
+Range: 1 ~ 1000(ms)"
+attribute: "CHR6310A_ATTR_OPP_TRIGGER_VOLTAGE"
+	"OPP Subsystem:CHR6310A_ATTR_OPP_TRIGGER_VOLTAGE"
+	fD readwrite local 00118CDA
+"It sets the trigger voltage for OPP test mode.
+
+Model Range: 
+
+63101A|63102A|63103A|63106A|63107A|63112A|63123A :0 ~ 80(V)
+
+63105A|63108A :0 ~ 500(V)
+
+63110A  
+Not Support"
+attribute: "CHR6310A_ATTR_OPP_SPECIFICATION_LOW"
+	"OPP Subsystem:CHR6310A_ATTR_OPP_SPECIFICATION_LOW"
+	fD readwrite local 00118CDB
+"It sets the low level power of specification for OPP test mode.
+
+Model Range: 
+63101A  
+Low:0 ~ 20(W) , High:0 ~ 200(W)
+
+63102A  
+Low:0 ~ 20(W) , High:0 ~ 100(W)
+
+63103A  
+Low:0 ~ 30(W) , High:0 ~ 300(W)
+
+63105A  
+Low:0 ~ 30(W) , High:0 ~ 300(W)
+
+63106A  
+Low:0 ~ 60(W) , High:0 ~ 600(W)
+
+63107A(R) Low:0 ~ 30(W)
+63107A(L) Low:0 ~ 30(W) , High:0 ~ 250(W)
+
+63108A  
+Low:0 ~ 60(W) , High:0 ~ 600(W)
+
+63110A
+Not Support
+
+63112A  
+Low:0 ~ 120(W) , High:0 ~ 1200(W)
+
+63123A  
+Low:0 ~ 35(W) , High:0 ~ 350(W)"
+attribute: "CHR6310A_ATTR_OPP_SPECIFICATION_HIGH"
+	"OPP Subsystem:CHR6310A_ATTR_OPP_SPECIFICATION_HIGH"
+	fD readwrite local 00118CDC
+"It sets the high level power of specification for OPP test mode.
+
+Model Range: 
+63101A  
+Low:0 ~ 20(W) , High:0 ~ 200(W)
+
+63102A  
+Low:0 ~ 20(W) , High:0 ~ 100(W)
+
+63103A  
+Low:0 ~ 30(W) , High:0 ~ 300(W)
+
+63105A  
+Low:0 ~ 30(W) , High:0 ~ 300(W)
+
+63106A  
+Low:0 ~ 60(W) , High:0 ~ 600(W)
+
+63107A(R) Low:0 ~ 30(W)
+63107A(L) Low:0 ~ 30(W) , High:0 ~ 250(W)
+
+63108A  
+Low:0 ~ 60(W) , High:0 ~ 600(W)
+
+63110A
+Not Support
+
+63112A  
+Low:0 ~ 120(W) , High:0 ~ 1200(W)
+
+63123A  
+Low:0 ~ 35(W) , High:0 ~ 350(W)"
+attribute: "CHR6310A_ATTR_LED_VOLTAGE_OUT"
+	"LED Subsystem:CHR6310A_ATTR_LED_VOLTAGE_OUT"
+	fD readwrite local 00118CDD
+"It sets the output voltage of LED driver.
+
+It sets the output voltage of LED driver.
+
+Range¡G
+LEDL :0.004 ~ 100(V) 
+LEDH :0.02 ~ 500(V)"
+attribute: "CHR6310A_ATTR_LED_CURRENT_OUT"
+	"LED Subsystem:CHR6310A_ATTR_LED_CURRENT_OUT"
+	fD readwrite local 00118CDE
+"It sets the output current of LED driver.
+
+Range¡G0.00004 ~ 2(A)"
+attribute: "CHR6310A_ATTR_LED_RD_COEFFICIENT"
+	"LED Subsystem:CHR6310A_ATTR_LED_RD_COEFFICIENT"
+	fD readwrite local 00118CDF
+"It sets the LED operating point impedance.
+
+Rang¡G0.001 ~ 1"
+attribute: "CHR6310A_ATTR_LED_RD_OHM"
+	"LED Subsystem:CHR6310A_ATTR_LED_RD_OHM"
+	fD readwrite local 00118CE0
+"It sets the Ohm of operating point impedance Rd.
+
+Rang:
+LEDL :3 ~ 1000(ohm) 
+LEDH :10 ~ 10000(ohm)"
+attribute: "CHR6310A_ATTR_LED_VF"
+	"LED Subsystem:CHR6310A_ATTR_LED_VF"
+	fD readwrite local 00118CE1
+"It sets the forward bias of LED.
+
+Rang¡G
+LEDL :0.004 ~ 100(V)
+LEDH :0.02 ~ 500(V)"
+attribute: "CHR6310A_ATTR_LED_CONFIGURE_CURRENT_RANGE"
+	"LED Subsystem:CHR6310A_ATTR_LED_CONFIGURE_CURRENT_RANGE"
+	bool readwrite local 00118CE2
+"It sets the current range of CR mode.
+
+Parameter:
+
+0:Low 
+1:High
+
+VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "CHR6310A_ATTR_LED_CONFIGURE_RD_SELECT"
+	"LED Subsystem:CHR6310A_ATTR_LED_CONFIGURE_RD_SELECT"
+	iL readwrite local 00118CE3
+"It selects the parameters to be set for LED Mode.
+
+Parameter:
+
+0:DEFAULT   
+1:COEFF   
+2:OHM   
+3:VF"
+attribute: "CHR6310A_ATTR_LED_CONFIGURE_RR"
+	"LED Subsystem:CHR6310A_ATTR_LED_CONFIGURE_RR"
+	bool readwrite local 00118CE4
+"It sets the Rr function to on or off.
+
+Parameter: 
+
+0:OFF 
+1:ON
+VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "CHR6310A_ATTR_LED_CONFIGURE_RR_SELECT"
+	"LED Subsystem:CHR6310A_ATTR_LED_CONFIGURE_RR_SELECT"
+	bool readwrite local 00118CE5
+"It sets the Rr to default or user-defined.
+
+Parameter:
+
+0:SET 
+1:DEFAULT
+VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "CHR6310A_ATTR_LED_CONFIGURE_RR_SET"
+	"LED Subsystem:CHR6310A_ATTR_LED_CONFIGURE_RR_SET"
+	fD readwrite local 00118CE6
+"It sets the ripple resistance Rr to default or user-defined.
+
+Range¡G 5 ~ 125"
+attribute: "CHR6310A_ATTR_LED_CONFIGURE_SHORT"
+	"LED Subsystem:CHR6310A_ATTR_LED_CONFIGURE_SHORT"
+	bool readwrite local 00118CE7
+"It sets if enable Short function when pressing the SHORT key on Module.
+
+Parameter:
+
+0:OFF 
+1:ON
+
+VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "CHR6310A_ATTR_LED_CONFIGURE_RESPONSE_SELECT"
+	"LED Subsystem:CHR6310A_ATTR_LED_CONFIGURE_RESPONSE_SELECT"
+	bool readwrite local 00118CE8
+"It sets the response speed of Electronic Load to default or user-defined.
+
+Parameter:
+
+0:SET 
+1:DEFAULT
+VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "CHR6310A_ATTR_LED_CONFIGURE_RESPONSE_SET"
+	"LED Subsystem:CHR6310A_ATTR_LED_CONFIGURE_RESPONSE_SET"
+	iL readwrite local 00118CE9
+"It sets the response speed of Electronic Load. 
+
+Parameter¡G 1 ~ 5 "
+attribute: "CHR6310A_ATTR_LED_CONFIGURE_SET_ALL_LED"
+	"LED Subsystem:CHR6310A_ATTR_LED_CONFIGURE_SET_ALL_LED"
+	bool readwrite local 00118CEA
+"It sets the LED mode setting for one single channel or all channels.
+
+Parameter:
+
+0:SINGLE 
+1:ALL
+VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "CHR6310A_ATTR_LOAD_STATE"
+	"LOAD Subsystem:CHR6310A_ATTR_LOAD_STATE"
+	bool readwrite local 00118C75
+"The LOAD command makes the electronic load active/on or inactive/off. 
+
+Parameter:
+
+0:OFF
+1:ON
+VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "CHR6310A_ATTR_LOAD_SHORT_STATE"
+	"LOAD Subsystem:CHR6310A_ATTR_LOAD_SHORT_STATE"
+	bool readwrite local 00118C76
+"It activates or inactivates the short-circuited simulation.
+
+Parameter:
+
+0:OFF
+1:ON
+VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "CHR6310A_ATTR_LOAD_SHORT_KEY"
+	"LOAD Subsystem:CHR6310A_ATTR_LOAD_SHORT_KEY"
+	bool readwrite local 00118C77
+"VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "CHR6310A_ATTR_SHOW_DISPLAY"
+	"SHOW Subsystem:CHR6310A_ATTR_SHOW_DISPLAY"
+	iL enum { 0=0, 1=1, 2=2, 3=3, 4=4, 5=5, 6=6, 7=7, 8=8} readwrite local 00118C98
+"It sets the the display mode of the electronic load.
+
+Parameter:
+0 :L   
+It displays the voltage and current values of channel L.
+
+1 :LPI 
+It displays the power and current values of channel L.
+
+2 :LVP 
+It displays the voltage and power values of channel L.
+
+3 :R   
+It displays the voltage and current values of channel R.
+
+4 :RPI 
+It displays the power and current values of channel R.
+
+5 :RVP 
+It displays the voltage and power values of channel R.
+
+6 :LRV 
+It displays the voltage value of channel L and channel R.
+
+7 :LRI 
+It displays the current value of channel L and channel R.
+
+8 :LRP 
+It displays the power value of channel L and channel R.
+
+0 0
+
+1 1
+
+2 2
+
+3 3
+
+4 4
+
+5 5
+
+6 6
+
+7 7
+
+8 8"
+attribute: "CHR6310A_ATTR_SPECIFICATION_UNIT"
+	"SPECIFICATION Subsystem:CHR6310A_ATTR_SPECIFICATION_UNIT"
+	bool readwrite local 00118C99
+"It sets the specific entry mode.
+
+Parameter:
+
+0:PERCENT
+1:VALUE
+VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "CHR6310A_ATTR_SPECIFICATION_VOLTAGE_HIGH"
+	"SPECIFICATION Subsystem:CHR6310A_ATTR_SPECIFICATION_VOLTAGE_HIGH"
+	fD readwrite local 00118C9A
+"It sets the high voltage specification for CC,CR,CP Mode.
+
+When Specific entry mode is VALUE
+Model Range: 
+63101A|63102A|63103A|63106A|63107A|63112A|63123A  :0 ~ 80(V)
+
+63105A|63108A|63110A  :0 ~ 500(V)
+
+
+
+When Specific entry mode is PERCENT
+Range: 0 ~ 100(%)"
+attribute: "CHR6310A_ATTR_SPECIFICATION_VOLTAGE_CENTER"
+	"SPECIFICATION Subsystem:CHR6310A_ATTR_SPECIFICATION_VOLTAGE_CENTER"
+	fD readwrite local 00118C9B
+"It sets the center voltage specification for CC,CR,CP Mode.
+
+Model Range: 
+63101A|63102A|63103A|63106A|63107A|63112A|63123A  :0 ~ 80(V)
+
+63105A|63108A|63110A  :0 ~ 500(V)"
+attribute: "CHR6310A_ATTR_SPECIFICATION_VOLTAGE_LOW"
+	"SPECIFICATION Subsystem:CHR6310A_ATTR_SPECIFICATION_VOLTAGE_LOW"
+	fD readwrite local 00118C9C
+"It sets the low voltage specification for CC,CR,CP Mode.
+
+When Specific entry mode is VALUE
+Model Range: 
+63101A|63102A|63103A|63106A|63107A|63112A|63123A  :0 ~ 80(V)
+
+63105A|63108A|63110A  :0 ~ 500(V)
+
+
+
+When Specific entry mode is PERCENT
+Range: 0 ~ 100(%)"
+attribute: "CHR6310A_ATTR_SPECIFICATION_CURRENT_HIGH"
+	"SPECIFICATION Subsystem:CHR6310A_ATTR_SPECIFICATION_CURRENT_HIGH"
+	fD readwrite local 00118C9D
+"It sets the high current specification for CV Mode.
+
+When Specific entry mode is VALUE
+Model Range: 
+63101A :0 ~ 40(A)
+
+63102A :0 ~ 20(A)
+
+63103A :0 ~ 60(A)
+
+63105A :0 ~ 10(A)
+
+63106A :0 ~ 120(A)
+
+63107A(R) :0 ~ 5(A)
+63107A(L) :0 ~ 40(A)
+
+63108A :0 ~ 20(A)
+
+63110A :0 ~ 2(A)
+
+63112A :0 ~ 240(A)
+
+63123A :0 ~ 60(A)
+
+
+
+When Specific entry mode is PERCENT
+Range: 0 ~ 100(%)"
+attribute: "CHR6310A_ATTR_SPECIFICATION_CURRENT_CENTER"
+	"SPECIFICATION Subsystem:CHR6310A_ATTR_SPECIFICATION_CURRENT_CENTER"
+	fD readwrite local 00118C9E
+"It sets the center current specification for CV Mode.
+
+Model Range: 
+63101A :0 ~ 40(A)
+
+63102A :0 ~ 20(A)
+
+63103A :0 ~ 60(A)
+
+63105A :0 ~ 10(A)
+
+63106A :0 ~ 120(A)
+
+63107A(R) :0 ~ 5(A)
+63107A(L) :0 ~ 40(A)
+
+63108A :0 ~ 20(A)
+
+63110A :0 ~ 2(A)
+
+63112A :0 ~ 240(A)
+
+63123A :0 ~ 60(A)"
+attribute: "CHR6310A_ATTR_SPECIFICATION_CURRENT_LOW"
+	"SPECIFICATION Subsystem:CHR6310A_ATTR_SPECIFICATION_CURRENT_LOW"
+	fD readwrite local 00118C9F
+"It sets the low current specification for CV Mode.
+
+When Specific entry mode is VALUE
+Model Range: 
+63101A :0 ~ 40(A)
+
+63102A :0 ~ 20(A)
+
+63103A :0 ~ 60(A)
+
+63105A :0 ~ 10(A)
+
+63106A :0 ~ 120(A)
+
+63107A(R) :0 ~ 5(A)
+63107A(L) :0 ~ 40(A)
+
+63108A :0 ~ 20(A)
+
+63110A :0 ~ 2(A)
+
+63112A :0 ~ 240(A)
+
+63123A :0 ~ 60(A)
+
+
+When Specific entry mode is PERCENT
+Range: 0 ~ 100(%)"
+attribute: "CHR6310A_ATTR_SPECIFICATION_POWER_HIGH"
+	"SPECIFICATION Subsystem:CHR6310A_ATTR_SPECIFICATION_POWER_HIGH"
+	fD readwrite local 00118CEB
+"It sets the high powerspecification for LED Mode.
+
+When Specific entry mode is VALUE
+Model Range: 
+63110A :0 ~ 100(W)
+
+When Specific entry mode is PERCENT
+Range: 0 ~ 100(%)"
+attribute: "CHR6310A_ATTR_SPECIFICATION_POWER_CENTER"
+	"SPECIFICATION Subsystem:CHR6310A_ATTR_SPECIFICATION_POWER_CENTER"
+	fD readwrite local 00118CEC
+"It sets the center power specification for LED Mode.
+
+Model Range: 
+63110A :0 ~ 100(W)"
+attribute: "CHR6310A_ATTR_SPECIFICATION_POWER_LOW"
+	"SPECIFICATION Subsystem:CHR6310A_ATTR_SPECIFICATION_POWER_LOW"
+	fD readwrite local 00118CED
+"It sets the low power specification for LED Mode.
+
+When Specific entry mode is VALUE
+Model Range: 
+63110A :0 ~ 100(W)
+
+When Specific entry mode is PERCENT
+Range: 0 ~ 100(%)"
+attribute: "CHR6310A_ATTR_SPECIFICATION_TEST"
+	"SPECIFICATION Subsystem:CHR6310A_ATTR_SPECIFICATION_TEST"
+	bool readwrite local 00118CA0
+"It starts or closes the specification test.
+
+Parameter:
+
+0:OFF
+1:On
+VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "CHR6310A_ATTR_MEASURE_INPUT"
+	"MEASURE Subsystem:CHR6310A_ATTR_MEASURE_INPUT"
+	bool readwrite local 00118C78
+"It selects the input port of electronic load to measure the voltage. 
+
+Parameter:
+
+0:LOAD
+1:UUT
+VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "CHR6310A_ATTR_MEASURE_SCAN"
+	"MEASURE Subsystem:CHR6310A_ATTR_MEASURE_SCAN"
+	bool readwrite local 00118C79
+"It sets the scanning mode of frame to load module.
+
+Parameter:
+
+0:OFF
+1:ON
+VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "CHR6310A_ATTR_MODE"
+	"MODE Subsystem:CHR6310A_ATTR_MODE"
+	iL enum { CHR6310A_VAL_CCL=0, CHR6310A_VAL_CCH=1, CHR6310A_VAL_CCDL=2, CHR6310A_VAL_CCDH=3, CHR6310A_VAL_CRL=4, CHR6310A_VAL_CRH=5, CHR6310A_VAL_CV=6, CHR6310A_VAL_CPL=7, CHR6310A_VAL_CPH=8, CHR6310A_VAL_LEDL=9, CHR6310A_VAL_LEDH=10} readwrite local 00118C4F
+"This command sets operational modes of the electronic load.
+
+Parameter: 0|CCL, 1|CCH , 2|CCDL , 3|CCDH , 4|CRL , 5|CRH , 6|CV , 7|CPL , 8|CPH , 9|LEDL , 10|LEDH
+
+Note:
+1. 63107A(R) not support CCH,CCDH,CPH.
+2. 63110A not support CCDL,CCDH,CPL,CPH.
+3. 63105A when V_Range is HIGH ,not support CCL,CCDL.
+4. 63108A when V_Range is HIGH ,not support CCL,CCDL.
+5. only 63110A support LEDL,LEDH.
+CHR6310A_VAL_CCL 0
+
+CHR6310A_VAL_CCH 1
+
+CHR6310A_VAL_CCDL 2
+
+CHR6310A_VAL_CCDH 3
+
+CHR6310A_VAL_CRL 4
+
+CHR6310A_VAL_CRH 5
+
+CHR6310A_VAL_CV 6
+
+CHR6310A_VAL_CPL 7
+
+CHR6310A_VAL_CPH 8
+
+CHR6310A_VAL_LEDL 9
+
+CHR6310A_VAL_LEDH 10"
+attribute: "CHR6310A_ATTR_PROGRAM_FILE"
+	"PROGRAM Subsystem:CHR6310A_ATTR_PROGRAM_FILE"
+	iL readwrite local 00118C7A
+"It sets the program number.
+
+Range: 1 ~ 10"
+attribute: "CHR6310A_ATTR_PROGRAM_ACTIVE"
+	"PROGRAM Subsystem:CHR6310A_ATTR_PROGRAM_ACTIVE"
+	iL readwrite local 00118C7B
+"It selects the active load modules.
+
+Range: 0 ~ 255
+
+Channel      8   7   6   5   4   3   2   1
+ -  -  -  -  -   -   -   -   -   -   -   -
+Bit Weight  128  64  32  16  8   4   2   1"
+attribute: "CHR6310A_ATTR_PROGRAM_CHAIN"
+	"PROGRAM Subsystem:CHR6310A_ATTR_PROGRAM_CHAIN"
+	iL readwrite local 00118C7C
+"It sets the type of program file in serial execution.
+
+Range: 0 ~ 10"
+attribute: "CHR6310A_ATTR_PROGRAM_ON_TIME"
+	"PROGRAM Subsystem:CHR6310A_ATTR_PROGRAM_ON_TIME"
+	fD readwrite local 00118C83
+"It sets the load on time of program file.
+
+Range: 0 ~ 30(S)"
+attribute: "CHR6310A_ATTR_PROGRAM_OFF_TIME"
+	"PROGRAM Subsystem:CHR6310A_ATTR_PROGRAM_OFF_TIME"
+	fD readwrite local 00118C84
+"It sets the load off time of program file.
+
+Range: 0 ~ 30(S)"
+attribute: "CHR6310A_ATTR_PROGRAM_PF_DELAY_TIME"
+	"PROGRAM Subsystem:CHR6310A_ATTR_PROGRAM_PF_DELAY_TIME"
+	fD readwrite local 00118C85
+"It sets the load Pass/Fail delay time of program file.
+
+Range: 0 ~ 30(S)"
+attribute: "CHR6310A_ATTR_SEQUENCE"
+	"PROGRAM Subsystem:CHR6310A_ATTR_SEQUENCE"
+	iL readwrite local 00118C86
+"It sets the sequence of program file.
+
+Range: 1 ~ 10"
+attribute: "CHR6310A_ATTR_SEQUENCE_MODE"
+	"PROGRAM Subsystem:CHR6310A_ATTR_SEQUENCE_MODE"
+	iL enum { 0=0, 1=1, 2=2, 3=3} readwrite local 00118C87
+"It sets the the type of sequence.
+
+Parameter:
+0 :SKIP
+1 :AUTO
+2 :MANUAL
+3 :EXT
+0 0
+
+1 1
+
+2 2
+
+3 3"
+attribute: "CHR6310A_ATTR_SEQUENCE_SHORT_CHANNEL"
+	"PROGRAM Subsystem:CHR6310A_ATTR_SEQUENCE_SHORT_CHANNEL"
+	iL readwrite local 00118C88
+"It sets the the short channel of program file sequence.
+
+Range: 0 ~ 255
+
+Channel      8   7   6   5   4   3   2   1
+ -  -  -  -  -   -   -   -   -   -   -   -
+Bit Weight  128  64  32  16  8   4   2   1"
+attribute: "CHR6310A_ATTR_SEQUENCE_SHORT_TIME"
+	"PROGRAM Subsystem:CHR6310A_ATTR_SEQUENCE_SHORT_TIME"
+	fD readwrite local 00118C89
+"It sets the short time of program file sequence.
+
+Range: 0 ~ 30.0(S)"
+attribute: "CHR6310A_ATTR_PROGRAM_RUN"
+	"PROGRAM Subsystem:CHR6310A_ATTR_PROGRAM_RUN"
+	bool readwrite local 00118C8A
+"It executes the program.
+
+Parameter:
+
+0:OFF
+1:ON
+VI_TRUE 1
+True
+
+VI_FALSE 0
+False"
+attribute: "CHR6310A_ATTR_PROGRAM_KEY"
+	"PROGRAM Subsystem:CHR6310A_ATTR_PROGRAM_KEY"
+	iL readwrite local 00118C8B
+"It echoes the manual key code.
+
+Parameter:
+0  :Key 0
+1  :Key 1
+2  :Key 2
+3  :Key 3
+4  :Key 4
+5  :Key 5
+6  :Key 6
+7  :Key 7
+8  :Key 8
+9  :Key 9
+10 :Key Up
+11 :Key Down"
+attribute: "CHR6310A_ATTR_CC_STATIC_MIN_L1"
+	"Query Min and Max:CHR6310A_ATTR_CC_STATIC_MIN_L1"
+	fD readwrite local 00118C51
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CC_STATIC_MAX_L1"
+	"Query Min and Max:CHR6310A_ATTR_CC_STATIC_MAX_L1"
+	fD readwrite local 00118C52
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CC_STATIC_MIN_L2"
+	"Query Min and Max:CHR6310A_ATTR_CC_STATIC_MIN_L2"
+	fD readwrite local 00118C66
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CC_STATIC_MAX_L2"
+	"Query Min and Max:CHR6310A_ATTR_CC_STATIC_MAX_L2"
+	fD readwrite local 00118C65
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CC_RISE_SLEWRATE_MIN"
+	"Query Min and Max:CHR6310A_ATTR_CC_RISE_SLEWRATE_MIN"
+	fD readwrite local 00118C5B
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CC_RISE_SLEWRATE_MAX"
+	"Query Min and Max:CHR6310A_ATTR_CC_RISE_SLEWRATE_MAX"
+	fD readwrite local 00118C5C
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CC_FALL_SLEWRATE_MIN"
+	"Query Min and Max:CHR6310A_ATTR_CC_FALL_SLEWRATE_MIN"
+	fD readwrite local 00118C5D
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CC_FALL_SLEWRATE_MAX"
+	"Query Min and Max:CHR6310A_ATTR_CC_FALL_SLEWRATE_MAX"
+	fD readwrite local 00118C5E
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CC_DYNAMIC_MIN_L1"
+	"Query Min and Max:CHR6310A_ATTR_CC_DYNAMIC_MIN_L1"
+	fD readwrite local 00118C61
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CC_DYNAMIC_MAX_L1"
+	"Query Min and Max:CHR6310A_ATTR_CC_DYNAMIC_MAX_L1"
+	fD readwrite local 00118C62
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CC_DYNAMIC_MIN_L2"
+	"Query Min and Max:CHR6310A_ATTR_CC_DYNAMIC_MIN_L2"
+	fD readwrite local 00118C67
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CC_DYNAMIC_MAX_L2"
+	"Query Min and Max:CHR6310A_ATTR_CC_DYNAMIC_MAX_L2"
+	fD readwrite local 00118C68
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CC_DYNAMIC_RISE_MIN"
+	"Query Min and Max:CHR6310A_ATTR_CC_DYNAMIC_RISE_MIN"
+	fD readwrite local 00118C69
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CC_DYNAMIC_RISE_MAX"
+	"Query Min and Max:CHR6310A_ATTR_CC_DYNAMIC_RISE_MAX"
+	fD readwrite local 00118C6A
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CC_DYNAMIC_FALL_MIN"
+	"Query Min and Max:CHR6310A_ATTR_CC_DYNAMIC_FALL_MIN"
+	fD readwrite local 00118C6B
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CC_DYNAMIC_FALL_MAX"
+	"Query Min and Max:CHR6310A_ATTR_CC_DYNAMIC_FALL_MAX"
+	fD readwrite local 00118C6C
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CC_DYNAMIC_T1_MIN"
+	"Query Min and Max:CHR6310A_ATTR_CC_DYNAMIC_T1_MIN"
+	fD readwrite local 00118C6F
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CC_DYNAMIC_T1_MAX"
+	"Query Min and Max:CHR6310A_ATTR_CC_DYNAMIC_T1_MAX"
+	fD readwrite local 00118C70
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CC_DYNAMIC_T2_MIN"
+	"Query Min and Max:CHR6310A_ATTR_CC_DYNAMIC_T2_MIN"
+	fD readwrite local 00118C71
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CC_DYNAMIC_T2_MAX"
+	"Query Min and Max:CHR6310A_ATTR_CC_DYNAMIC_T2_MAX"
+	fD readwrite local 00118C72
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_PROGRAM_ON_TIME_MIN"
+	"Query Min and Max:CHR6310A_ATTR_PROGRAM_ON_TIME_MIN"
+	fD readwrite local 00118C7D
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_PROGRAM_ON_TIME_MAX"
+	"Query Min and Max:CHR6310A_ATTR_PROGRAM_ON_TIME_MAX"
+	fD readwrite local 00118C7E
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_PROGRAM_OFF_TIME_MIN"
+	"Query Min and Max:CHR6310A_ATTR_PROGRAM_OFF_TIME_MIN"
+	fD readwrite local 00118C7F
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_PROGRAM_OFF_TIME_MAX"
+	"Query Min and Max:CHR6310A_ATTR_PROGRAM_OFF_TIME_MAX"
+	fD readwrite local 00118C80
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_PROGRAM_PF_DELAY_TIME_MIN"
+	"Query Min and Max:CHR6310A_ATTR_PROGRAM_PF_DELAY_TIME_MIN"
+	fD readwrite local 00118C81
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_PROGRAM_PF_DELAY_TIME_MAX"
+	"Query Min and Max:CHR6310A_ATTR_PROGRAM_PF_DELAY_TIME_MAX"
+	fD readwrite local 00118C82
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CR_STATIC_MIN_L1"
+	"Query Min and Max:CHR6310A_ATTR_CR_STATIC_MIN_L1"
+	fD readwrite local 00118C8C
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CR_STATIC_MAX_L1"
+	"Query Min and Max:CHR6310A_ATTR_CR_STATIC_MAX_L1"
+	fD readwrite local 00118C8D
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CR_STATIC_MIN_L2"
+	"Query Min and Max:CHR6310A_ATTR_CR_STATIC_MIN_L2"
+	fD readwrite local 00118C8E
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CR_STATIC_MAX_L2"
+	"Query Min and Max:CHR6310A_ATTR_CR_STATIC_MAX_L2"
+	fD readwrite local 00118C8F
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CR_RISE_SLEW_MIN"
+	"Query Min and Max:CHR6310A_ATTR_CR_RISE_SLEW_MIN"
+	fD readwrite local 00118C90
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CR_RISE_SLEW_MAX"
+	"Query Min and Max:CHR6310A_ATTR_CR_RISE_SLEW_MAX"
+	fD readwrite local 00118C91
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CR_FALL_SLEW_MIN"
+	"Query Min and Max:CHR6310A_ATTR_CR_FALL_SLEW_MIN"
+	fD readwrite local 00118C92
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CR_FALL_SLEW_MAX"
+	"Query Min and Max:CHR6310A_ATTR_CR_FALL_SLEW_MAX"
+	fD readwrite local 00118C93
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CV_STATIC_MIN_L1"
+	"Query Min and Max:CHR6310A_ATTR_CV_STATIC_MIN_L1"
+	fD readwrite local 00118CA1
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CV_STATIC_MAX_L1"
+	"Query Min and Max:CHR6310A_ATTR_CV_STATIC_MAX_L1"
+	fD readwrite local 00118CA2
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CV_STATIC_MIN_L2"
+	"Query Min and Max:CHR6310A_ATTR_CV_STATIC_MIN_L2"
+	fD readwrite local 00118CA6
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CV_STATIC_MAX_L2"
+	"Query Min and Max:CHR6310A_ATTR_CV_STATIC_MAX_L2"
+	fD readwrite local 00118CA5
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CV_CURRENT_MIN"
+	"Query Min and Max:CHR6310A_ATTR_CV_CURRENT_MIN"
+	fD readwrite local 00118CA3
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CV_CURRENT_MAX"
+	"Query Min and Max:CHR6310A_ATTR_CV_CURRENT_MAX"
+	fD readwrite local 00118CA4
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CP_STATIC_MIN_L1"
+	"Query Min and Max:CHR6310A_ATTR_CP_STATIC_MIN_L1"
+	fD readwrite local 00118CAB
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CP_STATIC_MAX_L1"
+	"Query Min and Max:CHR6310A_ATTR_CP_STATIC_MAX_L1"
+	fD readwrite local 00118CAC
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CP_STATIC_MIN_L2"
+	"Query Min and Max:CHR6310A_ATTR_CP_STATIC_MIN_L2"
+	fD readwrite local 00118CAD
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CP_STATIC_MAX_L2"
+	"Query Min and Max:CHR6310A_ATTR_CP_STATIC_MAX_L2"
+	fD readwrite local 00118CAE
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CP_RISE_SLEW_MIN"
+	"Query Min and Max:CHR6310A_ATTR_CP_RISE_SLEW_MIN"
+	fD readwrite local 00118CAF
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CP_RISE_SLEW_MAX"
+	"Query Min and Max:CHR6310A_ATTR_CP_RISE_SLEW_MAX"
+	fD readwrite local 00118CB0
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CP_FALL_SLEW_MIN"
+	"Query Min and Max:CHR6310A_ATTR_CP_FALL_SLEW_MIN"
+	fD readwrite local 00118CB1
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_CP_FALL_SLEW_MAX"
+	"Query Min and Max:CHR6310A_ATTR_CP_FALL_SLEW_MAX"
+	fD readwrite local 00118CB2
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_OCP_START_CURRENT_MIN"
+	"Query Min and Max:CHR6310A_ATTR_OCP_START_CURRENT_MIN"
+	fD readwrite local 00118CB9
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_OCP_START_CURRENT_MAX"
+	"Query Min and Max:CHR6310A_ATTR_OCP_START_CURRENT_MAX"
+	fD readwrite local 00118CBA
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_OCP_END_CURRENT_MIN"
+	"Query Min and Max:CHR6310A_ATTR_OCP_END_CURRENT_MIN"
+	fD readwrite local 00118CBB
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_OCP_END_CURRENT_MAX"
+	"Query Min and Max:CHR6310A_ATTR_OCP_END_CURRENT_MAX"
+	fD readwrite local 00118CBC
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_OCP_TRIGGER_VOLTAGE_MIN"
+	"Query Min and Max:CHR6310A_ATTR_OCP_TRIGGER_VOLTAGE_MIN"
+	fD readwrite local 00118CBD
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_OCP_TRIGGER_VOLTAGE_MAX"
+	"Query Min and Max:CHR6310A_ATTR_OCP_TRIGGER_VOLTAGE_MAX"
+	fD readwrite local 00118CBE
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_OCP_SPECIFICATION_L_MIN"
+	"Query Min and Max:CHR6310A_ATTR_OCP_SPECIFICATION_L_MIN"
+	fD readwrite local 00118CBF
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_OCP_SPECIFICATION_L_MAX"
+	"Query Min and Max:CHR6310A_ATTR_OCP_SPECIFICATION_L_MAX"
+	fD readwrite local 00118CC0
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_OCP_SPECIFICATION_H_MIN"
+	"Query Min and Max:CHR6310A_ATTR_OCP_SPECIFICATION_H_MIN"
+	fD readwrite local 00118CC1
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_OCP_SPECIFICATION_H_MAX"
+	"Query Min and Max:CHR6310A_ATTR_OCP_SPECIFICATION_H_MAX"
+	fD readwrite local 00118CC2
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_OPP_START_POWER_MIN"
+	"Query Min and Max:CHR6310A_ATTR_OPP_START_POWER_MIN"
+	fD readwrite local 00118CCA
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_OPP_START_POWER_MAX"
+	"Query Min and Max:CHR6310A_ATTR_OPP_START_POWER_MAX"
+	fD readwrite local 00118CCB
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_OPP_END_POWER_MIN"
+	"Query Min and Max:CHR6310A_ATTR_OPP_END_POWER_MIN"
+	fD readwrite local 00118CCC
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_OPP_END_POWER_MAX"
+	"Query Min and Max:CHR6310A_ATTR_OPP_END_POWER_MAX"
+	fD readwrite local 00118CCD
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_OPP_TRIGGER_VOLTAGE_MIN"
+	"Query Min and Max:CHR6310A_ATTR_OPP_TRIGGER_VOLTAGE_MIN"
+	fD readwrite local 00118CCE
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_OPP_TRIGGER_VOLTAGE_MAX"
+	"Query Min and Max:CHR6310A_ATTR_OPP_TRIGGER_VOLTAGE_MAX"
+	fD readwrite local 00118CCF
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_OPP_SPECIFICATION_L_MIN"
+	"Query Min and Max:CHR6310A_ATTR_OPP_SPECIFICATION_L_MIN"
+	fD readwrite local 00118CD0
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_OPP_SPECIFICATION_L_MAX"
+	"Query Min and Max:CHR6310A_ATTR_OPP_SPECIFICATION_L_MAX"
+	fD readwrite local 00118CD1
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_OPP_SPECIFICATION_H_MIN"
+	"Query Min and Max:CHR6310A_ATTR_OPP_SPECIFICATION_H_MIN"
+	fD readwrite local 00118CD2
+"Example value: 63102A"
+attribute: "CHR6310A_ATTR_OPP_SPECIFICATION_H_MAX"
+	"Query Min and Max:CHR6310A_ATTR_OPP_SPECIFICATION_H_MAX"
+	fD readwrite local 00118CD3
+"Example value: 63102A"

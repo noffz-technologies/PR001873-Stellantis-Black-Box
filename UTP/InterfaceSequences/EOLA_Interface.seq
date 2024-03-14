@@ -425,6 +425,7 @@ StatusExpr = "\"\""
 
 [SF.Seq[0].Main[6].TS]
 Id = "ID#:QF9kHmJu7hG3cNQli0T1uC"
+Mode = "Skip"
 
 [DEF, SF.Seq[0].Main[6].TS]
 SData = "TYPE, FlexGStepAdditions"
@@ -5075,9 +5076,9 @@ StatusExpr = "\"\""
 Id = "ID#:e/luBHC07hG3wdQli0T1uC"
 
 [SF.Seq[2].Main[50]]
-ConditionExpr = "Parameters.UUTStatus == \"Terminated\""
+ConditionExpr = "Parameters.UUTStatus == \"Terminated\" && StationGlobals.CurrentOperatingMode != 0"
 %COMMENT Line0001 = "In case that Main Sequence was Termimnated - Nothing should be done\n(By pressing the button or Operation mode was chang"
-%COMMENT Line0002 = "ed to Manual or Alarm)"
+%COMMENT Line0002 = "ed to Manual or Alarm)\nPreventing double insering of the DUT in QUEUE in case of Manual mode"
 
 [DEF, SF.Seq[2].Main[50]]
 %NAME = "Else If"
@@ -6437,6 +6438,7 @@ QueueToDestroy = Num
 
 [SF.Seq[3].Cleanup[0].TS]
 Id = "ID#:bD90xcpL7hG3NtQli0T1uC"
+Mode = "Skip"
 
 [DEF, SF.Seq[3].Cleanup[0].TS]
 SData = "TYPE, SeqCallStepAdditions"
@@ -6478,6 +6480,7 @@ TestSocket = Nan
 
 [SF.Seq[3].Cleanup[1].TS]
 Id = "ID#:0z43rspL7hG3NtQli0T1uC"
+Mode = "Skip"
 
 [DEF, SF.Seq[3].Cleanup[1].TS]
 SData = "TYPE, FlexGStepAdditions"
@@ -9484,7 +9487,7 @@ Msg = Str
 [SF.Seq[6]]
 %FLG: Parameters = 4456448
 %FLG: Locals = 4194304
-%HI: Main = [21]
+%HI: Main = [22]
 %FLG: Main = 4194304
 %FLG: Setup = 4194304
 %FLG: Cleanup = 4194304
@@ -9546,11 +9549,13 @@ TestSocketName = Str
 %[18] = Step
 %TYPE: %[18] = "Statement"
 %[19] = Step
-%TYPE: %[19] = "NI_Flow_End"
+%TYPE: %[19] = "Statement"
 %[20] = Step
-%TYPE: %[20] = "NI_Wait"
+%TYPE: %[20] = "NI_Flow_End"
 %[21] = Step
-%TYPE: %[21] = "NI_Flow_End"
+%TYPE: %[21] = "NI_Wait"
+%[22] = Step
+%TYPE: %[22] = "NI_Flow_End"
 
 [SF.Seq[6].Main[0].TS]
 Id = "ID#:NWYVEFe07hG3wdQli0T1uC"
@@ -10297,40 +10302,47 @@ VariableName = Str
 %NAME = "Set Semaphore to Red Light Blinking"
 
 [SF.Seq[6].Main[18].TS]
+Id = "ID#:zoE0jlri7hGc0iiHuqTN1A"
+PostExpr = "StationGlobals.SequenceStates[RunState.TestSockets.MyIndex] = Enums.SEQUENCE_STATE.Terminated"
+
+[DEF, SF.Seq[6].Main[18]]
+%NAME = "Change the Sequence State to Terminated"
+
+[SF.Seq[6].Main[19].TS]
 Id = "ID#:PWYVEFe07hG3wdQli0T1uC"
 PostExpr = "RunState.Execution.Terminate()"
 
-[DEF, SF.Seq[6].Main[18]]
+[DEF, SF.Seq[6].Main[19]]
 %NAME = "Terminate Execution"
 
-[SF.Seq[6].Main[19].TS]
+[SF.Seq[6].Main[20].TS]
 Id = "ID#:PmYVEFe07hG3wdQli0T1uC"
 
-[DEF, SF.Seq[6].Main[19]]
+[DEF, SF.Seq[6].Main[20]]
 %NAME = "End"
 
-[SF.Seq[6].Main[20].TS]
+[SF.Seq[6].Main[21].TS]
 Id = "ID#:P2YVEFe07hG3wdQli0T1uC"
 %HI: AdditionalResultsHints = [0]
 
-[DEF, SF.Seq[6].Main[20].TS.AdditionalResultsHints]
+[DEF, SF.Seq[6].Main[21].TS.AdditionalResultsHints]
 %[0] = "TYPE, NI_CustomResult"
 
-[SF.Seq[6].Main[20].TS.AdditionalResultsHints[0]]
+[SF.Seq[6].Main[21].TS.AdditionalResultsHints[0]]
 Name = "ResStr(\"NI_WAIT_STEP_TYPE\", \"TIME_TO_WAIT\")"
 ValueToLog = "Evaluate(Step.TimeExpr)"
 
-[SF.Seq[6].Main[20]]
+[SF.Seq[6].Main[21]]
 SeqCallName = "End"
 TimeExpr = "0.1"
 
-[DEF, SF.Seq[6].Main[20]]
+[DEF, SF.Seq[6].Main[21]]
 %NAME = "Wait 100ms"
 
-[SF.Seq[6].Main[21].TS]
+[SF.Seq[6].Main[22].TS]
 Id = "ID#:QGYVEFe07hG3wdQli0T1uC"
 
-[DEF, SF.Seq[6].Main[21]]
+[DEF, SF.Seq[6].Main[22]]
 %NAME = "End"
 
 [DEF, SF.Seq[6].RTS]
@@ -10436,7 +10448,7 @@ Id = "ID#:UYSbqXCT7hG3oNQli0T1uC"
 PostExpr = "Parameters.CurrentDUT = FileGlobals.DUT"
 
 [DEF, SF.Seq[7].Main[0]]
-%NAME = "Get info about Main Sequence execution skipping"
+%NAME = "Get Current DUT"
 
 [DEF, SF.Seq[7].RTS]
 Type = Num
@@ -10541,7 +10553,7 @@ Id = "ID#:UoSbqXCT7hG3oNQli0T1uC"
 PostExpr = "FileGlobals.DUT= Parameters.CurrentDUT"
 
 [DEF, SF.Seq[8].Main[0]]
-%NAME = "Get info about Main Sequence execution skipping"
+%NAME = "Set Current DUT"
 
 [DEF, SF.Seq[8].RTS]
 Type = Num
