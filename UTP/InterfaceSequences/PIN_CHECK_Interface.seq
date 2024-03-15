@@ -9185,6 +9185,7 @@ DisplayType = "Boolean"
 
 [SF.Seq[6].Main[7].TS.SData.ViCall.Parms[1].ArrayClusterEls[8]]
 Label = "Acquire Testing"
+ArgVal = "FileGlobals.DUT.Acquire_Testing"
 Type = 3
 WireRequirement = 1
 DisplayType = "Container"
@@ -9207,7 +9208,7 @@ DisplayType = "Container"
 
 [SF.Seq[6].Main[7].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[0]]
 Label = "IdentNo"
-ArgVal = "\"\""
+ArgVal = "FileGlobals.DUT.Acquire_Testing.IdentNo"
 Type = 1
 WireRequirement = 1
 DisplayType = "ASCII String"
@@ -9217,7 +9218,7 @@ DisplayType = "ASCII String"
 
 [SF.Seq[6].Main[7].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[1]]
 Label = "Mode"
-ArgVal = "0"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.Mode"
 Type = 0
 WireRequirement = 1
 DisplayType = "Number (DBL)"
@@ -9227,7 +9228,7 @@ DisplayType = "Number (DBL)"
 
 [SF.Seq[6].Main[7].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[2]]
 Label = "CycleTime"
-ArgVal = "0"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.CycleTime"
 Type = 0
 WireRequirement = 1
 DisplayType = "Number (DBL)"
@@ -9237,6 +9238,7 @@ DisplayType = "Number (DBL)"
 
 [SF.Seq[6].Main[7].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[3]]
 Label = "AttributeSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.AttributeSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -9247,6 +9249,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[6].Main[7].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[4]]
 Label = "TSNumber"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSNumber"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -9257,6 +9260,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[6].Main[7].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[5]]
 Label = "TSDescription"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSDescription"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -9267,6 +9271,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[6].Main[7].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[6]]
 Label = "TSNominalValueSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSNominalValueSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -9276,6 +9281,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[6].Main[7].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[7]]
 Label = "TSLowerToleranceSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSLowerToleranceSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -9285,6 +9291,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[6].Main[7].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[8]]
 Label = "TSUpperToleranceSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSUpperToleranceSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -9294,6 +9301,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[6].Main[7].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[9]]
 Label = "TSUnitSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSUnitSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -9304,6 +9312,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[6].Main[7].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[10]]
 Label = "TSValueSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.TSValueSet"
 Type = 5
 WireRequirement = 1
 DisplayType = "1D Array (DBL)"
@@ -9313,6 +9322,7 @@ DisplayType = "1D Array (DBL)"
 
 [SF.Seq[6].Main[7].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[11]]
 Label = "FailureSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.FailureSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -9323,6 +9333,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[6].Main[7].TS.SData.ViCall.Parms[1].ArrayClusterEls[8].ArrayClusterEls[12]]
 Label = "FileAttachmentSet"
+ArgVal = "FileGlobals.DUT.Acquire_Testing.FileAttachmentSet"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -9336,8 +9347,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[6].Main[7].TS.SData.ViCall.Parms[1].ArrayClusterEls[9]]
 Label = "Queue Priority"
-ArgVal = "0"
-ArgDisplayVal = "\"TOP\""
+ArgVal = "FileGlobals.DUT.Queue_Priority"
 Type = 9
 WireRequirement = 1
 NumType = 15
@@ -9348,6 +9358,7 @@ DisplayType = "Enumeration (U16)"
 
 [SF.Seq[6].Main[7].TS.SData.ViCall.Parms[1].ArrayClusterEls[10]]
 Label = "Result_NOKPrint"
+ArgVal = "FileGlobals.DUT.Result_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -9358,6 +9369,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[6].Main[7].TS.SData.ViCall.Parms[1].ArrayClusterEls[11]]
 Label = "SetpointPrint_NOKPrint"
+ArgVal = "FileGlobals.DUT.SetpointPrint_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -9368,6 +9380,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[6].Main[7].TS.SData.ViCall.Parms[1].ArrayClusterEls[12]]
 Label = "TX_NOKPrint"
+ArgVal = "FileGlobals.DUT.TX_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -9378,6 +9391,7 @@ DisplayType = "1D Array (ASCII String)"
 
 [SF.Seq[6].Main[7].TS.SData.ViCall.Parms[1].ArrayClusterEls[13]]
 Label = "RX_NOKPrint"
+ArgVal = "FileGlobals.DUT.RX_NOKPrint"
 Type = 5
 WireRequirement = 1
 ArrayType = 51
@@ -9578,7 +9592,7 @@ VariableName = "TYPE, SequenceArgument"
 
 [SF.Seq[6].Main[15].TS.SData.ActualArgs.VariableValue]
 UseDef = False
-Expr = "2"
+Expr = "3"
 ParamType = 4
 ParamRepresentation = 1
 Flags = 0
@@ -9594,7 +9608,7 @@ VariableValue = Num
 VariableName = Str
 
 [DEF, SF.Seq[6].Main[15]]
-%NAME = "Set Semaphore to Yellow Light Continuously"
+%NAME = "Set Semaphore to Green Light Continuously"
 
 [SF.Seq[6].Main[16].TS]
 Id = "ID#:qGfBFle07hG3wdQli0T1uC"

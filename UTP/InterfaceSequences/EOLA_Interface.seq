@@ -10235,7 +10235,7 @@ VariableName = "TYPE, SequenceArgument"
 
 [SF.Seq[6].Main[15].TS.SData.ActualArgs.VariableValue]
 UseDef = False
-Expr = "2"
+Expr = "3"
 ParamType = 4
 ParamRepresentation = 1
 Flags = 0
@@ -10251,7 +10251,7 @@ VariableValue = Num
 VariableName = Str
 
 [DEF, SF.Seq[6].Main[15]]
-%NAME = "Set Semaphore to Yellow Light Continuously"
+%NAME = "Set Semaphore to Green Light Continuously"
 
 [SF.Seq[6].Main[16].TS]
 Id = "ID#:O2YVEFe07hG3wdQli0T1uC"
