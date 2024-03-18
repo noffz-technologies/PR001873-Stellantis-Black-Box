@@ -78,7 +78,7 @@ Requirements = Obj
 %NAME = "Data"
 
 [SF]
-%HI: Seq = [8]
+%HI: Seq = [9]
 %FLG: Seq = 4194304
 %FLG: FileGlobalDefaults = 4194304
 %FLG: ModelFile = 4194312
@@ -108,6 +108,7 @@ ModelOption = 1
 %[6] = Sequence
 %[7] = Sequence
 %[8] = Sequence
+%[9] = Sequence
 
 [DEF, SF.Seq[0]]
 Parameters = Obj
@@ -5673,6 +5674,113 @@ Priority = 2953567917
 Links = Strs
 
 [SF.Seq[8].Requirements]
+%FLG: Links = 71303168
+
+[DEF, SF.Seq[9]]
+Parameters = Obj
+Locals = Obj
+Main = Objs
+Setup = Objs
+Cleanup = Objs
+RecordResults = Bool
+RTS = Obj
+Requirements = Obj
+FailureAction = Num
+%NAME = "SequenceFilePostStepRuntimeError"
+
+[DEF, SF.Seq[9].Parameters]
+Step = Obj
+Result = Obj
+
+[SF.Seq[9].Parameters]
+%FLG: Step = 132
+%FLG: Result = 132
+
+[SF.Seq[9]]
+%FLG: Parameters = 4456448
+%FLG: Locals = 4194304
+%HI: Main = [1]
+%FLG: Main = 4194304
+%FLG: Setup = 4194304
+%FLG: Cleanup = 4194304
+RecordResults = True
+%FLG: RecordResults = 4194312
+%FLG: RTS = 4456456
+%FLG: Requirements = 4456456
+FailureAction = 2
+%FLG: FailureAction = 4194312
+
+[DEF, SF.Seq[9].Locals]
+ResultList = Objs
+
+[DEF, SF.Seq[9].Locals.ResultList]
+%EPTYPE = TEResult
+
+[DEF, SF.Seq[9].Main]
+%[0] = Step
+%TYPE: %[0] = "Statement"
+%[1] = Step
+%TYPE: %[1] = "Statement"
+
+[SF.Seq[9].Main[0].TS]
+Id = "ID#:OVN/ZTnl7hGc2DAvHim4wD"
+PostExpr = "StationGlobals.SequenceStates[RunState.TestSockets.MyIndex] = Enums.SEQUENCE_STATE.ERROR"
+
+[DEF, SF.Seq[9].Main[0]]
+%NAME = "Change the Sequence State to ERROR"
+
+[SF.Seq[9].Main[1].TS]
+Id = "ID#:OlN/ZTnl7hGc2DAvHim4wD"
+PostExpr = "StationGlobals.SequenceErrorDescriptions[RunState.TestSockets.MyIndex] = \"ERROR IN INTERFACE SEQUENCE\""
+
+[DEF, SF.Seq[9].Main[1]]
+%NAME = "Configre Sequence Error Description"
+
+[DEF, SF.Seq[9].RTS]
+Type = Num
+OptimizeNonReentrantCalls = Bool
+EPNameExpr = Str
+EPEnabledExpr = Str
+EPMenuHint = Str
+EPIgnoreClient = Bool
+EPInitiallyHidden = Bool
+EPCheckToSaveTitledFile = Bool
+ShowEPAlways = Bool
+ShowEPForFileWin = Bool
+ShowEPForExeWin = Bool
+ShowEPForEditorOnly = Bool
+CopyStepsOnOverriding = Bool
+Priority = Num
+AllowIntExeOfEP = Bool
+
+[SF.Seq[9].RTS]
+%FLG: Type = 4194304
+OptimizeNonReentrantCalls = True
+%FLG: OptimizeNonReentrantCalls = 4194304
+EPNameExpr = "\"Unnamed Entry Point\""
+%FLG: EPNameExpr = 4194304
+EPEnabledExpr = "True"
+%FLG: EPEnabledExpr = 4194304
+%FLG: EPMenuHint = 4194304
+%FLG: EPIgnoreClient = 4194304
+%FLG: EPInitiallyHidden = 4194304
+EPCheckToSaveTitledFile = True
+%FLG: EPCheckToSaveTitledFile = 4194304
+%FLG: ShowEPAlways = 4194304
+ShowEPForFileWin = True
+%FLG: ShowEPForFileWin = 4194304
+%FLG: ShowEPForExeWin = 4194304
+%FLG: ShowEPForEditorOnly = 4194304
+CopyStepsOnOverriding = True
+%FLG: CopyStepsOnOverriding = 4194304
+Priority = 2953567917
+%FLG: Priority = 4194304
+%FLG: AllowIntExeOfEP = 4194304
+
+[DEF, SF.Seq[9].Requirements]
+Links = Strs
+
+[SF.Seq[9].Requirements]
 %FLG: Links = 71303168
 
 [DEF, SF.FileGlobalDefaults]

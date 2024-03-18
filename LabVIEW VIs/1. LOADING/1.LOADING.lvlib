@@ -9,6 +9,7 @@
 </Property>
 	<Item Name="All tests PASS-FAIL.vi" Type="VI" URL="../All tests PASS-FAIL.vi"/>
 	<Item Name="Convert Array of Bytes to String (RX and TX).vi" Type="VI" URL="../Convert Array of Bytes to String (RX and TX).vi"/>
+	<Item Name="Get Disable Report value.vi" Type="VI" URL="../Get Disable Report value.vi"/>
 	<Item Name="Get number of DUTs to be tested.vi" Type="VI" URL="../Get number of DUTs to be tested.vi"/>
 	<Item Name="Initialize Loaded DUT.vi" Type="VI" URL="../Initialize Loaded DUT.vi"/>
 </Library>
