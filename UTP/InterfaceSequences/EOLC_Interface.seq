@@ -3733,7 +3733,7 @@ Msg = Str
 [SF.Seq[4]]
 %FLG: Parameters = 4456448
 %FLG: Locals = 4194304
-%HI: Main = [22]
+%HI: Main = [21]
 %FLG: Main = 4194304
 %FLG: Setup = 4194304
 %FLG: Cleanup = 4194304
@@ -3787,21 +3787,19 @@ TestSocketName = Str
 %[14] = Step
 %TYPE: %[14] = "NI_Flow_ElseIf"
 %[15] = Step
-%TYPE: %[15] = "NoffzUTP_IOPLCVariableI16Write"
+%TYPE: %[15] = "NI_Flow_ElseIf"
 %[16] = Step
-%TYPE: %[16] = "NI_Flow_ElseIf"
+%TYPE: %[16] = "NoffzUTP_IOPLCVariableI16Write"
 %[17] = Step
-%TYPE: %[17] = "NoffzUTP_IOPLCVariableI16Write"
+%TYPE: %[17] = "Statement"
 %[18] = Step
 %TYPE: %[18] = "Statement"
 %[19] = Step
-%TYPE: %[19] = "Statement"
+%TYPE: %[19] = "NI_Flow_End"
 %[20] = Step
-%TYPE: %[20] = "NI_Flow_End"
+%TYPE: %[20] = "NI_Wait"
 %[21] = Step
-%TYPE: %[21] = "NI_Wait"
-%[22] = Step
-%TYPE: %[22] = "NI_Flow_End"
+%TYPE: %[21] = "NI_Flow_End"
 
 [SF.Seq[4].Main[0].TS]
 Id = "ID#:lmfBFle07hG3wdQli0T1uC"
@@ -4452,134 +4450,95 @@ ConditionExpr = "StationGlobals.CurrentOperatingMode == 1 //Automatic mode"
 %NAME = "Else If"
 
 [SF.Seq[4].Main[15].TS]
-Id = "ID#:m2fBFle07hG3wdQli0T1uC"
-
-[DEF, SF.Seq[4].Main[15].TS]
-SData = "TYPE, SeqCallStepAdditions"
-
-[SF.Seq[4].Main[15].TS.SData]
-SFPath = "Noffz.UTP.IO.seq"
-SeqName = "UTP.IO.PLC.Variable.I16.Write"
-Trace = "Off"
-
-[DEF, SF.Seq[4].Main[15].TS.SData]
-ActualArgs = Arguments
-Prototype = Obj
-
-[DEF, SF.Seq[4].Main[15].TS.SData.ActualArgs]
-VariableValue = "TYPE, SequenceArgument"
-VariableName = "TYPE, SequenceArgument"
-
-[SF.Seq[4].Main[15].TS.SData.ActualArgs.VariableValue]
-UseDef = False
-Expr = "3"
-ParamType = 4
-ParamRepresentation = 1
-Flags = 0
-
-[SF.Seq[4].Main[15].TS.SData.ActualArgs.VariableName]
-UseDef = False
-Expr = "\"SYSTEM_MOSI.Lamps\""
-ParamType = 2
-Flags = 0
-
-[DEF, SF.Seq[4].Main[15].TS.SData.Prototype]
-VariableValue = Num
-VariableName = Str
-
-[DEF, SF.Seq[4].Main[15]]
-%NAME = "Set Semaphore to Green Light Continuously"
-
-[SF.Seq[4].Main[16].TS]
 Id = "ID#:nGfBFle07hG3wdQli0T1uC"
 
-[SF.Seq[4].Main[16]]
+[SF.Seq[4].Main[15]]
 ConditionExpr = "StationGlobals.CurrentOperatingMode == 100 //Alarm mode"
 
-[DEF, SF.Seq[4].Main[16]]
+[DEF, SF.Seq[4].Main[15]]
 %NAME = "Else If"
 
-[SF.Seq[4].Main[17].TS]
+[SF.Seq[4].Main[16].TS]
 Id = "ID#:nWfBFle07hG3wdQli0T1uC"
 
-[DEF, SF.Seq[4].Main[17].TS]
+[DEF, SF.Seq[4].Main[16].TS]
 SData = "TYPE, SeqCallStepAdditions"
 
-[SF.Seq[4].Main[17].TS.SData]
+[SF.Seq[4].Main[16].TS.SData]
 SFPath = "Noffz.UTP.IO.seq"
 SeqName = "UTP.IO.PLC.Variable.I16.Write"
 Trace = "Off"
 
-[DEF, SF.Seq[4].Main[17].TS.SData]
+[DEF, SF.Seq[4].Main[16].TS.SData]
 ActualArgs = Arguments
 Prototype = Obj
 
-[DEF, SF.Seq[4].Main[17].TS.SData.ActualArgs]
+[DEF, SF.Seq[4].Main[16].TS.SData.ActualArgs]
 VariableValue = "TYPE, SequenceArgument"
 VariableName = "TYPE, SequenceArgument"
 
-[SF.Seq[4].Main[17].TS.SData.ActualArgs.VariableValue]
+[SF.Seq[4].Main[16].TS.SData.ActualArgs.VariableValue]
 UseDef = False
 Expr = "4"
 ParamType = 4
 ParamRepresentation = 1
 Flags = 0
 
-[SF.Seq[4].Main[17].TS.SData.ActualArgs.VariableName]
+[SF.Seq[4].Main[16].TS.SData.ActualArgs.VariableName]
 UseDef = False
 Expr = "\"SYSTEM_MOSI.Lamps\""
 ParamType = 2
 Flags = 0
 
-[DEF, SF.Seq[4].Main[17].TS.SData.Prototype]
+[DEF, SF.Seq[4].Main[16].TS.SData.Prototype]
 VariableValue = Num
 VariableName = Str
 
-[DEF, SF.Seq[4].Main[17]]
+[DEF, SF.Seq[4].Main[16]]
 %NAME = "Set Semaphore to Red Light Blinking"
 
-[SF.Seq[4].Main[18].TS]
+[SF.Seq[4].Main[17].TS]
 Id = "ID#:XurjyFvi7hGc0iiHuqTN1A"
 PostExpr = "StationGlobals.SequenceStates[RunState.TestSockets.MyIndex] = Enums.SEQUENCE_STATE.Terminated"
 
-[DEF, SF.Seq[4].Main[18]]
+[DEF, SF.Seq[4].Main[17]]
 %NAME = "Change the Sequence State to Terminated"
 
-[SF.Seq[4].Main[19].TS]
+[SF.Seq[4].Main[18].TS]
 Id = "ID#:nmfBFle07hG3wdQli0T1uC"
 PostExpr = "RunState.Execution.Terminate()"
 
-[DEF, SF.Seq[4].Main[19]]
+[DEF, SF.Seq[4].Main[18]]
 %NAME = "Terminate Execution"
 
-[SF.Seq[4].Main[20].TS]
+[SF.Seq[4].Main[19].TS]
 Id = "ID#:n2fBFle07hG3wdQli0T1uC"
 
-[DEF, SF.Seq[4].Main[20]]
+[DEF, SF.Seq[4].Main[19]]
 %NAME = "End"
 
-[SF.Seq[4].Main[21].TS]
+[SF.Seq[4].Main[20].TS]
 Id = "ID#:oGfBFle07hG3wdQli0T1uC"
 %HI: AdditionalResultsHints = [0]
 
-[DEF, SF.Seq[4].Main[21].TS.AdditionalResultsHints]
+[DEF, SF.Seq[4].Main[20].TS.AdditionalResultsHints]
 %[0] = "TYPE, NI_CustomResult"
 
-[SF.Seq[4].Main[21].TS.AdditionalResultsHints[0]]
+[SF.Seq[4].Main[20].TS.AdditionalResultsHints[0]]
 Name = "ResStr(\"NI_WAIT_STEP_TYPE\", \"TIME_TO_WAIT\")"
 ValueToLog = "Evaluate(Step.TimeExpr)"
 
-[SF.Seq[4].Main[21]]
+[SF.Seq[4].Main[20]]
 SeqCallName = "End"
 TimeExpr = "0.1"
 
-[DEF, SF.Seq[4].Main[21]]
+[DEF, SF.Seq[4].Main[20]]
 %NAME = "Wait 100ms"
 
-[SF.Seq[4].Main[22].TS]
+[SF.Seq[4].Main[21].TS]
 Id = "ID#:oWfBFle07hG3wdQli0T1uC"
 
-[DEF, SF.Seq[4].Main[22]]
+[DEF, SF.Seq[4].Main[21]]
 %NAME = "End"
 
 [DEF, SF.Seq[4].RTS]
