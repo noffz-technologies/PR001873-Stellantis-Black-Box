@@ -2043,6 +2043,10 @@ StatusExpr = "\"\""
 
 [SF.Seq[1].Main[43].TS]
 Id = "ID#:mctpT2py7hG3ddQli0T1uC"
+Mode = "Skip"
+
+[SF.Seq[1].Main[43]]
+%COMMENT = "Skipped because this will be done inside the Main Sequence"
 
 [DEF, SF.Seq[1].Main[43]]
 %NAME = "Model.TestSocket.SkipProductSequence"
