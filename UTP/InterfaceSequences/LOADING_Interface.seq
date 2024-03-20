@@ -2747,7 +2747,7 @@ MainSequenceResult = Ref
 %FLG: Main = 4194304
 %HI: Setup = [11]
 %FLG: Setup = 4194304
-%HI: Cleanup = [8]
+%HI: Cleanup = [0]
 %FLG: Cleanup = 4194304
 StoreResults = True
 %FLG: RecordResults = 4194312
@@ -5055,96 +5055,13 @@ ParamType = 2
 
 [DEF, SF.Seq[2].Cleanup]
 %[0] = Step
-%TYPE: %[0] = "NI_Flow_Select"
-%[1] = Step
-%TYPE: %[1] = "NI_Flow_Case"
-%[2] = Step
-%TYPE: %[2] = "Statement"
-%[3] = Step
-%TYPE: %[3] = "NI_Flow_End"
-%[4] = Step
-%TYPE: %[4] = "NI_Flow_Case"
-%[5] = Step
-%TYPE: %[5] = "Statement"
-%[6] = Step
-%TYPE: %[6] = "NI_Flow_End"
-%[7] = Step
-%TYPE: %[7] = "NI_Flow_End"
-%[8] = Step
-%TYPE: %[8] = "Statement"
+%TYPE: %[0] = "Statement"
 
 [SF.Seq[2].Cleanup[0].TS]
-Id = "ID#:ImjB2yrl7hGc2DAvHim4wD"
-Mode = "Skip"
-
-[SF.Seq[2].Cleanup[0]]
-ItemExpr = "Locals.TestSocketName"
-
-[DEF, SF.Seq[2].Cleanup[0]]
-%NAME = "Select"
-
-[SF.Seq[2].Cleanup[1].TS]
-Id = "ID#:I2jB2yrl7hGc2DAvHim4wD"
-Mode = "Skip"
-
-[SF.Seq[2].Cleanup[1]]
-ItemExpr = "\"LOADING_LEFT\""
-
-[DEF, SF.Seq[2].Cleanup[1]]
-%NAME = "Case"
-
-[SF.Seq[2].Cleanup[2].TS]
-Id = "ID#:JGjB2yrl7hGc2DAvHim4wD"
-Mode = "Skip"
-PostExpr = "StationGlobals.UNLOADING_DONE_LEFT = False"
-
-[DEF, SF.Seq[2].Cleanup[2]]
-%NAME = "Set UNLODING_DONE_LEFT to False for PRE UUT"
-
-[SF.Seq[2].Cleanup[3].TS]
-Id = "ID#:JWjB2yrl7hGc2DAvHim4wD"
-Mode = "Skip"
-
-[DEF, SF.Seq[2].Cleanup[3]]
-%NAME = "End"
-
-[SF.Seq[2].Cleanup[4].TS]
-Id = "ID#:JmjB2yrl7hGc2DAvHim4wD"
-Mode = "Skip"
-
-[SF.Seq[2].Cleanup[4]]
-ItemExpr = "\"LOADING_RIGHT\""
-
-[DEF, SF.Seq[2].Cleanup[4]]
-%NAME = "Case"
-
-[SF.Seq[2].Cleanup[5].TS]
-Id = "ID#:J2jB2yrl7hGc2DAvHim4wD"
-Mode = "Skip"
-PostExpr = "StationGlobals.UNLOADING_DONE_RIGHT = False"
-
-[DEF, SF.Seq[2].Cleanup[5]]
-%NAME = "Set UNLODING_DONE_RIGHT to False for PRE UUT"
-
-[SF.Seq[2].Cleanup[6].TS]
-Id = "ID#:KGjB2yrl7hGc2DAvHim4wD"
-Mode = "Skip"
-
-[DEF, SF.Seq[2].Cleanup[6]]
-%NAME = "End"
-
-[SF.Seq[2].Cleanup[7].TS]
-Id = "ID#:KWjB2yrl7hGc2DAvHim4wD"
-Mode = "Skip"
-
-[DEF, SF.Seq[2].Cleanup[7]]
-%NAME = "End"
-
-[SF.Seq[2].Cleanup[8].TS]
 Id = "ID#:ea6pVne07hG3wdQli0T1uC"
 PostExpr = "FileGlobals.SequenceFinished = True"
 
-[DEF, SF.Seq[2].Cleanup[8]]
+[DEF, SF.Seq[2].Cleanup[0]]
 %NAME = "Send the signal that Parallel sequence needs to finish"
 
 [DEF, SF.Seq[2].RTS]
@@ -10669,7 +10586,7 @@ DisplayType = "ASCII String"
 
 [SF.Seq[3].Main[152].TS.SData.ViCall.Parms[1].ArrayClusterEls[1]]
 Label = "Teststation"
-ArgVal = "\"VP 016324-00U810\""
+ArgVal = "\"VP 017163-00U110\""
 Type = 1
 WireRequirement = 1
 DisplayType = "ASCII String"
@@ -10689,7 +10606,7 @@ DisplayType = "ASCII String"
 
 [SF.Seq[3].Main[152].TS.SData.ViCall.Parms[1].ArrayClusterEls[3]]
 Label = "Nestnumber"
-ArgVal = "\"1\""
+ArgVal = "Str(RunState.TestSockets.MyIndex)"
 Type = 1
 WireRequirement = 1
 DisplayType = "ASCII String"
@@ -11097,7 +11014,7 @@ DisplayType = "ASCII String"
 
 [SF.Seq[3].Main[155].TS.SData.ViCall.Parms[1].ArrayClusterEls[1]]
 Label = "Teststation"
-ArgVal = "\"VP 016324-00U810\""
+ArgVal = "\"VP 017163-00U110\""
 Type = 1
 WireRequirement = 1
 DisplayType = "ASCII String"
@@ -11117,7 +11034,7 @@ DisplayType = "ASCII String"
 
 [SF.Seq[3].Main[155].TS.SData.ViCall.Parms[1].ArrayClusterEls[3]]
 Label = "Nestnumber"
-ArgVal = "\"1\""
+ArgVal = "Str(RunState.TestSockets.MyIndex)"
 Type = 1
 WireRequirement = 1
 DisplayType = "ASCII String"
@@ -23624,8 +23541,9 @@ Actuator_ErrorText = Str
 [SF.Seq[10]]
 %FLG: Parameters = 4456448
 %FLG: Locals = 4194304
-%HI: Main = [3]
+%HI: Main = [11]
 %FLG: Main = 4194304
+%HI: Setup = [0]
 %FLG: Setup = 4194304
 %FLG: Cleanup = 4194304
 RecordResults = True
@@ -23637,6 +23555,7 @@ FailureAction = 2
 
 [DEF, SF.Seq[10].Locals]
 ResultList = Objs
+TestSocketName = Str
 
 [DEF, SF.Seq[10].Locals.ResultList]
 %EPTYPE = TEResult
@@ -23653,6 +23572,22 @@ ResultList = Objs
 %TYPE: %[2] = "NoffzUTP_TEF_UI_Station_ShowPopupMessageDialog"
 %[3] = Step
 %TYPE: %[3] = "NoffzUTP_TEF_UI_TestSocket_ShowMessage"
+%[4] = Step
+%TYPE: %[4] = "NI_Flow_Select"
+%[5] = Step
+%TYPE: %[5] = "NI_Flow_Case"
+%[6] = Step
+%TYPE: %[6] = "Statement"
+%[7] = Step
+%TYPE: %[7] = "NI_Flow_End"
+%[8] = Step
+%TYPE: %[8] = "NI_Flow_Case"
+%[9] = Step
+%TYPE: %[9] = "Statement"
+%[10] = Step
+%TYPE: %[10] = "NI_Flow_End"
+%[11] = Step
+%TYPE: %[11] = "NI_Flow_End"
 
 [SF.Seq[10].Main[0].TS]
 Id = "ID#:z1Tl9LOv7hG3utQli0T1uC"
@@ -23873,6 +23808,124 @@ FontSize = Nan
 
 [DEF, SF.Seq[10].Main[3]]
 %NAME = "Leave message on Test Socket about ERROR"
+
+[SF.Seq[10].Main[4].TS]
+Id = "ID#:zVjJgKfm7hGc2jAvHim4wD"
+
+[SF.Seq[10].Main[4]]
+ItemExpr = "Locals.TestSocketName"
+
+[DEF, SF.Seq[10].Main[4]]
+%NAME = "Select"
+
+[SF.Seq[10].Main[5].TS]
+Id = "ID#:DV2DeKfm7hGc2jAvHim4wD"
+
+[SF.Seq[10].Main[5]]
+ItemExpr = "\"LOADING_LEFT\""
+
+[DEF, SF.Seq[10].Main[5]]
+%NAME = "Case"
+
+[SF.Seq[10].Main[6].TS]
+Id = "ID#:Dl2DeKfm7hGc2jAvHim4wD"
+PostExpr = "StationGlobals.SkipUnloading_LEFT = StationGlobals.UNLOADING_DONE_LEFT"
+
+[SF.Seq[10].Main[6]]
+%COMMENT Line0001 = "Whit this we are sure that UNLOADING is done and if there is need for\nretesting this station, we will skip UNLOADING pa"
+%COMMENT Line0002 = "rt"
+
+[DEF, SF.Seq[10].Main[6]]
+%NAME = "Set SkipUnloindg variable"
+
+[SF.Seq[10].Main[7].TS]
+Id = "ID#:D12DeKfm7hGc2jAvHim4wD"
+
+[DEF, SF.Seq[10].Main[7]]
+%NAME = "End"
+
+[SF.Seq[10].Main[8].TS]
+Id = "ID#:EF2DeKfm7hGc2jAvHim4wD"
+
+[SF.Seq[10].Main[8]]
+ItemExpr = "\"LOADING_RIGHT\""
+
+[DEF, SF.Seq[10].Main[8]]
+%NAME = "Case"
+
+[SF.Seq[10].Main[9].TS]
+Id = "ID#:EV2DeKfm7hGc2jAvHim4wD"
+PostExpr = "StationGlobals.SkipUnloading_RIGHT = StationGlobals.UNLOADING_DONE_RIGHT"
+
+[SF.Seq[10].Main[9]]
+%COMMENT Line0001 = "Whit this we are sure that UNLOADING is done and if there is need for\nretesting this station, we will skip UNLOADING pa"
+%COMMENT Line0002 = "rt"
+
+[DEF, SF.Seq[10].Main[9]]
+%NAME = "Set SkipUnloindg variable"
+
+[SF.Seq[10].Main[10].TS]
+Id = "ID#:El2DeKfm7hGc2jAvHim4wD"
+
+[DEF, SF.Seq[10].Main[10]]
+%NAME = "End"
+
+[SF.Seq[10].Main[11].TS]
+Id = "ID#:zljJgKfm7hGc2jAvHim4wD"
+
+[DEF, SF.Seq[10].Main[11]]
+%NAME = "End"
+
+[DEF, SF.Seq[10].Setup]
+%[0] = Step
+%TYPE: %[0] = "NoffzUTP_TEF_Model_TestSocket_GetTestSocketName"
+
+[SF.Seq[10].Setup[0].TS]
+Id = "ID#:AFYDiafm7hGc2jAvHim4wD"
+
+[DEF, SF.Seq[10].Setup[0].TS]
+SData = "TYPE, SeqCallStepAdditions"
+
+[SF.Seq[10].Setup[0].TS.SData]
+SFPath = "Noffz.UTP.TEF.API.seq"
+SeqName = "Model.TestSocket.GetTestSocketName"
+CustomThreadAffinity = "-1"
+Trace = "Off"
+
+[DEF, SF.Seq[10].Setup[0].TS.SData]
+ActualArgs = Arguments
+Prototype = Obj
+
+[DEF, SF.Seq[10].Setup[0].TS.SData.ActualArgs]
+TestSocket = "TYPE, SequenceArgument"
+TestSocketName = "TYPE, SequenceArgument"
+
+[SF.Seq[10].Setup[0].TS.SData.ActualArgs.TestSocket]
+ParamType = 4
+ParamRepresentation = 1
+Flags = 0
+
+[SF.Seq[10].Setup[0].TS.SData.ActualArgs.TestSocketName]
+UseDef = False
+Expr = "Locals.TestSocketName"
+ParamType = 2
+
+[DEF, SF.Seq[10].Setup[0].TS.SData.Prototype]
+TestSocket = Num
+TestSocketName = Str
+
+[SF.Seq[10].Setup[0].TS.SData.Prototype]
+TestSocket = Nan
+%FLG: TestSocketName = 4
+
+[SF.Seq[10].Setup[0].TS.SData.Prototype.TestSocket]
+%COMMENT = "Test Socket number."
+
+[SF.Seq[10].Setup[0].TS.SData.Prototype.TestSocketName]
+%COMMENT = "Test Socket name."
+
+[DEF, SF.Seq[10].Setup[0]]
+%NAME = "Model.TestSocket.GetTestSocketName"
 
 [DEF, SF.Seq[10].RTS]
 Type = Num
