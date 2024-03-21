@@ -11177,6 +11177,7 @@ Actuator_ErrorText = Str
 %FLG: Locals = 4194304
 %HI: Main = [3]
 %FLG: Main = 4194304
+%HI: Setup = [0]
 %FLG: Setup = 4194304
 %FLG: Cleanup = 4194304
 RecordResults = True
@@ -11188,6 +11189,7 @@ FailureAction = 2
 
 [DEF, SF.Seq[10].Locals]
 ResultList = Objs
+TestSocketName = Str
 
 [DEF, SF.Seq[10].Locals.ResultList]
 %EPTYPE = TEResult
@@ -11213,15 +11215,15 @@ PostExpr = "StationGlobals.SequenceStates[RunState.TestSockets.MyIndex] = Enums.
 %NAME = "Change the Sequence State to ERROR"
 
 [SF.Seq[10].Main[1].TS]
-Id = "ID#:zCw+F7e67hG3ytQli0T1uC"
+Id = "ID#:kC3VzqHn7hGc3DAvHim4wD"
 PostExpr Line0001 = "StationGlobals.SequenceErrorDescriptions[RunState.TestSockets.MyIndex] = \"ERROR(\"+Str(Parameters.Actuator_ErrorCode)+\"
-PostExpr Line0002 = ""):\"+Parameters.Actuator_ErrorText"
+PostExpr Line0002 = ""): \" + \"Eror with acuator \" + Parameters.Actuator_Name"
 
 [DEF, SF.Seq[10].Main[1]]
 %NAME = "Configre Sequence Error Description"
 
 [SF.Seq[10].Main[2].TS]
-Id = "ID#:zSw+F7e67hG3ytQli0T1uC"
+Id = "ID#:+70R1aHn7hGc3DAvHim4wD"
 
 [DEF, SF.Seq[10].Main[2].TS]
 SData = "TYPE, SeqCallStepAdditions"
@@ -11257,7 +11259,7 @@ Flags = 0
 
 [SF.Seq[10].Main[2].TS.SData.ActualArgs.Title]
 UseDef = False
-Expr = "\"ERROR WITH\" + \" : \" + Parameters.Actuator_Name"
+Expr = "Locals.TestSocketName"
 ParamType = 2
 Flags = 0
 
@@ -11355,7 +11357,7 @@ ShowOkButton = True
 %NAME = "Inform operator about ERROR"
 
 [SF.Seq[10].Main[3].TS]
-Id = "ID#:ziw+F7e67hG3ytQli0T1uC"
+Id = "ID#:/L0R1aHn7hGc3DAvHim4wD"
 
 [DEF, SF.Seq[10].Main[3].TS]
 SData = "TYPE, SeqCallStepAdditions"
@@ -11383,8 +11385,7 @@ Flags = 0
 
 [SF.Seq[10].Main[3].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr Line0001 = "\"ERROR WITH\" + \" : \" + Parameters.Actuator_Name + \" - \" + \"(\"+Str(Parameters.Actuator_ErrorCode)+\"):\"+Paramete"
-Expr Line0002 = "rs.Actuator_ErrorText"
+Expr = "StationGlobals.SequenceErrorDescriptions[RunState.TestSockets.MyIndex]"
 ParamType = 2
 Flags = 0
 
@@ -11424,6 +11425,57 @@ FontSize = Nan
 
 [DEF, SF.Seq[10].Main[3]]
 %NAME = "Leave message on Test Socket about ERROR"
+
+[DEF, SF.Seq[10].Setup]
+%[0] = Step
+%TYPE: %[0] = "NoffzUTP_TEF_Model_TestSocket_GetTestSocketName"
+
+[SF.Seq[10].Setup[0].TS]
+Id = "ID#:d9f13KHn7hGc3DAvHim4wD"
+
+[DEF, SF.Seq[10].Setup[0].TS]
+SData = "TYPE, SeqCallStepAdditions"
+
+[SF.Seq[10].Setup[0].TS.SData]
+SFPath = "Noffz.UTP.TEF.API.seq"
+SeqName = "Model.TestSocket.GetTestSocketName"
+CustomThreadAffinity = "-1"
+Trace = "Off"
+
+[DEF, SF.Seq[10].Setup[0].TS.SData]
+ActualArgs = Arguments
+Prototype = Obj
+
+[DEF, SF.Seq[10].Setup[0].TS.SData.ActualArgs]
+TestSocket = "TYPE, SequenceArgument"
+TestSocketName = "TYPE, SequenceArgument"
+
+[SF.Seq[10].Setup[0].TS.SData.ActualArgs.TestSocket]
+ParamType = 4
+ParamRepresentation = 1
+Flags = 0
+
+[SF.Seq[10].Setup[0].TS.SData.ActualArgs.TestSocketName]
+UseDef = False
+Expr = "Locals.TestSocketName"
+ParamType = 2
+
+[DEF, SF.Seq[10].Setup[0].TS.SData.Prototype]
+TestSocket = Num
+TestSocketName = Str
+
+[SF.Seq[10].Setup[0].TS.SData.Prototype]
+TestSocket = Nan
+%FLG: TestSocketName = 4
+
+[SF.Seq[10].Setup[0].TS.SData.Prototype.TestSocket]
+%COMMENT = "Test Socket number."
+
+[SF.Seq[10].Setup[0].TS.SData.Prototype.TestSocketName]
+%COMMENT = "Test Socket name."
+
+[DEF, SF.Seq[10].Setup[0]]
+%NAME = "Model.TestSocket.GetTestSocketName"
 
 [DEF, SF.Seq[10].RTS]
 Type = Num

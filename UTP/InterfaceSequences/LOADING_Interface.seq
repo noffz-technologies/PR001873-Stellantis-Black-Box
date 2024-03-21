@@ -30564,7 +30564,7 @@ PostExpr = "StationGlobals.SequenceStates[RunState.TestSockets.MyIndex] = Enums.
 [SF.Seq[11].Main[1].TS]
 Id = "ID#:KbtGUrSv7hG3utQli0T1uC"
 PostExpr Line0001 = "StationGlobals.SequenceErrorDescriptions[RunState.TestSockets.MyIndex] = \"ERROR(\"+Str(Parameters.Actuator_ErrorCode)+\"
-PostExpr Line0002 = ""):\"+Parameters.Actuator_ErrorText"
+PostExpr Line0002 = ""): \" + \"Eror with acuator \" + Parameters.Actuator_Name"
 
 [DEF, SF.Seq[11].Main[1]]
 %NAME = "Configre Sequence Error Description"
@@ -30606,7 +30606,7 @@ Flags = 0
 
 [SF.Seq[11].Main[2].TS.SData.ActualArgs.Title]
 UseDef = False
-Expr = "\"ERROR WITH\" + \" : \" + Parameters.Actuator_Name"
+Expr = "Locals.TestSocketName"
 ParamType = 2
 Flags = 0
 
@@ -30732,8 +30732,7 @@ Flags = 0
 
 [SF.Seq[11].Main[3].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr Line0001 = "\"ERROR WITH\" + \" : \" + Parameters.Actuator_Name + \" - \" + \"(\"+Str(Parameters.Actuator_ErrorCode)+\"):\"+Paramete"
-Expr Line0002 = "rs.Actuator_ErrorText"
+Expr = "StationGlobals.SequenceErrorDescriptions[RunState.TestSockets.MyIndex]"
 ParamType = 2
 Flags = 0
 
