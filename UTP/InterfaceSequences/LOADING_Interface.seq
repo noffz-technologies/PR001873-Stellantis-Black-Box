@@ -5241,7 +5241,7 @@ MainSequenceResult = Ref
 [SF.Seq[3]]
 %FLG: Parameters = 4456448
 %FLG: Locals = 4194304
-%HI: Main = [183]
+%HI: Main = [192]
 %FLG: Main = 4194304
 %HI: Setup = [1]
 %FLG: Setup = 4194304
@@ -5683,9 +5683,27 @@ BHTCPartNumberFromHMF = "5HB 017163-20"
 %[181] = Step
 %TYPE: %[181] = "Label"
 %[182] = Step
-%TYPE: %[182] = "NI_Flow_End"
+%TYPE: %[182] = "NI_Flow_Else"
 %[183] = Step
-%TYPE: %[183] = "Label"
+%TYPE: %[183] = "NI_Flow_Select"
+%[184] = Step
+%TYPE: %[184] = "NI_Flow_Case"
+%[185] = Step
+%TYPE: %[185] = "Statement"
+%[186] = Step
+%TYPE: %[186] = "NI_Flow_End"
+%[187] = Step
+%TYPE: %[187] = "NI_Flow_Case"
+%[188] = Step
+%TYPE: %[188] = "Statement"
+%[189] = Step
+%TYPE: %[189] = "NI_Flow_End"
+%[190] = Step
+%TYPE: %[190] = "NI_Flow_End"
+%[191] = Step
+%TYPE: %[191] = "NI_Flow_End"
+%[192] = Step
+%TYPE: %[192] = "Label"
 
 [SF.Seq[3].Main[0].TS]
 Id = "ID#:iowP7+Bo7hG3adQli0T1uC"
@@ -5745,7 +5763,7 @@ StatusExpr = "\"\""
 %FLG: %[165] = 67108864
 %FLG: %[173] = 67108864
 %FLG: %[181] = 67108864
-%FLG: %[183] = 67108864
+%FLG: %[192] = 67108864
 
 [SF.Seq[3].Main[2].TS]
 Id = "ID#:/sNl46zk7hGc1zAvHim4wD"
@@ -11933,12 +11951,80 @@ StatusExpr = "\"\""
 %FLG: StatusExpr = 1
 
 [SF.Seq[3].Main[182].TS]
-Id = "ID#:jIwP7+Bo7hG3adQli0T1uC"
+Id = "ID#:NyM6e17o7hGc3TAvHim4wD"
+
+[SF.Seq[3].Main[182]]
+%COMMENT = "In case that we don't have DUT on this NEST just set variable that UNLODING is DONE"
 
 [DEF, SF.Seq[3].Main[182]]
-%NAME = "End"
+%NAME = "Else"
 
 [SF.Seq[3].Main[183].TS]
+Id = "ID#:OSM6e17o7hGc3TAvHim4wD"
+
+[SF.Seq[3].Main[183]]
+ItemExpr = "Locals.TestSocketName"
+
+[DEF, SF.Seq[3].Main[183]]
+%NAME = "Select"
+
+[SF.Seq[3].Main[184].TS]
+Id = "ID#:OiM6e17o7hGc3TAvHim4wD"
+
+[SF.Seq[3].Main[184]]
+ItemExpr = "\"LOADING_LEFT\""
+
+[DEF, SF.Seq[3].Main[184]]
+%NAME = "Case"
+
+[SF.Seq[3].Main[185].TS]
+Id = "ID#:OyM6e17o7hGc3TAvHim4wD"
+PostExpr = "StationGlobals.UNLOADING_DONE_LEFT = True"
+
+[DEF, SF.Seq[3].Main[185]]
+%NAME = "Set UNLODING_DONE_LEFT to False "
+
+[SF.Seq[3].Main[186].TS]
+Id = "ID#:PCM6e17o7hGc3TAvHim4wD"
+
+[DEF, SF.Seq[3].Main[186]]
+%NAME = "End"
+
+[SF.Seq[3].Main[187].TS]
+Id = "ID#:PSM6e17o7hGc3TAvHim4wD"
+
+[SF.Seq[3].Main[187]]
+ItemExpr = "\"LOADING_RIGHT\""
+
+[DEF, SF.Seq[3].Main[187]]
+%NAME = "Case"
+
+[SF.Seq[3].Main[188].TS]
+Id = "ID#:PiM6e17o7hGc3TAvHim4wD"
+PostExpr = "StationGlobals.UNLOADING_DONE_RIGHT = True"
+
+[DEF, SF.Seq[3].Main[188]]
+%NAME = "Set UNLODING_DONE_RIGHT to False "
+
+[SF.Seq[3].Main[189].TS]
+Id = "ID#:PyM6e17o7hGc3TAvHim4wD"
+
+[DEF, SF.Seq[3].Main[189]]
+%NAME = "End"
+
+[SF.Seq[3].Main[190].TS]
+Id = "ID#:QCM6e17o7hGc3TAvHim4wD"
+
+[DEF, SF.Seq[3].Main[190]]
+%NAME = "End"
+
+[SF.Seq[3].Main[191].TS]
+Id = "ID#:jIwP7+Bo7hG3adQli0T1uC"
+
+[DEF, SF.Seq[3].Main[191]]
+%NAME = "End"
+
+[SF.Seq[3].Main[192].TS]
 Id = "ID#:oUprwUye7hG3rNQli0T1uC"
 Icon = "ni_blank.ico"
 StatusExpr = "\"\""
@@ -27819,7 +27905,7 @@ UseDefaultValues = True
 
 [SF.Seq[10].Main[10].TS.SData.ViCall.Parms[4]]
 Label = "Time to wait"
-ArgVal = "Parameters.Actuator_Name == \"ST5_CAMERA\" ? 2000  : 1000 // 20s/10s"
+ArgVal = "Parameters.Actuator_Name == \"ST5_CAMERA\" ? 2000  : 500 // 20s/5s"
 Type = 0
 WireRequirement = 1
 NumType = 4
