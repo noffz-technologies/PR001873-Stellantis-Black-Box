@@ -9,4 +9,5 @@
 </Property>
 	<Item Name="Add results for NOK printing.vi" Type="VI" URL="../Add results for NOK printing.vi"/>
 	<Item Name="Concatenate DUT results.vi" Type="VI" URL="../Concatenate DUT results.vi"/>
+	<Item Name="Get Failure image locations.vi" Type="VI" URL="../Get Failure image locations.vi"/>
 </Library>

@@ -6061,8 +6061,9 @@ Rx = Strs
 [SF.Seq[4]]
 %FLG: Parameters = 4456448
 %FLG: Locals = 4194304
-%HI: Main = [75]
+%HI: Main = [76]
 %FLG: Main = 4194304
+%HI: Setup = [0]
 %FLG: Setup = 4194304
 %FLG: Cleanup = 4194304
 RecordResults = True
@@ -6101,6 +6102,7 @@ TX = Str
 TX_array = Nums
 RX_array = Nums
 CycleTime = Num
+TestSocketName = Str
 
 [DEF, SF.Seq[4].Locals.ResultList]
 %EPTYPE = TEResult
@@ -6264,7 +6266,9 @@ CycleTime = Num
 %[74] = Step
 %TYPE: %[74] = "Statement"
 %[75] = Step
-%TYPE: %[75] = "Label"
+%TYPE: %[75] = "Action"
+%[76] = Step
+%TYPE: %[76] = "Label"
 
 [SF.Seq[4].Main[0].TS]
 Id = "ID#:xUbdqK3B7hG309Qli0T1uC"
@@ -7009,7 +7013,7 @@ StatusExpr = "\"\""
 [SF.Seq[4].Main]
 %FLG: %[62] = 67108864
 %FLG: %[71] = 67108864
-%FLG: %[75] = 67108864
+%FLG: %[76] = 67108864
 
 [SF.Seq[4].Main[63].TS]
 Id = "ID#:BEfdqK3B7hG309Qli0T1uC"
@@ -7119,10 +7123,167 @@ PostExpr Line0005 = "lueSet = Locals.TSValueSet,\nParameters.AcquireTesting.Fail
 %NAME = "Set Attributes for AcquireTesting "
 
 [SF.Seq[4].Main[75].TS]
+Id = "ID#:p58SppHq7hGc3jAvHim4wD"
+
+[DEF, SF.Seq[4].Main[75].TS]
+SData = "TYPE, FlexGStepAdditions"
+
+[SF.Seq[4].Main[75].TS.SData.ViCall]
+VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\Getting Test Results\\Get Failure image locations.vi"
+Namespace = "Getting Test Results.lvlib"
+TDChecksum = -1839175554
+%HI: Parms = [3]
+
+[DEF, SF.Seq[4].Main[75].TS.SData.ViCall.Parms]
+%[0] = "TYPE, VIParameter"
+%[1] = "TYPE, VIParameter"
+%[2] = "TYPE, VIParameter"
+%[3] = "TYPE, VIParameter"
+
+[SF.Seq[4].Main[75].TS.SData.ViCall.Parms[0]]
+Label = "SerialNumber"
+ArgVal = "FileGlobals.DUT.Serial_Number"
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+ConnectorNumber = 10
+
+[DEF, SF.Seq[4].Main[75].TS.SData.ViCall.Parms[0]]
+%NAME = "SerialNumber"
+
+[SF.Seq[4].Main[75].TS.SData.ViCall.Parms[1]]
+Label = "Left/Right"
+ArgVal = "Locals.TestSocketName == \"PIN_CHECK_LEFT\" ? True : False"
+Type = 2
+WireRequirement = 1
+DisplayType = "Boolean"
+ConnectorNumber = 9
+
+[DEF, SF.Seq[4].Main[75].TS.SData.ViCall.Parms[1]]
+%NAME = "Left/Right"
+
+[SF.Seq[4].Main[75].TS.SData.ViCall.Parms[2]]
+Label = "Array of images of locations "
+ArgVal = "Parameters.AcquireTesting.FileAttachmentSet"
+Type = 5
+WireRequirement = 1
+ArrayType = 51
+DisplayType = "1D Array (ASCII String)"
+Direction = 1
+ConnectorNumber = 3
+
+[DEF, SF.Seq[4].Main[75].TS.SData.ViCall.Parms[2]]
+%NAME = "Array of images of locations "
+
+[SF.Seq[4].Main[75].TS.SData.ViCall.Parms[3]]
+Label = "error out"
+ArgVal = "Step.Result.Error"
+Type = 3
+WireRequirement = 1
+DisplayType = "Container"
+%HI: ArrayClusterEls = [2]
+Direction = 1
+ConnectorNumber = 0
+LegacyClusterType = 2
+
+[DEF, SF.Seq[4].Main[75].TS.SData.ViCall.Parms[3].ArrayClusterEls]
+%[0] = "TYPE, VIParameterElement"
+%[1] = "TYPE, VIParameterElement"
+%[2] = "TYPE, VIParameterElement"
+
+[SF.Seq[4].Main[75].TS.SData.ViCall.Parms[3].ArrayClusterEls[0]]
+Label = "status"
+ArgVal = "Step.Result.Error.Occurred"
+Type = 2
+WireRequirement = 1
+DisplayType = "Boolean"
+
+[DEF, SF.Seq[4].Main[75].TS.SData.ViCall.Parms[3].ArrayClusterEls[0]]
+%NAME = "status"
+
+[SF.Seq[4].Main[75].TS.SData.ViCall.Parms[3].ArrayClusterEls[1]]
+Label = "code"
+ArgVal = "Step.Result.Error.Code"
+Type = 0
+WireRequirement = 1
+NumType = 4
+DisplayType = "Number (I32)"
+
+[DEF, SF.Seq[4].Main[75].TS.SData.ViCall.Parms[3].ArrayClusterEls[1]]
+%NAME = "code"
+
+[SF.Seq[4].Main[75].TS.SData.ViCall.Parms[3].ArrayClusterEls[2]]
+Label = "source"
+ArgVal = "Step.Result.Error.Msg"
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+
+[DEF, SF.Seq[4].Main[75].TS.SData.ViCall.Parms[3].ArrayClusterEls[2]]
+%NAME = "source"
+
+[DEF, SF.Seq[4].Main[75].TS.SData.ViCall.Parms[3]]
+%NAME = "error out"
+
+[DEF, SF.Seq[4].Main[75]]
+%NAME = "Get Failure image locations for FileAttachmentSet"
+
+[SF.Seq[4].Main[76].TS]
 Id = "ID#:EEfdqK3B7hG309Qli0T1uC"
 Icon = "ni_blank.ico"
 StatusExpr = "\"\""
 %FLG: StatusExpr = 1
+
+[DEF, SF.Seq[4].Setup]
+%[0] = Step
+%TYPE: %[0] = "NoffzUTP_TEF_Model_TestSocket_GetTestSocketName"
+
+[SF.Seq[4].Setup[0].TS]
+Id = "ID#:4huty5Hq7hGc3jAvHim4wD"
+
+[DEF, SF.Seq[4].Setup[0].TS]
+SData = "TYPE, SeqCallStepAdditions"
+
+[SF.Seq[4].Setup[0].TS.SData]
+SFPath = "Noffz.UTP.TEF.API.seq"
+SeqName = "Model.TestSocket.GetTestSocketName"
+CustomThreadAffinity = "-1"
+Trace = "Off"
+
+[DEF, SF.Seq[4].Setup[0].TS.SData]
+ActualArgs = Arguments
+Prototype = Obj
+
+[DEF, SF.Seq[4].Setup[0].TS.SData.ActualArgs]
+TestSocket = "TYPE, SequenceArgument"
+TestSocketName = "TYPE, SequenceArgument"
+
+[SF.Seq[4].Setup[0].TS.SData.ActualArgs.TestSocket]
+ParamType = 4
+ParamRepresentation = 1
+Flags = 0
+
+[SF.Seq[4].Setup[0].TS.SData.ActualArgs.TestSocketName]
+UseDef = False
+Expr = "Locals.TestSocketName"
+ParamType = 2
+
+[DEF, SF.Seq[4].Setup[0].TS.SData.Prototype]
+TestSocket = Num
+TestSocketName = Str
+
+[SF.Seq[4].Setup[0].TS.SData.Prototype]
+TestSocket = Nan
+%FLG: TestSocketName = 4
+
+[SF.Seq[4].Setup[0].TS.SData.Prototype.TestSocket]
+%COMMENT = "Test Socket number."
+
+[SF.Seq[4].Setup[0].TS.SData.Prototype.TestSocketName]
+%COMMENT = "Test Socket name."
+
+[DEF, SF.Seq[4].Setup[0]]
+%NAME = "Get Test Socket Name"
 
 [DEF, SF.Seq[4].RTS]
 Type = Num
