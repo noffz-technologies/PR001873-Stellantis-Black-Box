@@ -1615,7 +1615,7 @@
                         </LimitValueItemContainer>
                       </StepItem>
                       <StepItem>
-                        <Name>Wait 200ms</Name>
+                        <Name>Wait 300ms</Name>
                         <UniqueId>ID#:6CgzZx/h7hGc0DAvHim4wD</UniqueId>
                         <StepType>NI_Wait</StepType>
                         <StepItemGroup>Main</StepItemGroup>
@@ -7057,7 +7057,7 @@
                         <StepType>SequenceCall</StepType>
                         <StepItemGroup>Main</StepItemGroup>
                         <Index>2</Index>
-                        <RunMode>Skip</RunMode>
+                        <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
                           <LimitValueItems />
@@ -8153,41 +8153,12 @@
                           <LimitValueItems />
                         </LimitValueItemContainer>
                       </StepItem>
-                    </StepItems>
-                  </GroupItem>
-                  <GroupItem>
-                    <Name>Main</Name>
-                    <StepItems>
-                      <StepItem>
-                        <Name>SET CURRENT SINK TO 1A???</Name>
-                        <UniqueId>ID#:41E02CWU7hG3odQli0T1uC</UniqueId>
-                        <StepType>Label</StepType>
-                        <StepItemGroup>Main</StepItemGroup>
-                        <Index>0</Index>
-                        <RunMode>Normal</RunMode>
-                        <LimitValueItemContainer>
-                          <Name>Limits</Name>
-                          <LimitValueItems />
-                        </LimitValueItemContainer>
-                      </StepItem>
-                      <StepItem>
-                        <Name />
-                        <UniqueId>ID#:3b+l4SWU7hG3odQli0T1uC</UniqueId>
-                        <StepType>Label</StepType>
-                        <StepItemGroup>Main</StepItemGroup>
-                        <Index>1</Index>
-                        <RunMode>Normal</RunMode>
-                        <LimitValueItemContainer>
-                          <Name>Limits</Name>
-                          <LimitValueItems />
-                        </LimitValueItemContainer>
-                      </StepItem>
                       <StepItem>
                         <Name>Connect Chroma e-load CH1 L+ to C1.10</Name>
                         <UniqueId>ID#:a75FJpHJ7hGcwDAvHim4wD</UniqueId>
                         <StepType>NoffzUTP_IOSwitchCustomSet</StepType>
-                        <StepItemGroup>Main</StepItemGroup>
-                        <Index>2</Index>
+                        <StepItemGroup>Setup</StepItemGroup>
+                        <Index>1</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -8198,8 +8169,8 @@
                         <Name>Connect Chroma e-load CH1 L- to C1.6</Name>
                         <UniqueId>ID#:NzBgVJHJ7hGcwDAvHim4wD</UniqueId>
                         <StepType>NoffzUTP_IOSwitchCustomSet</StepType>
-                        <StepItemGroup>Main</StepItemGroup>
-                        <Index>3</Index>
+                        <StepItemGroup>Setup</StepItemGroup>
+                        <Index>2</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -8210,8 +8181,8 @@
                         <Name>Connect DMM+ to C1.10</Name>
                         <UniqueId>ID#:qJQopyiU7hG3odQli0T1uC</UniqueId>
                         <StepType>NoffzUTP_IOSwitchSPSTSet</StepType>
-                        <StepItemGroup>Main</StepItemGroup>
-                        <Index>4</Index>
+                        <StepItemGroup>Setup</StepItemGroup>
+                        <Index>3</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -8222,8 +8193,8 @@
                         <Name>Connect DMM- to C1.6</Name>
                         <UniqueId>ID#:qZQopyiU7hG3odQli0T1uC</UniqueId>
                         <StepType>NoffzUTP_IOSwitchSPSTSet</StepType>
-                        <StepItemGroup>Main</StepItemGroup>
-                        <Index>5</Index>
+                        <StepItemGroup>Setup</StepItemGroup>
+                        <Index>4</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -8232,9 +8203,21 @@
                       </StepItem>
                       <StepItem>
                         <Name />
-                        <UniqueId>ID#:3r+l4SWU7hG3odQli0T1uC</UniqueId>
+                        <UniqueId>ID#:68inGX3n7hGc2yiHuqTN1A</UniqueId>
                         <StepType>Label</StepType>
-                        <StepItemGroup>Main</StepItemGroup>
+                        <StepItemGroup>Setup</StepItemGroup>
+                        <Index>5</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
+                        <Name>Wait 100ms</Name>
+                        <UniqueId>ID#:E/CzH33n7hGc2yiHuqTN1A</UniqueId>
+                        <StepType>NI_Wait</StepType>
+                        <StepItemGroup>Setup</StepItemGroup>
                         <Index>6</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
@@ -8243,11 +8226,172 @@
                         </LimitValueItemContainer>
                       </StepItem>
                       <StepItem>
+                        <Name />
+                        <UniqueId>ID#:FfCzH33n7hGc2yiHuqTN1A</UniqueId>
+                        <StepType>Label</StepType>
+                        <StepItemGroup>Setup</StepItemGroup>
+                        <Index>7</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
+                        <Name>Select</Name>
+                        <UniqueId>ID#:4zRNi3zn7hGc2yiHuqTN1A</UniqueId>
+                        <StepType>NI_Flow_Select</StepType>
+                        <StepItemGroup>Setup</StepItemGroup>
+                        <Index>8</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
+                        <Name>Case</Name>
+                        <UniqueId>ID#:5zRNi3zn7hGc2yiHuqTN1A</UniqueId>
+                        <StepType>NI_Flow_Case</StepType>
+                        <StepItemGroup>Setup</StepItemGroup>
+                        <Index>9</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
+                        <Name>Set Channel number to 3</Name>
+                        <UniqueId>ID#:9Lwgp3zn7hGc2yiHuqTN1A</UniqueId>
+                        <StepType>Statement</StepType>
+                        <StepItemGroup>Setup</StepItemGroup>
+                        <Index>10</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
+                        <Name>End</Name>
+                        <UniqueId>ID#:5jRNi3zn7hGc2yiHuqTN1A</UniqueId>
+                        <StepType>NI_Flow_End</StepType>
+                        <StepItemGroup>Setup</StepItemGroup>
+                        <Index>11</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
+                        <Name>Case</Name>
+                        <UniqueId>ID#:8Lwgp3zn7hGc2yiHuqTN1A</UniqueId>
+                        <StepType>NI_Flow_Case</StepType>
+                        <StepItemGroup>Setup</StepItemGroup>
+                        <Index>12</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
+                        <Name>Set Channel number to 1</Name>
+                        <UniqueId>ID#:+4HXtnzn7hGc2yiHuqTN1A</UniqueId>
+                        <StepType>Statement</StepType>
+                        <StepItemGroup>Setup</StepItemGroup>
+                        <Index>13</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
+                        <Name>End</Name>
+                        <UniqueId>ID#:8bwgp3zn7hGc2yiHuqTN1A</UniqueId>
+                        <StepType>NI_Flow_End</StepType>
+                        <StepItemGroup>Setup</StepItemGroup>
+                        <Index>14</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
+                        <Name>End</Name>
+                        <UniqueId>ID#:5TRNi3zn7hGc2yiHuqTN1A</UniqueId>
+                        <StepType>NI_Flow_End</StepType>
+                        <StepItemGroup>Setup</StepItemGroup>
+                        <Index>15</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
+                        <Name />
+                        <UniqueId>ID#:4jRNi3zn7hGc2yiHuqTN1A</UniqueId>
+                        <StepType>Label</StepType>
+                        <StepItemGroup>Setup</StepItemGroup>
+                        <Index>16</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
+                        <Name>SET CURRENT SINK TO 1A</Name>
+                        <UniqueId>ID#:TZh8/3zn7hGc2yiHuqTN1A</UniqueId>
+                        <StepType>Label</StepType>
+                        <StepItemGroup>Setup</StepItemGroup>
+                        <Index>17</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
+                        <Name>Chroma set value</Name>
+                        <UniqueId>ID#:Gt4cZHzn7hGc2yiHuqTN1A</UniqueId>
+                        <StepType>Action</StepType>
+                        <StepItemGroup>Setup</StepItemGroup>
+                        <Index>18</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
+                        <Name>Chroma activate channel</Name>
+                        <UniqueId>ID#:G94cZHzn7hGc2yiHuqTN1A</UniqueId>
+                        <StepType>Action</StepType>
+                        <StepItemGroup>Setup</StepItemGroup>
+                        <Index>19</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                    </StepItems>
+                  </GroupItem>
+                  <GroupItem>
+                    <Name>Main</Name>
+                    <StepItems>
+                      <StepItem>
                         <Name>0621.030.00 Set dutycycle to 100%</Name>
                         <UniqueId>ID#:nVMaYyiU7hG3odQli0T1uC</UniqueId>
                         <StepType>PassFailTest</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>7</Index>
+                        <Index>0</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -8259,7 +8403,7 @@
                         <UniqueId>ID#:37+l4SWU7hG3odQli0T1uC</UniqueId>
                         <StepType>Label</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>8</Index>
+                        <Index>1</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -8268,10 +8412,45 @@
                       </StepItem>
                       <StepItem>
                         <Name>0621.040.00 Measure I1</Name>
-                        <UniqueId>ID#:kRz3zCiU7hG3odQli0T1uC</UniqueId>
+                        <UniqueId>ID#:HN4cZHzn7hGc2yiHuqTN1A</UniqueId>
+                        <StepType>NumericLimitTest</StepType>
+                        <StepItemGroup>Main</StepItemGroup>
+                        <Index>2</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems>
+                            <LimitValueItem>
+                              <Name>Low</Name>
+                              <ValueType>Numeric</ValueType>
+                              <Value>1.12</Value>
+                            </LimitValueItem>
+                            <LimitValueItem>
+                              <Name>High</Name>
+                              <ValueType>Numeric</ValueType>
+                              <Value>1.36</Value>
+                            </LimitValueItem>
+                            <LimitValueItem>
+                              <Name>Comparison Type</Name>
+                              <Value>GELE</Value>
+                            </LimitValueItem>
+                            <LimitValueItem>
+                              <Name>Units</Name>
+                              <Value>A</Value>
+                            </LimitValueItem>
+                            <LimitValueItem>
+                              <Name>Numeric Format</Name>
+                              <Value />
+                            </LimitValueItem>
+                          </LimitValueItems>
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
+                        <Name />
+                        <UniqueId>ID#:AJLT1nzn7hGc2yiHuqTN1A</UniqueId>
                         <StepType>Label</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>9</Index>
+                        <Index>3</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -8283,7 +8462,7 @@
                         <UniqueId>ID#:MlOGOSmU7hG3odQli0T1uC</UniqueId>
                         <StepType>NoffzUTP_IODMMChannelNumericRead</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>10</Index>
+                        <Index>4</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -8295,7 +8474,7 @@
                         <UniqueId>ID#:gu15nCmU7hG3odQli0T1uC</UniqueId>
                         <StepType>NumericLimitTest</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>11</Index>
+                        <Index>5</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -8330,7 +8509,7 @@
                         <UniqueId>ID#:4L+l4SWU7hG3odQli0T1uC</UniqueId>
                         <StepType>Label</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>12</Index>
+                        <Index>6</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -8342,7 +8521,7 @@
                         <UniqueId>ID#:WHim3imU7hG3odQli0T1uC</UniqueId>
                         <StepType>PassFailTest</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>13</Index>
+                        <Index>7</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -8354,7 +8533,7 @@
                         <UniqueId>ID#:WXim3imU7hG3odQli0T1uC</UniqueId>
                         <StepType>NumericLimitTest</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>14</Index>
+                        <Index>8</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -8389,7 +8568,7 @@
                         <UniqueId>ID#:4b+l4SWU7hG3odQli0T1uC</UniqueId>
                         <StepType>Label</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>15</Index>
+                        <Index>9</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -8401,7 +8580,7 @@
                         <UniqueId>ID#:VY8gjCqU7hG3odQli0T1uC</UniqueId>
                         <StepType>PassFailTest</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>16</Index>
+                        <Index>10</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -8413,7 +8592,7 @@
                         <UniqueId>ID#:Vo8gjCqU7hG3odQli0T1uC</UniqueId>
                         <StepType>NumericLimitTest</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>17</Index>
+                        <Index>11</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -8448,7 +8627,7 @@
                         <UniqueId>ID#:4r+l4SWU7hG3odQli0T1uC</UniqueId>
                         <StepType>Label</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>18</Index>
+                        <Index>12</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -8460,7 +8639,7 @@
                         <UniqueId>ID#:DRS5yyqU7hG3odQli0T1uC</UniqueId>
                         <StepType>PassFailTest</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>19</Index>
+                        <Index>13</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -8472,7 +8651,7 @@
                         <UniqueId>ID#:47+l4SWU7hG3odQli0T1uC</UniqueId>
                         <StepType>Label</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>20</Index>
+                        <Index>14</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -8484,7 +8663,7 @@
                         <UniqueId>ID#:LZBJ3yqU7hG3odQli0T1uC</UniqueId>
                         <StepType>NoffzUTP_IODMMChannelNumericRead</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>21</Index>
+                        <Index>15</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -8496,7 +8675,7 @@
                         <UniqueId>ID#:LpBJ3yqU7hG3odQli0T1uC</UniqueId>
                         <StepType>NumericLimitTest</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>22</Index>
+                        <Index>16</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -8528,70 +8707,10 @@
                       </StepItem>
                       <StepItem>
                         <Name />
-                        <UniqueId>ID#:64225iqU7hG3odQli0T1uC</UniqueId>
-                        <StepType>Label</StepType>
-                        <StepItemGroup>Main</StepItemGroup>
-                        <Index>23</Index>
-                        <RunMode>Normal</RunMode>
-                        <LimitValueItemContainer>
-                          <Name>Limits</Name>
-                          <LimitValueItems />
-                        </LimitValueItemContainer>
-                      </StepItem>
-                      <StepItem>
-                        <Name>Disconnect Chroma e-load CH1 L+ to C1.10</Name>
-                        <UniqueId>ID#:TZPlN5HJ7hGcwDAvHim4wD</UniqueId>
-                        <StepType>NoffzUTP_IOSwitchCustomSet</StepType>
-                        <StepItemGroup>Main</StepItemGroup>
-                        <Index>24</Index>
-                        <RunMode>Normal</RunMode>
-                        <LimitValueItemContainer>
-                          <Name>Limits</Name>
-                          <LimitValueItems />
-                        </LimitValueItemContainer>
-                      </StepItem>
-                      <StepItem>
-                        <Name>Disconnect Chroma e-load CH1 L- to C1.6</Name>
-                        <UniqueId>ID#:alCSbZHJ7hGcwDAvHim4wD</UniqueId>
-                        <StepType>NoffzUTP_IOSwitchCustomSet</StepType>
-                        <StepItemGroup>Main</StepItemGroup>
-                        <Index>25</Index>
-                        <RunMode>Normal</RunMode>
-                        <LimitValueItemContainer>
-                          <Name>Limits</Name>
-                          <LimitValueItems />
-                        </LimitValueItemContainer>
-                      </StepItem>
-                      <StepItem>
-                        <Name>Disconnect DMM+ to C1.10</Name>
-                        <UniqueId>ID#:lwQvXiuU7hG3odQli0T1uC</UniqueId>
-                        <StepType>NoffzUTP_IOSwitchSPSTSet</StepType>
-                        <StepItemGroup>Main</StepItemGroup>
-                        <Index>26</Index>
-                        <RunMode>Normal</RunMode>
-                        <LimitValueItemContainer>
-                          <Name>Limits</Name>
-                          <LimitValueItems />
-                        </LimitValueItemContainer>
-                      </StepItem>
-                      <StepItem>
-                        <Name>Disconnect DMM- to C1.6</Name>
-                        <UniqueId>ID#:mAQvXiuU7hG3odQli0T1uC</UniqueId>
-                        <StepType>NoffzUTP_IOSwitchSPSTSet</StepType>
-                        <StepItemGroup>Main</StepItemGroup>
-                        <Index>27</Index>
-                        <RunMode>Normal</RunMode>
-                        <LimitValueItemContainer>
-                          <Name>Limits</Name>
-                          <LimitValueItems />
-                        </LimitValueItemContainer>
-                      </StepItem>
-                      <StepItem>
-                        <Name />
                         <UniqueId>ID#:pgl8MizH7hG32NQli0T1uC</UniqueId>
                         <StepType>Label</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>28</Index>
+                        <Index>17</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -8603,7 +8722,7 @@
                         <UniqueId>ID#:pQl8MizH7hG32NQli0T1uC</UniqueId>
                         <StepType>Statement</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>29</Index>
+                        <Index>18</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -8614,7 +8733,80 @@
                   </GroupItem>
                   <GroupItem>
                     <Name>Cleanup</Name>
-                    <StepItems />
+                    <StepItems>
+                      <StepItem>
+                        <Name />
+                        <UniqueId>ID#:+MKREn3n7hGc2yiHuqTN1A</UniqueId>
+                        <StepType>Label</StepType>
+                        <StepItemGroup>Cleanup</StepItemGroup>
+                        <Index>0</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
+                        <Name>Chroma deactivate channel</Name>
+                        <UniqueId>ID#:Hd4cZHzn7hGc2yiHuqTN1A</UniqueId>
+                        <StepType>Action</StepType>
+                        <StepItemGroup>Cleanup</StepItemGroup>
+                        <Index>1</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
+                        <Name>Disconnect Chroma e-load CH1 L+ to C1.10</Name>
+                        <UniqueId>ID#:TZPlN5HJ7hGcwDAvHim4wD</UniqueId>
+                        <StepType>NoffzUTP_IOSwitchCustomSet</StepType>
+                        <StepItemGroup>Cleanup</StepItemGroup>
+                        <Index>2</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
+                        <Name>Disconnect Chroma e-load CH1 L- to C1.6</Name>
+                        <UniqueId>ID#:alCSbZHJ7hGcwDAvHim4wD</UniqueId>
+                        <StepType>NoffzUTP_IOSwitchCustomSet</StepType>
+                        <StepItemGroup>Cleanup</StepItemGroup>
+                        <Index>3</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
+                        <Name>Disconnect DMM+ to C1.10</Name>
+                        <UniqueId>ID#:lwQvXiuU7hG3odQli0T1uC</UniqueId>
+                        <StepType>NoffzUTP_IOSwitchSPSTSet</StepType>
+                        <StepItemGroup>Cleanup</StepItemGroup>
+                        <Index>4</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
+                        <Name>Disconnect DMM- to C1.6</Name>
+                        <UniqueId>ID#:mAQvXiuU7hG3odQli0T1uC</UniqueId>
+                        <StepType>NoffzUTP_IOSwitchSPSTSet</StepType>
+                        <StepItemGroup>Cleanup</StepItemGroup>
+                        <Index>5</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                    </StepItems>
                   </GroupItem>
                 </GroupItems>
               </SequenceItem>
@@ -13232,6 +13424,18 @@
                     <Name>Main</Name>
                     <StepItems>
                       <StepItem>
+                        <Name>14.6.6 Check of EVDC COMPRESSOR DRIVER  (TB 1 F4)</Name>
+                        <UniqueId>ID#:lgLYXSWU7hG3odQli0T1uC</UniqueId>
+                        <StepType>SequenceCall</StepType>
+                        <StepItemGroup>Main</StepItemGroup>
+                        <Index>2</Index>
+                        <RunMode>Skip</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
                         <Name>14.6.9 Check of PTC RELAY  (TB 1 F8/16/32/64)  for HDCC</Name>
                         <UniqueId>ID#:udVy0B6N7hG3mdQli0T1uC</UniqueId>
                         <StepType>SequenceCall</StepType>
@@ -13269,6 +13473,18 @@
                     <Name>Main</Name>
                     <StepItems>
                       <StepItem>
+                        <Name>14.6.6 Check of EVDC COMPRESSOR DRIVER  (TB 1 F4)</Name>
+                        <UniqueId>ID#:lgLYXSWU7hG3odQli0T1uC</UniqueId>
+                        <StepType>SequenceCall</StepType>
+                        <StepItemGroup>Main</StepItemGroup>
+                        <Index>2</Index>
+                        <RunMode>Skip</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
                         <Name>14.6.9 Check of PTC RELAY  (TB 1 F8/16/32/64)  for HDCC</Name>
                         <UniqueId>ID#:udVy0B6N7hG3mdQli0T1uC</UniqueId>
                         <StepType>SequenceCall</StepType>
@@ -13305,6 +13521,18 @@
                   <GroupItem>
                     <Name>Main</Name>
                     <StepItems>
+                      <StepItem>
+                        <Name>14.6.6 Check of EVDC COMPRESSOR DRIVER  (TB 1 F4)</Name>
+                        <UniqueId>ID#:lgLYXSWU7hG3odQli0T1uC</UniqueId>
+                        <StepType>SequenceCall</StepType>
+                        <StepItemGroup>Main</StepItemGroup>
+                        <Index>2</Index>
+                        <RunMode>Skip</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
                       <StepItem>
                         <Name>14.6.9 Check of PTC RELAY  (TB 1 F8/16/32/64)  for HDCC</Name>
                         <UniqueId>ID#:udVy0B6N7hG3mdQli0T1uC</UniqueId>
@@ -13380,6 +13608,18 @@
                     <Name>Main</Name>
                     <StepItems>
                       <StepItem>
+                        <Name>14.6.6 Check of EVDC COMPRESSOR DRIVER  (TB 1 F4)</Name>
+                        <UniqueId>ID#:lgLYXSWU7hG3odQli0T1uC</UniqueId>
+                        <StepType>SequenceCall</StepType>
+                        <StepItemGroup>Main</StepItemGroup>
+                        <Index>2</Index>
+                        <RunMode>Skip</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
                         <Name>14.6.9 Check of PTC RELAY  (TB 1 F8/16/32/64)  for HDCC</Name>
                         <UniqueId>ID#:udVy0B6N7hG3mdQli0T1uC</UniqueId>
                         <StepType>SequenceCall</StepType>
@@ -13415,7 +13655,20 @@
                   </GroupItem>
                   <GroupItem>
                     <Name>Main</Name>
-                    <StepItems />
+                    <StepItems>
+                      <StepItem>
+                        <Name>14.6.6 Check of EVDC COMPRESSOR DRIVER  (TB 1 F4)</Name>
+                        <UniqueId>ID#:lgLYXSWU7hG3odQli0T1uC</UniqueId>
+                        <StepType>SequenceCall</StepType>
+                        <StepItemGroup>Main</StepItemGroup>
+                        <Index>2</Index>
+                        <RunMode>Skip</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                    </StepItems>
                   </GroupItem>
                   <GroupItem>
                     <Name>Cleanup</Name>
@@ -16757,7 +17010,20 @@
                 <GroupItems>
                   <GroupItem>
                     <Name>Setup</Name>
-                    <StepItems />
+                    <StepItems>
+                      <StepItem>
+                        <Name>Model.TestSocket.GetTestSocketName</Name>
+                        <UniqueId>ID#:QyQbv6Ln7hGc3DAvHim4wD</UniqueId>
+                        <StepType>NoffzUTP_TEF_Model_TestSocket_GetTestSocketName</StepType>
+                        <StepItemGroup>Setup</StepItemGroup>
+                        <Index>0</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                    </StepItems>
                   </GroupItem>
                   <GroupItem>
                     <Name>Main</Name>
@@ -16776,7 +17042,7 @@
                       </StepItem>
                       <StepItem>
                         <Name>Configre Sequence Error Description</Name>
-                        <UniqueId>ID#:BqIHNMi67hG3ytQli0T1uC</UniqueId>
+                        <UniqueId>ID#:RSQbv6Ln7hGc3DAvHim4wD</UniqueId>
                         <StepType>Statement</StepType>
                         <StepItemGroup>Main</StepItemGroup>
                         <Index>1</Index>
@@ -16788,7 +17054,7 @@
                       </StepItem>
                       <StepItem>
                         <Name>Inform operator about ERROR</Name>
-                        <UniqueId>ID#:B6IHNMi67hG3ytQli0T1uC</UniqueId>
+                        <UniqueId>ID#:RiQbv6Ln7hGc3DAvHim4wD</UniqueId>
                         <StepType>NoffzUTP_TEF_UI_Station_ShowPopupMessageDialog</StepType>
                         <StepItemGroup>Main</StepItemGroup>
                         <Index>2</Index>
@@ -16800,7 +17066,7 @@
                       </StepItem>
                       <StepItem>
                         <Name>Leave message on Test Socket about ERROR</Name>
-                        <UniqueId>ID#:CKIHNMi67hG3ytQli0T1uC</UniqueId>
+                        <UniqueId>ID#:RyQbv6Ln7hGc3DAvHim4wD</UniqueId>
                         <StepType>NoffzUTP_TEF_UI_TestSocket_ShowMessage</StepType>
                         <StepItemGroup>Main</StepItemGroup>
                         <Index>3</Index>
@@ -16823,7 +17089,20 @@
                 <GroupItems>
                   <GroupItem>
                     <Name>Setup</Name>
-                    <StepItems />
+                    <StepItems>
+                      <StepItem>
+                        <Name>Model.TestSocket.GetTestSocketName</Name>
+                        <UniqueId>ID#:f3QtEaPn7hGc3DAvHim4wD</UniqueId>
+                        <StepType>NoffzUTP_TEF_Model_TestSocket_GetTestSocketName</StepType>
+                        <StepItemGroup>Setup</StepItemGroup>
+                        <Index>0</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                    </StepItems>
                   </GroupItem>
                   <GroupItem>
                     <Name>Main</Name>
@@ -16866,7 +17145,7 @@
                       </StepItem>
                       <StepItem>
                         <Name>Configre Sequence Error Description</Name>
-                        <UniqueId>ID#:zatIfiG87hG3zdQli0T1uC</UniqueId>
+                        <UniqueId>ID#:Q+TLCqPn7hGc3DAvHim4wD</UniqueId>
                         <StepType>Statement</StepType>
                         <StepItemGroup>Main</StepItemGroup>
                         <Index>3</Index>
@@ -16878,7 +17157,7 @@
                       </StepItem>
                       <StepItem>
                         <Name>Inform operator about ERROR</Name>
-                        <UniqueId>ID#:zqtIfiG87hG3zdQli0T1uC</UniqueId>
+                        <UniqueId>ID#:ROTLCqPn7hGc3DAvHim4wD</UniqueId>
                         <StepType>NoffzUTP_TEF_UI_Station_ShowPopupMessageDialog</StepType>
                         <StepItemGroup>Main</StepItemGroup>
                         <Index>4</Index>
@@ -16890,7 +17169,7 @@
                       </StepItem>
                       <StepItem>
                         <Name>Leave message on Test Socket about ERROR</Name>
-                        <UniqueId>ID#:z6tIfiG87hG3zdQli0T1uC</UniqueId>
+                        <UniqueId>ID#:ReTLCqPn7hGc3DAvHim4wD</UniqueId>
                         <StepType>NoffzUTP_TEF_UI_TestSocket_ShowMessage</StepType>
                         <StepItemGroup>Main</StepItemGroup>
                         <Index>5</Index>
@@ -18005,11 +18284,23 @@
                         </LimitValueItemContainer>
                       </StepItem>
                       <StepItem>
+                        <Name />
+                        <UniqueId>ID#:z2F6DJHq7hGc3jAvHim4wD</UniqueId>
+                        <StepType>Label</StepType>
+                        <StepItemGroup>Setup</StepItemGroup>
+                        <Index>5</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
                         <Name>Model.TestSocket.GetTestSocketName</Name>
                         <UniqueId>ID#:VFObeMKz7hG3wNQli0T1uC</UniqueId>
                         <StepType>NoffzUTP_TEF_Model_TestSocket_GetTestSocketName</StepType>
                         <StepItemGroup>Setup</StepItemGroup>
-                        <Index>5</Index>
+                        <Index>6</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -18021,7 +18312,7 @@
                         <UniqueId>ID#:rhmK8uqN7hG3mtQli0T1uC</UniqueId>
                         <StepType>SequenceCall</StepType>
                         <StepItemGroup>Setup</StepItemGroup>
-                        <Index>6</Index>
+                        <Index>7</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -18033,7 +18324,7 @@
                         <UniqueId>ID#:L/QAEuyN7hG3mtQli0T1uC</UniqueId>
                         <StepType>SequenceCall</StepType>
                         <StepItemGroup>Setup</StepItemGroup>
-                        <Index>7</Index>
+                        <Index>8</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -18070,11 +18361,23 @@
                         </LimitValueItemContainer>
                       </StepItem>
                       <StepItem>
+                        <Name>Delete NOK images from folder before starting of the test</Name>
+                        <UniqueId>ID#:0GF6DJHq7hGc3jAvHim4wD</UniqueId>
+                        <StepType>Action</StepType>
+                        <StepItemGroup>Main</StepItemGroup>
+                        <Index>2</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
                         <Name>Send signal to CAMERA to start PIN CHECK</Name>
                         <UniqueId>ID#:rxmK8uqN7hG3mtQli0T1uC</UniqueId>
                         <StepType>SequenceCall</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>2</Index>
+                        <Index>3</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -18086,7 +18389,7 @@
                         <UniqueId>ID#:trwLQc3b7hGcyDAvHim4wD</UniqueId>
                         <StepType>Statement</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>3</Index>
+                        <Index>4</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -18098,7 +18401,7 @@
                         <UniqueId>ID#:hTCWIM3b7hGcyDAvHim4wD</UniqueId>
                         <StepType>NI_Flow_End</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>4</Index>
+                        <Index>5</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -18110,7 +18413,7 @@
                         <UniqueId>ID#:YerTCc3b7hGcyDAvHim4wD</UniqueId>
                         <StepType>NI_Lock</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>5</Index>
+                        <Index>6</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -18122,7 +18425,7 @@
                         <UniqueId>ID#:1qerWyrW7hGcxSiHuqTN1A</UniqueId>
                         <StepType>Label</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>6</Index>
+                        <Index>7</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -18134,7 +18437,7 @@
                         <UniqueId>ID#:sBmK8uqN7hG3mtQli0T1uC</UniqueId>
                         <StepType>SequenceCall</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>7</Index>
+                        <Index>8</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -18146,7 +18449,7 @@
                         <UniqueId>ID#:itZOaMKz7hG3wNQli0T1uC</UniqueId>
                         <StepType>SequenceCall</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>8</Index>
+                        <Index>9</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -18158,7 +18461,7 @@
                         <UniqueId>ID#:EZ2akPuN7hG3mtQli0T1uC</UniqueId>
                         <StepType>Label</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>9</Index>
+                        <Index>10</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -18170,7 +18473,7 @@
                         <UniqueId>ID#:2H3guBPB7hG30tQli0T1uC</UniqueId>
                         <StepType>SequenceCall</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>10</Index>
+                        <Index>11</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -18182,7 +18485,7 @@
                         <UniqueId>ID#:Ep2akPuN7hG3mtQli0T1uC</UniqueId>
                         <StepType>Label</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>11</Index>
+                        <Index>12</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -18737,7 +19040,20 @@
                 <GroupItems>
                   <GroupItem>
                     <Name>Setup</Name>
-                    <StepItems />
+                    <StepItems>
+                      <StepItem>
+                        <Name>Model.TestSocket.GetTestSocketName</Name>
+                        <UniqueId>ID#:mMw4r6Ln7hGc3DAvHim4wD</UniqueId>
+                        <StepType>NoffzUTP_TEF_Model_TestSocket_GetTestSocketName</StepType>
+                        <StepItemGroup>Setup</StepItemGroup>
+                        <Index>0</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                    </StepItems>
                   </GroupItem>
                   <GroupItem>
                     <Name>Main</Name>
@@ -18756,7 +19072,7 @@
                       </StepItem>
                       <StepItem>
                         <Name>Configre Sequence Error Description</Name>
-                        <UniqueId>ID#:czZFtce67hG3ytQli0T1uC</UniqueId>
+                        <UniqueId>ID#:msw4r6Ln7hGc3DAvHim4wD</UniqueId>
                         <StepType>Statement</StepType>
                         <StepItemGroup>Main</StepItemGroup>
                         <Index>1</Index>
@@ -18768,7 +19084,7 @@
                       </StepItem>
                       <StepItem>
                         <Name>Inform operator about ERROR</Name>
-                        <UniqueId>ID#:dDZFtce67hG3ytQli0T1uC</UniqueId>
+                        <UniqueId>ID#:m8w4r6Ln7hGc3DAvHim4wD</UniqueId>
                         <StepType>NoffzUTP_TEF_UI_Station_ShowPopupMessageDialog</StepType>
                         <StepItemGroup>Main</StepItemGroup>
                         <Index>2</Index>
@@ -18780,7 +19096,7 @@
                       </StepItem>
                       <StepItem>
                         <Name>Leave message on Test Socket about ERROR</Name>
-                        <UniqueId>ID#:dTZFtce67hG3ytQli0T1uC</UniqueId>
+                        <UniqueId>ID#:nMw4r6Ln7hGc3DAvHim4wD</UniqueId>
                         <StepType>NoffzUTP_TEF_UI_TestSocket_ShowMessage</StepType>
                         <StepItemGroup>Main</StepItemGroup>
                         <Index>3</Index>
@@ -19693,6 +20009,6 @@
   </AppInfo>
   <AppInfo>
     <Version>9.0.0.0</Version>
-    <LastModification>2024-03-20T18:23:03.3923567+00:00</LastModification>
+    <LastModification>2024-03-25T15:07:48.1353546+00:00</LastModification>
   </AppInfo>
 </ProductConfiguration>

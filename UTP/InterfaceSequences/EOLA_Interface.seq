@@ -6706,7 +6706,7 @@ Rx = Strs
 [SF.Seq[4]]
 %FLG: Parameters = 4456448
 %FLG: Locals = 4194304
-%HI: Main = [75]
+%HI: Main = [76]
 %FLG: Main = 4194304
 %FLG: Setup = 4194304
 %FLG: Cleanup = 4194304
@@ -6885,31 +6885,33 @@ CycleTime = Num
 %[62] = Step
 %TYPE: %[62] = "Label"
 %[63] = Step
-%TYPE: %[63] = "Label"
+%TYPE: %[63] = "Statement"
 %[64] = Step
-%TYPE: %[64] = "NI_Flow_If"
+%TYPE: %[64] = "Label"
 %[65] = Step
-%TYPE: %[65] = "Statement"
+%TYPE: %[65] = "Label"
 %[66] = Step
-%TYPE: %[66] = "Statement"
+%TYPE: %[66] = "NI_Flow_If"
 %[67] = Step
-%TYPE: %[67] = "NI_Flow_ElseIf"
+%TYPE: %[67] = "Statement"
 %[68] = Step
 %TYPE: %[68] = "Statement"
 %[69] = Step
-%TYPE: %[69] = "Statement"
+%TYPE: %[69] = "NI_Flow_ElseIf"
 %[70] = Step
-%TYPE: %[70] = "NI_Flow_End"
+%TYPE: %[70] = "Statement"
 %[71] = Step
-%TYPE: %[71] = "Label"
+%TYPE: %[71] = "Statement"
 %[72] = Step
-%TYPE: %[72] = "Statement"
+%TYPE: %[72] = "NI_Flow_End"
 %[73] = Step
-%TYPE: %[73] = "Statement"
+%TYPE: %[73] = "Label"
 %[74] = Step
 %TYPE: %[74] = "Statement"
 %[75] = Step
-%TYPE: %[75] = "Label"
+%TYPE: %[75] = "Statement"
+%[76] = Step
+%TYPE: %[76] = "Label"
 
 [SF.Seq[4].Main[0].TS]
 Id = "ID#:DA5dwLm67hG3ytQli0T1uC"
@@ -7019,8 +7021,9 @@ ConditionExpr = "Locals.CurrentTest.TS.StepType == \"NumericLimitTest\" && Local
 Id = "ID#:wPCBKq+67hG3ytQli0T1uC"
 PostExpr Line0001 = "Locals.Name[Locals.ValidResults] = Locals.CurrentTest.TS.StepName,\nLocals.Status[Locals.ValidResults] = Locals.CurrentT"
 PostExpr Line0002 = "est.Status,\nLocals.SplitString = Split(Locals.CurrentTest.TS.StepName, \" \"), // Get just TSNumber from Step Name\nLoc"
-PostExpr Line0003 = "als.TSNumber[Locals.ValidResults] = Locals.SplitString[0],\nLocals.TSUnitSet[Locals.ValidResults] = Locals.CurrentTest.U"
-PostExpr Line0004 = "nits,\nLocals.TSValueSet[Locals.ValidResults] = Locals.CurrentTest.Numeric"
+PostExpr Line0003 = "als.TSNumber[Locals.ValidResults] = Locals.SplitString[0],\nLocals.TSUnitSet[Locals.ValidResults] = Locals.CurrentTest.S"
+PostExpr Line0004 = "tatus != \"Error\" ? Locals.CurrentTest.Units : \"-\",\nLocals.TSValueSet[Locals.ValidResults] = Locals.CurrentTest.Nume"
+PostExpr Line0005 = "ric"
 
 [DEF, SF.Seq[4].Main[10]]
 %NAME = "Assign Results"
@@ -7646,96 +7649,18 @@ Id = "ID#:8/CBKq+67hG3ytQli0T1uC"
 %NAME = "End"
 
 [SF.Seq[4].Main[62].TS]
-Id = "ID#:zHgGurm67hG3ytQli0T1uC"
+Id = "ID#:wSc7lLbq7hGc3jAvHim4wD"
 Icon = "ni_blank.ico"
 StatusExpr = "\"\""
 %FLG: StatusExpr = 1
 
 [SF.Seq[4].Main]
 %FLG: %[62] = 67108864
-%FLG: %[71] = 67108864
-%FLG: %[75] = 67108864
+%FLG: %[64] = 67108864
+%FLG: %[73] = 67108864
+%FLG: %[76] = 67108864
 
 [SF.Seq[4].Main[63].TS]
-Id = "ID#:9PCBKq+67hG3ytQli0T1uC"
-
-[DEF, SF.Seq[4].Main[63]]
-%NAME = "-------------------Teminate and Error ------------"
-
-[SF.Seq[4].Main[64].TS]
-Id = "ID#:9fCBKq+67hG3ytQli0T1uC"
-
-[SF.Seq[4].Main[64]]
-ConditionExpr = "Parameters.MainSequenceResult.Status == \"Terminated\" "
-
-[DEF, SF.Seq[4].Main[64]]
-%NAME = "If"
-
-[SF.Seq[4].Main[65].TS]
-Id = "ID#:9vCBKq+67hG3ytQli0T1uC"
-PostExpr Line0001 = "SetNumElements( Parameters.ResultPrint , Locals.FailedTests+1  ) , \nSetNumElements( Parameters.SetpointPrint , Locals.F"
-PostExpr Line0002 = "ailedTests+1  ) ,\nSetNumElements( Parameters.Rx , Locals.FailedTests+1  ) , \nSetNumElements( Parameters.Tx , Locals.Fa"
-PostExpr Line0003 = "iledTests+1  ) ,\n\n\nParameters.ResultPrint[Locals.FailedTests] = \"Test\",\nParameters.SetpointPrint[Locals.FailedTest"
-PostExpr Line0004 = "s] =\"Sequence\",\nParameters.Tx[Locals.FailedTests] =  \"Terminated\" ,\nParameters.Rx[Locals.FailedTests] =  \"!!!!!\""
-PostExpr Line0005 = " ,\n\nLocals.FailedTests ++ "
-
-[DEF, SF.Seq[4].Main[65]]
-%NAME = "Set Failure step"
-
-[SF.Seq[4].Main[66].TS]
-Id = "ID#:9/CBKq+67hG3ytQli0T1uC"
-PostExpr = "Parameters.FailureSet += {Locals.SplitString[0] + \"|\" + \"TERMINATED\" +\"=\" + \"0\"  }"
-
-[DEF, SF.Seq[4].Main[66]]
-%NAME = "Set Failure step TCMES"
-
-[SF.Seq[4].Main[67].TS]
-Id = "ID#:+PCBKq+67hG3ytQli0T1uC"
-
-[SF.Seq[4].Main[67]]
-ConditionExpr = "Parameters.MainSequenceResult.Status == \"Error\" "
-
-[DEF, SF.Seq[4].Main[67]]
-%NAME = "Else If"
-
-[SF.Seq[4].Main[68].TS]
-Id = "ID#:+fCBKq+67hG3ytQli0T1uC"
-PostExpr Line0001 = "SetNumElements( Parameters.ResultPrint , Locals.FailedTests+1  ) , \nSetNumElements( Parameters.SetpointPrint , Locals.F"
-PostExpr Line0002 = "ailedTests+1  ) ,\nSetNumElements( Parameters.Rx , Locals.FailedTests+1  ) , \nSetNumElements( Parameters.Tx , Locals.Fa"
-PostExpr Line0003 = "iledTests+1  ) ,\n\n\nParameters.ResultPrint[Locals.FailedTests] = \"Test\",\nParameters.SetpointPrint[Locals.FailedTest"
-PostExpr Line0004 = "s] =\"Sequence\",\nParameters.Tx[Locals.FailedTests] =  \"has\" ,\nParameters.Rx[Locals.FailedTests] =  \"Error\" ,\n\nL"
-PostExpr Line0005 = "ocals.FailedTests ++ "
-
-[DEF, SF.Seq[4].Main[68]]
-%NAME = "Set Failure step"
-
-[SF.Seq[4].Main[69].TS]
-Id = "ID#:+vCBKq+67hG3ytQli0T1uC"
-PostExpr = "Parameters.FailureSet += {Locals.SplitString[0] + \"|\" + \"Error\" +\"=\" + \"Error\"}"
-
-[DEF, SF.Seq[4].Main[69]]
-%NAME = "Set Failure step TCMES"
-
-[SF.Seq[4].Main[70].TS]
-Id = "ID#:+/CBKq+67hG3ytQli0T1uC"
-
-[DEF, SF.Seq[4].Main[70]]
-%NAME = "End"
-
-[SF.Seq[4].Main[71].TS]
-Id = "ID#:vGkxl63B7hG309Qli0T1uC"
-Icon = "ni_blank.ico"
-StatusExpr = "\"\""
-%FLG: StatusExpr = 1
-
-[SF.Seq[4].Main[72].TS]
-Id = "ID#:/PCBKq+67hG3ytQli0T1uC"
-PostExpr = "Locals.FailureSet = Parameters.FailureSet"
-
-[DEF, SF.Seq[4].Main[72]]
-%NAME = "Get Failure Set"
-
-[SF.Seq[4].Main[73].TS]
 Id = "ID#:/fCBKq+67hG3ytQli0T1uC"
 PostExpr Line0001 = "RemoveElements(Locals.Name, \"[\" + Str(Locals.ValidResults) + \"]\", (GetNumElements(Locals.Name)-Locals.ValidResults))"
 PostExpr Line0002 = ",\nRemoveElements(Locals.Status, \"[\" + Str(Locals.ValidResults) + \"]\", (GetNumElements(Locals.Status)-Locals.ValidRe"
@@ -7749,10 +7674,95 @@ PostExpr Line0009 = "ValidResults)),\nRemoveElements(Locals.TSUnitSet, \"[\" + S
 PostExpr Line0010 = "tSet)-Locals.ValidResults)),\nRemoveElements(Locals.TSValueSet, \"[\" + Str(Locals.ValidResults) + \"]\", (GetNumElement"
 PostExpr Line0011 = "s(Locals.TSValueSet)-Locals.ValidResults))"
 
-[DEF, SF.Seq[4].Main[73]]
+[DEF, SF.Seq[4].Main[63]]
 %NAME = "Cut Arrays"
 
+[SF.Seq[4].Main[64].TS]
+Id = "ID#:zHgGurm67hG3ytQli0T1uC"
+Icon = "ni_blank.ico"
+StatusExpr = "\"\""
+%FLG: StatusExpr = 1
+
+[SF.Seq[4].Main[65].TS]
+Id = "ID#:9PCBKq+67hG3ytQli0T1uC"
+
+[DEF, SF.Seq[4].Main[65]]
+%NAME = "-------------------Teminate and Error ------------"
+
+[SF.Seq[4].Main[66].TS]
+Id = "ID#:9fCBKq+67hG3ytQli0T1uC"
+
+[SF.Seq[4].Main[66]]
+ConditionExpr = "Parameters.MainSequenceResult.Status == \"Terminated\" "
+
+[DEF, SF.Seq[4].Main[66]]
+%NAME = "If"
+
+[SF.Seq[4].Main[67].TS]
+Id = "ID#:9vCBKq+67hG3ytQli0T1uC"
+PostExpr Line0001 = "SetNumElements( Parameters.ResultPrint , Locals.FailedTests+1  ) , \nSetNumElements( Parameters.SetpointPrint , Locals.F"
+PostExpr Line0002 = "ailedTests+1  ) ,\nSetNumElements( Parameters.Rx , Locals.FailedTests+1  ) , \nSetNumElements( Parameters.Tx , Locals.Fa"
+PostExpr Line0003 = "iledTests+1  ) ,\n\n\nParameters.ResultPrint[Locals.FailedTests] = \"Test\",\nParameters.SetpointPrint[Locals.FailedTest"
+PostExpr Line0004 = "s] =\"Sequence\",\nParameters.Tx[Locals.FailedTests] =  \"Terminated\" ,\nParameters.Rx[Locals.FailedTests] =  \"!!!!!\""
+PostExpr Line0005 = " ,\n\nLocals.FailedTests ++ "
+
+[DEF, SF.Seq[4].Main[67]]
+%NAME = "Set Failure step"
+
+[SF.Seq[4].Main[68].TS]
+Id = "ID#:9/CBKq+67hG3ytQli0T1uC"
+PostExpr = "Parameters.FailureSet += {Locals.TSNumber[Locals.TSNumber.GetNumElements() - 2] + \"|\" + \"Termination in Sequence\"}"
+
+[DEF, SF.Seq[4].Main[68]]
+%NAME = "Set Failure step TCMES"
+
+[SF.Seq[4].Main[69].TS]
+Id = "ID#:+PCBKq+67hG3ytQli0T1uC"
+
+[SF.Seq[4].Main[69]]
+ConditionExpr = "Parameters.MainSequenceResult.Status == \"Error\" "
+
+[DEF, SF.Seq[4].Main[69]]
+%NAME = "Else If"
+
+[SF.Seq[4].Main[70].TS]
+Id = "ID#:+fCBKq+67hG3ytQli0T1uC"
+PostExpr Line0001 = "SetNumElements( Parameters.ResultPrint , Locals.FailedTests+1  ) , \nSetNumElements( Parameters.SetpointPrint , Locals.F"
+PostExpr Line0002 = "ailedTests+1  ) ,\nSetNumElements( Parameters.Rx , Locals.FailedTests+1  ) , \nSetNumElements( Parameters.Tx , Locals.Fa"
+PostExpr Line0003 = "iledTests+1  ) ,\n\n\nParameters.ResultPrint[Locals.FailedTests] = \"Test\",\nParameters.SetpointPrint[Locals.FailedTest"
+PostExpr Line0004 = "s] =\"Sequence\",\nParameters.Tx[Locals.FailedTests] =  \"has\" ,\nParameters.Rx[Locals.FailedTests] =  \"Error\" ,\n\nL"
+PostExpr Line0005 = "ocals.FailedTests ++ "
+
+[DEF, SF.Seq[4].Main[70]]
+%NAME = "Set Failure step"
+
+[SF.Seq[4].Main[71].TS]
+Id = "ID#:+vCBKq+67hG3ytQli0T1uC"
+PostExpr = "Parameters.FailureSet += {Locals.TSNumber[Locals.TSNumber.GetNumElements() - 2] + \"|\" + \"Error in Sequence\"}"
+
+[DEF, SF.Seq[4].Main[71]]
+%NAME = "Set Failure step TCMES"
+
+[SF.Seq[4].Main[72].TS]
+Id = "ID#:+/CBKq+67hG3ytQli0T1uC"
+
+[DEF, SF.Seq[4].Main[72]]
+%NAME = "End"
+
+[SF.Seq[4].Main[73].TS]
+Id = "ID#:vGkxl63B7hG309Qli0T1uC"
+Icon = "ni_blank.ico"
+StatusExpr = "\"\""
+%FLG: StatusExpr = 1
+
 [SF.Seq[4].Main[74].TS]
+Id = "ID#:/PCBKq+67hG3ytQli0T1uC"
+PostExpr = "Locals.FailureSet = Parameters.FailureSet"
+
+[DEF, SF.Seq[4].Main[74]]
+%NAME = "Get Failure Set"
+
+[SF.Seq[4].Main[75].TS]
 Id = "ID#:/vCBKq+67hG3ytQli0T1uC"
 PostExpr Line0001 = "Parameters.AcquireTesting.AttributeSet = {},\nParameters.AcquireTesting.TSNumber = Locals.TSNumber,\nParameters.AcquireT"
 PostExpr Line0002 = "esting.TSDescription = Locals.TSDescription,\nParameters.AcquireTesting.TSNominalValueSet = Locals.TSNominalValueSet,\nP"
@@ -7760,10 +7770,10 @@ PostExpr Line0003 = "arameters.AcquireTesting.TSLowerToleranceSet = Locals.TSLow
 PostExpr Line0004 = "t = Locals.TSUpperToleranceSet,\nParameters.AcquireTesting.TSUnitSet = Locals.TSUnitSet,\nParameters.AcquireTesting.TSVa"
 PostExpr Line0005 = "lueSet = Locals.TSValueSet,\nParameters.AcquireTesting.FailureSet = Locals.FailureSet"
 
-[DEF, SF.Seq[4].Main[74]]
+[DEF, SF.Seq[4].Main[75]]
 %NAME = "Set Attributes for AcquireTesting "
 
-[SF.Seq[4].Main[75].TS]
+[SF.Seq[4].Main[76].TS]
 Id = "ID#:zXgGurm67hG3ytQli0T1uC"
 Icon = "ni_blank.ico"
 StatusExpr = "\"\""
