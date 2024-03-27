@@ -5,7 +5,7 @@ CompatibleProdVersion = 21.0.0.0
 Version = 962
 Type = "SequenceFile"
 Path = ""
-ProductVersionString = "2021 (21.0.0.49156)"
+ProductVersionString = "2021 SP1 (21.1.0.49154)"
 CharEncoding = "SBCS"
 
 [DEF, %OBJROOT]
@@ -3143,7 +3143,7 @@ Flags = 0
 
 [SF.Seq[2].Main[9].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"PRESS START BUTTON TO CONTINUE WITH UNLODING THE STATION\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"START_CONTINUE_UNLOADING\")"
 ParamType = 2
 Flags = 0
 
@@ -3614,7 +3614,7 @@ Flags = 0
 
 [SF.Seq[2].Main[27].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"PRESS START BUTTON TO CONTINUE WITH UNLODING THE STATION\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"START_CONTINUE_UNLOADING\")"
 ParamType = 2
 Flags = 0
 
@@ -4673,7 +4673,7 @@ Flags = 0
 
 [SF.Seq[2].Main[81].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"IDLE MODE - PRESS START BUTTON TO CONTINUE\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"START_CONTINUE_IDLE\")"
 ParamType = 2
 Flags = 0
 
@@ -4917,7 +4917,7 @@ Flags = 0
 
 [SF.Seq[2].Main[91].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"WAITNG FOR OTHER STATIONS TO FINISH\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"WAITING_OTHERS\")"
 ParamType = 2
 Flags = 0
 
@@ -6104,7 +6104,7 @@ CancelButtonPressed = "TYPE, SequenceArgument"
 
 [SF.Seq[3].Main[20].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"SPC IS DONE! Please UNLOAD the DUT\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"SPC_DONE\")"
 ParamType = 2
 Flags = 0
 
@@ -7071,7 +7071,7 @@ Flags = 0
 
 [SF.Seq[3].Main[40].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"Please, remove PASSED DUT for DUT NEST\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"REMOVE_PASSED_DUT\")"
 ParamType = 2
 Flags = 0
 
@@ -7151,7 +7151,7 @@ Flags = 0
 
 [SF.Seq[3].Main[42].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"DUT FAILED Testing - Please press ACK  button -> Acknowledge that DUT FAILED\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"ACK_FAILED_DUT\")"
 ParamType = 2
 Flags = 0
 
@@ -7423,7 +7423,7 @@ Flags = 0
 
 [SF.Seq[3].Main[53].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"Please, remove FAILED DUT from DUT NEST\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"REMOVE_FAILED\")"
 ParamType = 2
 Flags = 0
 
@@ -7515,7 +7515,7 @@ Flags = 0
 
 [SF.Seq[3].Main[57].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"PLEASE UNLOCK THE DUT - Please press ACK  button\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"REMOVE_UNLOCK_DUT\")"
 ParamType = 2
 Flags = 0
 
@@ -7787,7 +7787,7 @@ Flags = 0
 
 [SF.Seq[3].Main[68].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"Please, remove DUT from DUT NEST\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"REMOVE_FROM_NEST\")"
 ParamType = 2
 Flags = 0
 
@@ -11633,7 +11633,7 @@ Flags = 0
 
 [SF.Seq[3].Main[168].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"Please, SCRAP the part\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"SCRAP_DEVICE\")"
 ParamType = 2
 Flags = 0
 
@@ -11824,7 +11824,7 @@ Flags = 0
 
 [SF.Seq[3].Main[175].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"Please, close SCRAP box\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"SCRAP_CLOSE\")"
 ParamType = 2
 Flags = 0
 
@@ -12631,7 +12631,7 @@ CancelButtonPressed = "TYPE, SequenceArgument"
 
 [SF.Seq[4].Main[1].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"SPC IS STARTING\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"SPC_STARTING\")"
 ParamType = 2
 Flags = 0
 
@@ -14409,7 +14409,7 @@ Flags = 0
 
 [SF.Seq[4].Main[45].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"Place the new DUT and press the button START\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"PLACE_NEW_START\")"
 ParamType = 2
 Flags = 0
 
@@ -14859,7 +14859,7 @@ Flags = 0
 
 [SF.Seq[4].Main[65].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"You did not choose variant! Please choose it\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"SELECT_VARIANT\")"
 ParamType = 2
 Flags = 0
 
@@ -16469,7 +16469,7 @@ CancelButtonPressed = "TYPE, SequenceArgument"
 
 [SF.Seq[4].Main[95].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"SELECTED VARIANT FOR LEFT NEST DOES NOT MATCH WITH VARIANT PLACED IN NEST - PLEASE PLACE  APPROPRIATE VARIANT\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"VARIANT_DISSMATCH_LEFT\")"
 ParamType = 2
 Flags = 0
 
@@ -16846,7 +16846,7 @@ CancelButtonPressed = "TYPE, SequenceArgument"
 
 [SF.Seq[4].Main[106].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"YOU DID NOT PLACE DUT ON LEFT NEST EVEN THOUGH YOU SELECTED IT\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"NO_DUT_LEFT\")"
 ParamType = 2
 Flags = 0
 
@@ -18735,7 +18735,7 @@ CancelButtonPressed = "TYPE, SequenceArgument"
 
 [SF.Seq[4].Main[143].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"SELECTED VARIANT FOR RIGHT NEST DOES NOT MATCH WITH VARIANT PLACED IN NEST - PLEASE PLACE  APPROPRIATE VARIANT\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"VARIANT_DISSMATCH_RIGHT\")"
 ParamType = 2
 Flags = 0
 
@@ -19106,7 +19106,7 @@ CancelButtonPressed = "TYPE, SequenceArgument"
 
 [SF.Seq[4].Main[153].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"YOU DID NOT PLACE DUT ON RIGHT NEST EVEN THOUGH YOU SELECTED IT\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"NO_DUT_RIGHT\")"
 ParamType = 2
 Flags = 0
 
@@ -19991,7 +19991,7 @@ CancelButtonPressed = "TYPE, SequenceArgument"
 
 [SF.Seq[5].Main[1].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"SPC IS STARTING\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"SPC_STARTING\")"
 ParamType = 2
 Flags = 0
 
@@ -21764,7 +21764,7 @@ Flags = 0
 
 [SF.Seq[5].Main[45].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"Place the new DUT and press the button START\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"PLACE_NEW_START\")"
 ParamType = 2
 Flags = 0
 
@@ -22214,7 +22214,7 @@ Flags = 0
 
 [SF.Seq[5].Main[65].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"You did not choose variant! Please choose it\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"SELECT_VARIANT\")"
 ParamType = 2
 Flags = 0
 
@@ -23824,7 +23824,7 @@ CancelButtonPressed = "TYPE, SequenceArgument"
 
 [SF.Seq[5].Main[95].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"SELECTED VARIANT FOR LEFT NEST DOES NOT MATCH WITH VARIANT PLACED IN NEST - PLEASE PLACE  APPROPRIATE VARIANT\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"VARIANT_DISSMATCH_LEFT\")"
 ParamType = 2
 Flags = 0
 
@@ -25837,7 +25837,7 @@ CancelButtonPressed = "TYPE, SequenceArgument"
 
 [SF.Seq[5].Main[137].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"SELECTED VARIANT FOR RIGHT NEST DOES NOT MATCH WITH VARIANT PLACED IN NEST - PLEASE PLACE  APPROPRIATE VARIANT\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"VARIANT_DISSMATCH_RIGHT\")"
 ParamType = 2
 Flags = 0
 
@@ -30692,7 +30692,7 @@ PostExpr = "StationGlobals.SequenceStates[RunState.TestSockets.MyIndex] = Enums.
 [SF.Seq[11].Main[1].TS]
 Id = "ID#:KbtGUrSv7hG3utQli0T1uC"
 PostExpr Line0001 = "StationGlobals.SequenceErrorDescriptions[RunState.TestSockets.MyIndex] = \"ERROR(\"+Str(Parameters.Actuator_ErrorCode)+\"
-PostExpr Line0002 = ""): \" + \"Eror with acuator \" + Parameters.Actuator_Name"
+PostExpr Line0002 = ""): \" + ResStr(\"SPECIAL_UI_MESSAGES\", \"ERROR_FAIL\")  + Parameters.Actuator_Name"
 
 [DEF, SF.Seq[11].Main[1]]
 %NAME = "Configre Sequence Error Description"
@@ -31632,7 +31632,7 @@ DataVersion = 1
 [Path]
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %TYPE_FLG = 33554436
 
@@ -31643,7 +31643,7 @@ DataVersion = 1
 [StepTypeSubstepsArray]
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -31657,7 +31657,7 @@ DataVersion = 1
 [Expression]
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %TYPE_FLG = 33554436
 
@@ -31679,7 +31679,7 @@ ItemName = "\"\""
 SingularItemName = "\"\""
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -31695,7 +31695,7 @@ UpperBounds = Nums
 [NI_ArrayDimensions]
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -31717,7 +31717,7 @@ IsObject = True
 Representation = 1
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -31740,7 +31740,7 @@ CheckedState = 2
 IsAnyType = True
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -31881,7 +31881,7 @@ CanEditParameterAdditionalResults = True
 %INSTOVRD: AdditionalResultsHints = 5046296
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -31947,7 +31947,7 @@ ExecBreakOnEntryExpr = "False"
 Trace = "Don't Change"
 %TIMESTAMP = 1650052649
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -31960,7 +31960,7 @@ EditPanels = Strs
 [StepTypeNIData]
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -31983,7 +31983,7 @@ Occurred = Bool
 %INSTFLG: Occurred = 4194304
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %TYPE_FLG = 33554436
 %EXTDATA = True
@@ -32073,7 +32073,7 @@ DataVersion = 1
 [CommonResults]
 %TIMESTAMP = 1465572565
 %VERSION = "3.1.0.100"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "3.1.0.0"
 %FLG = 4194304
 %TYPE_FLG = 33554432
@@ -32091,7 +32091,7 @@ Flags = 8192
 CheckedState = 1
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -32117,7 +32117,7 @@ Flags = 4
 %INSTFLG: UserData = 2097152
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -33058,7 +33058,7 @@ CodeTemplates Line0002 = "TB72_Template|DefaultHTB80_Template|Default_Template"
 %FLG: CanEncapsulate = 4194328
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %TYPE_FLG = 33554438
 %INSTFLG = 4194304
@@ -33119,7 +33119,7 @@ Flags = 8192
 CheckedState = 1
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -33158,7 +33158,7 @@ StrSize = "1024"
 %INSTFLG: UserData = 2097152
 %TIMESTAMP = 1650052659
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -33204,7 +33204,7 @@ Type = 3
 [FlexCStepAdditions]
 %TIMESTAMP = 1650052659
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -33216,7 +33216,7 @@ Type = 3
 [NoneStepAdditions]
 %TIMESTAMP = 1650052664
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -33815,7 +33815,7 @@ Flags = 8192
 CheckedState = 1
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -33867,7 +33867,7 @@ NumType = 7
 ConnectorNumber = -1
 %TIMESTAMP = 1650052765
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -33884,7 +33884,7 @@ UniqueID = Str
 [NI_NodeProperty]
 %TIMESTAMP = 1650052765
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -33944,7 +33944,7 @@ OverrideBinaryVIChecksum = -1
 [FlexGStepAdditions]
 %TIMESTAMP = 1650052765
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -33989,7 +33989,7 @@ NumType = 7
 %INSTFLG: UserData = 2097152
 %TIMESTAMP = 1650052765
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -34221,7 +34221,7 @@ CodeTemplates Line0002 = "TB72_Template|DefaultHTB80_Template|Default_Template"
 %FLG: CanEncapsulate = 4194328
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %TYPE_FLG = 33554438
 %INSTFLG = 4194304
@@ -36808,7 +36808,7 @@ CodeTemplates Line0002 = "TB72_Template|DefaultHTB80_Template|Default_Template"
 %FLG: CanEncapsulate = 4194328
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %TYPE_FLG = 33554438
 %INSTFLG = 4194304

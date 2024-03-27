@@ -5,7 +5,7 @@ CompatibleProdVersion = 21.0.0.0
 Version = 962
 Type = "SequenceFile"
 Path = ""
-ProductVersionString = "2021 (21.0.0.49156)"
+ProductVersionString = "2021 SP1 (21.1.0.49154)"
 CharEncoding = "SBCS"
 
 [DEF, %OBJROOT]
@@ -1484,7 +1484,7 @@ Flags = 0
 
 [SF.Seq[1].Main[12].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"NO DUT ON THIS TEST SOCKET\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"NO_DUT_ON_SOCKET\")"
 ParamType = 2
 Flags = 0
 
@@ -2003,7 +2003,7 @@ Flags = 0
 
 [SF.Seq[1].Main[41].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"DUT FAILED ONE OF THE PREVIOUS TESTS - TESTING WILL BE SKIPPED\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"SKIP_FAIL_DUT\")\n"
 ParamType = 2
 Flags = 0
 
@@ -2113,7 +2113,7 @@ Flags = 0
 
 [SF.Seq[1].Main[49].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "FileGlobals.OperationMode + \" Operation mode, Label prinitng will be skipped\""
+Expr = "FileGlobals.OperationMode + ResStr(\"SPECIAL_UI_MESSAGES\", \"LABELING_SKIPPED\")\n"
 ParamType = 2
 Flags = 0
 
@@ -6502,7 +6502,7 @@ Flags = 0
 
 [SF.Seq[2].Main[67].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"WAITNG FOR OTHER STATIONS TO FINISH\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"WAITING_OTHERS\")"
 ParamType = 2
 Flags = 0
 
@@ -11519,7 +11519,7 @@ PostExpr = "StationGlobals.SequenceStates[RunState.TestSockets.MyIndex] = Enums.
 [SF.Seq[10].Main[1].TS]
 Id = "ID#:roVRc6Ln7hGc3DAvHim4wD"
 PostExpr Line0001 = "StationGlobals.SequenceErrorDescriptions[RunState.TestSockets.MyIndex] = \"ERROR(\"+Str(Parameters.Actuator_ErrorCode)+\"
-PostExpr Line0002 = ""): \" + \"Eror with acuator \" + Parameters.Actuator_Name"
+PostExpr Line0002 = ""): \" + ResStr(\"SPECIAL_UI_MESSAGES\", \"ERROR_FAIL\") + Parameters.Actuator_Name"
 
 [DEF, SF.Seq[10].Main[1]]
 %NAME = "Configre Sequence Error Description"
@@ -12020,7 +12020,7 @@ NoffzUTP_TEF_Model_TestSocket_SetSerialNumber = "NoffzUTP_TEF_Model_TestSocket_S
 [Path]
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %TYPE_FLG = 33554436
 
@@ -12031,7 +12031,7 @@ NoffzUTP_TEF_Model_TestSocket_SetSerialNumber = "NoffzUTP_TEF_Model_TestSocket_S
 [StepTypeSubstepsArray]
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -12045,7 +12045,7 @@ NoffzUTP_TEF_Model_TestSocket_SetSerialNumber = "NoffzUTP_TEF_Model_TestSocket_S
 [Expression]
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %TYPE_FLG = 33554436
 
@@ -12067,7 +12067,7 @@ ItemName = "\"\""
 SingularItemName = "\"\""
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -12083,7 +12083,7 @@ UpperBounds = Nums
 [NI_ArrayDimensions]
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -12105,7 +12105,7 @@ IsObject = True
 Representation = 1
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -12128,7 +12128,7 @@ CheckedState = 2
 IsAnyType = True
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -12269,7 +12269,7 @@ CanEditParameterAdditionalResults = True
 %INSTOVRD: AdditionalResultsHints = 5046296
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -12335,7 +12335,7 @@ ExecBreakOnEntryExpr = "False"
 Trace = "Don't Change"
 %TIMESTAMP = 1650052649
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -12348,7 +12348,7 @@ EditPanels = Strs
 [StepTypeNIData]
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -12371,7 +12371,7 @@ Occurred = Bool
 %INSTFLG: Occurred = 4194304
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %TYPE_FLG = 33554436
 %EXTDATA = True
@@ -12461,7 +12461,7 @@ DataVersion = 1
 [CommonResults]
 %TIMESTAMP = 1465572565
 %VERSION = "3.1.0.100"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "3.1.0.0"
 %FLG = 4194304
 %TYPE_FLG = 33554432
@@ -12479,7 +12479,7 @@ Flags = 8192
 CheckedState = 1
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -12505,7 +12505,7 @@ Flags = 4
 %INSTFLG: UserData = 2097152
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -13446,7 +13446,7 @@ CodeTemplates Line0002 = "TB72_Template|DefaultHTB80_Template|Default_Template"
 %FLG: CanEncapsulate = 4194328
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %TYPE_FLG = 33554438
 %INSTFLG = 4194304
@@ -13507,7 +13507,7 @@ Flags = 8192
 CheckedState = 1
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -13546,7 +13546,7 @@ StrSize = "1024"
 %INSTFLG: UserData = 2097152
 %TIMESTAMP = 1650052659
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -13592,7 +13592,7 @@ Type = 3
 [FlexCStepAdditions]
 %TIMESTAMP = 1650052659
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -13604,7 +13604,7 @@ Type = 3
 [NoneStepAdditions]
 %TIMESTAMP = 1650052664
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -14203,7 +14203,7 @@ Flags = 8192
 CheckedState = 1
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -14255,7 +14255,7 @@ NumType = 7
 ConnectorNumber = -1
 %TIMESTAMP = 1650052765
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -14272,7 +14272,7 @@ UniqueID = Str
 [NI_NodeProperty]
 %TIMESTAMP = 1650052765
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -14332,7 +14332,7 @@ OverrideBinaryVIChecksum = -1
 [FlexGStepAdditions]
 %TIMESTAMP = 1650052765
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -14377,7 +14377,7 @@ NumType = 7
 %INSTFLG: UserData = 2097152
 %TIMESTAMP = 1650052765
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %FLG = 24
 %TYPE_FLG = 33554436
@@ -14609,7 +14609,7 @@ CodeTemplates Line0002 = "TB72_Template|DefaultHTB80_Template|Default_Template"
 %FLG: CanEncapsulate = 4194328
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %TYPE_FLG = 33554438
 %INSTFLG = 4194304
@@ -17203,7 +17203,7 @@ CodeTemplates Line0002 = "TB72_Template|DefaultHTB80_Template|Default_Template"
 %FLG: CanEncapsulate = 4194328
 %TIMESTAMP = 1650052303
 %VERSION = "21.0.0.49156"
-%TYPELASTMOD = "21.0.0.49156"
+%TYPELASTMOD = "21.1.0.49154"
 %MINPRODVER = "21.0.0.0"
 %TYPE_FLG = 33554438
 %INSTFLG = 4194304

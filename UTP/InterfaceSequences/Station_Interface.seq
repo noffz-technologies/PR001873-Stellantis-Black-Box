@@ -1009,7 +1009,7 @@ FontSize = "TYPE, SequenceArgument"
 
 [SF.Seq[0].Main[27].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"To start, please change Operating mode to Automatic\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"TO_AUTOMATIC\")"
 ParamType = 2
 Flags = 0
 
@@ -1250,7 +1250,7 @@ FontSize = "TYPE, SequenceArgument"
 
 [SF.Seq[0].Main[37].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"System is in ALARM mode - Please solve the issue and send system in AUTOMATIC mode\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"IN_ALARM_ERROR \")"
 ParamType = 2
 Flags = 0
 
@@ -1555,7 +1555,7 @@ FontSize = "TYPE, SequenceArgument"
 
 [SF.Seq[0].Main[56].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"System is not in Home Position - Please send System to Home Position\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"TO_HOME\")"
 ParamType = 2
 Flags = 0
 
@@ -1740,7 +1740,7 @@ FontSize = "TYPE, SequenceArgument"
 
 [SF.Seq[0].Main[68].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"Please select first the product and DUT variant\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"SELECT_PRODUCT_AND_VARIANT\")"
 ParamType = 2
 Flags = 0
 
@@ -3314,7 +3314,7 @@ FontSize = "TYPE, SequenceArgument"
 
 [SF.Seq[1].Main[18].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"Please send System to Home Position\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"TO_HOME_SHORT\")"
 ParamType = 2
 Flags = 0
 
@@ -3411,7 +3411,7 @@ FontSize = "TYPE, SequenceArgument"
 
 [SF.Seq[1].Main[23].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"RETEST after ERROR is Starting...\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"RETEST_AFTER_ERROR\")"
 ParamType = 2
 Flags = 0
 
@@ -4036,7 +4036,7 @@ FontSize = "TYPE, SequenceArgument"
 
 [SF.Seq[1].Main[47].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"RETEST after TERMINATION is Starting...\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"RETEST_AFTER_TERMINATION\")"
 ParamType = 2
 Flags = 0
 
@@ -4652,7 +4652,7 @@ FontSize = "TYPE, SequenceArgument"
 
 [SF.Seq[1].Main[70].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"TESTING  is Starting...\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"TESTING_STARTING\")"
 ParamType = 2
 Flags = 0
 
@@ -5108,7 +5108,7 @@ FontSize = "TYPE, SequenceArgument"
 
 [SF.Seq[1].Main[89].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"ENTERED MANUAL MODE\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"IN_MANUAL\")"
 ParamType = 2
 Flags = 0
 
@@ -5524,7 +5524,7 @@ FontSize = "TYPE, SequenceArgument"
 
 [SF.Seq[1].Main[111].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"ERROR IN SYSTEM! PLEASE ENTER MANUAL MODE AND SOLVE IT\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"ERROR_GO_TO_MANUAL\")"
 ParamType = 2
 Flags = 0
 
@@ -5637,7 +5637,7 @@ FontSize = "TYPE, SequenceArgument"
 
 [SF.Seq[1].Main[118].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"ENTERED MANUAL MODE\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"IN_MANUAL\")"
 ParamType = 2
 Flags = 0
 
@@ -5879,7 +5879,7 @@ FontSize = "TYPE, SequenceArgument"
 
 [SF.Seq[1].Main[135].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"System is in ALARM mode - Please solve the issue and send system in AUTOMATIC mode\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"IN_ALARM_ERROR\")"
 ParamType = 2
 Flags = 0
 
@@ -7763,7 +7763,7 @@ FontSize = "TYPE, SequenceArgument"
 
 [SF.Seq[4].Main[3].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"MANUAL MODE ENTERED\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"IN_MANUAL\")"
 ParamType = 2
 Flags = 0
 
@@ -7863,7 +7863,7 @@ FontSize = "TYPE, SequenceArgument"
 
 [SF.Seq[4].Main[6].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"Please select first the product and DUT variant\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"SELECT_PRODUCT_AND_VARIANT\")"
 ParamType = 2
 Flags = 0
 
@@ -7965,7 +7965,7 @@ FontSize = "TYPE, SequenceArgument"
 
 [SF.Seq[4].Main[9].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"System is in ALARM mode - Please solve the issue and send system in AUTOMATIC mode\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"IN_ALARM_ERROR\")"
 ParamType = 2
 Flags = 0
 
@@ -8346,7 +8346,7 @@ FontSize = "TYPE, SequenceArgument"
 
 [SF.Seq[5].Main[6].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"Please change Operating mode to Automatic\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"TO_AUTOMATIC\")"
 ParamType = 2
 Flags = 0
 
@@ -8587,7 +8587,7 @@ FontSize = "TYPE, SequenceArgument"
 
 [SF.Seq[5].Main[16].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"System is in ALARM mode - Please solve the issue and send system in AUTOMATIC mode\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"IN_ALARM_ERROR\")"
 ParamType = 2
 Flags = 0
 
@@ -8902,7 +8902,7 @@ FontSize = "TYPE, SequenceArgument"
 
 [SF.Seq[5].Main[36].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"System is not in Home Position - Please send System to Home Position\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"TO_HOME\")\n"
 ParamType = 2
 Flags = 0
 
@@ -9512,7 +9512,7 @@ FailureAction = Num
 [SF.Seq[9]]
 %FLG: Parameters = 4456448
 %FLG: Locals = 4194304
-%HI: Main = [129]
+%HI: Main = [133]
 %FLG: Main = 4194304
 %HI: Setup = [1]
 %FLG: Setup = 4194304
@@ -9843,11 +9843,19 @@ OperationMode = Num
 %[126] = Step
 %TYPE: %[126] = "Label"
 %[127] = Step
-%TYPE: %[127] = "Statement"
+%TYPE: %[127] = "Label"
 %[128] = Step
-%TYPE: %[128] = "NoffzUTP_TEF_UI_Station_ShowPopupMessageDialog"
+%TYPE: %[128] = "NoffzUTP_TEF_Model_Station_SetOperationMode"
 %[129] = Step
-%TYPE: %[129] = "Label"
+%TYPE: %[129] = "NoffzUTP_TEF_UI_Station_OperationMode_SetValue"
+%[130] = Step
+%TYPE: %[130] = "Label"
+%[131] = Step
+%TYPE: %[131] = "Statement"
+%[132] = Step
+%TYPE: %[132] = "NoffzUTP_TEF_UI_Station_ShowPopupMessageDialog"
+%[133] = Step
+%TYPE: %[133] = "Label"
 
 [SF.Seq[9].Main[0].TS]
 Id = "ID#:K4jMdO6u7hG3udQli0T1uC"
@@ -9880,7 +9888,7 @@ CancelButtonPressed = "TYPE, SequenceArgument"
 
 [SF.Seq[9].Main[0].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"BEFORE START, PLEASE MANUALY  REMOVE DUT FROM ROBOT HAND IF THERE IS ONE - click OK AFTER you finish! \""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"REMOVE_DUT_FROM_ROBOT\")"
 ParamType = 2
 Flags = 0
 
@@ -10014,7 +10022,8 @@ StatusExpr = "\"\""
 %FLG: %[116] = 67108864
 %FLG: %[118] = 67108864
 %FLG: %[126] = 67108864
-%FLG: %[129] = 67108864
+%FLG: %[130] = 67108864
+%FLG: %[133] = 67108864
 
 [SF.Seq[9].Main[2].TS]
 Id = "ID#:vA+FifCu7hG3udQli0T1uC"
@@ -10092,7 +10101,7 @@ CancelButtonPressed = "TYPE, SequenceArgument"
 
 [SF.Seq[9].Main[6].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"To start EMPTYING, please change Operating mode back to Automatic\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\",\"AUTO_BEFORE_EMPTY\")"
 ParamType = 2
 Flags = 0
 
@@ -10281,7 +10290,7 @@ CancelButtonPressed = "TYPE, SequenceArgument"
 
 [SF.Seq[9].Main[13].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"System is in ALARM mode - Please solve the issue and send system back in AUTOMATIC mode\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"IN_ALARM_ERROR\")"
 ParamType = 2
 Flags = 0
 
@@ -10655,7 +10664,7 @@ FontSize = "TYPE, SequenceArgument"
 
 [SF.Seq[9].Main[32].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"System is not in Home Position - Please send System to Home Position\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"TO_HOME\")"
 ParamType = 2
 Flags = 0
 
@@ -10742,7 +10751,7 @@ CancelButtonPressed = "TYPE, SequenceArgument"
 
 [SF.Seq[9].Main[37].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"PLEASE REMOVE ALL DUTs FROM STATION - PRESS OK WHEN YOU WANT TO START\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"REMOVE_ALL_DEVICES\")"
 ParamType = 2
 Flags = 0
 
@@ -12665,7 +12674,7 @@ CancelButtonPressed = "TYPE, SequenceArgument"
 
 [SF.Seq[9].Main[91].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"BOTH DUTS ARE STILL INSIDE NESTS - PLEASE REMOVE THEM\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"REMOVE_BOTH\")"
 ParamType = 2
 Flags = 0
 
@@ -12816,7 +12825,7 @@ CancelButtonPressed = "TYPE, SequenceArgument"
 
 [SF.Seq[9].Main[94].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"DUT IS STILL INSIDE LEFT NEST - PLEASE REMOVE THAT DUT\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"REMOVE_LEFT\")"
 ParamType = 2
 Flags = 0
 
@@ -12967,7 +12976,7 @@ CancelButtonPressed = "TYPE, SequenceArgument"
 
 [SF.Seq[9].Main[97].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"DUT IS STILL INSIDE RIGHT NEST - PLEASE REMOVE THAT DUT\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"REMOVE_RIGHT\")"
 ParamType = 2
 Flags = 0
 
@@ -13800,21 +13809,20 @@ StatusExpr = "\"\""
 %FLG: StatusExpr = 1
 
 [SF.Seq[9].Main[127].TS]
-Id = "ID#:8qOtu7Cv7hG3utQli0T1uC"
-PostExpr = "StationGlobals.EMPTYING = False"
+Id = "ID#:6kHR8ETs7hGc4jAvHim4wD"
 
 [DEF, SF.Seq[9].Main[127]]
-%NAME = "Set variable EMPTYING to false"
+%NAME = "Set Operation Mode to Production after EMPTYING"
 
 [SF.Seq[9].Main[128].TS]
-Id = "ID#:ghy10ICl7hG3tNQli0T1uC"
+Id = "ID#:60HR8ETs7hGc4jAvHim4wD"
 
 [DEF, SF.Seq[9].Main[128].TS]
 SData = "TYPE, SeqCallStepAdditions"
 
 [SF.Seq[9].Main[128].TS.SData]
 SFPath = "Noffz.UTP.TEF.API.seq"
-SeqName = "UI.Station.ShowPopupMessageDialog"
+SeqName = "Model.Station.SetOperationMode"
 CustomThreadAffinity = "-1"
 Trace = "Off"
 
@@ -13823,6 +13831,94 @@ ActualArgs = Arguments
 Prototype = Obj
 
 [DEF, SF.Seq[9].Main[128].TS.SData.ActualArgs]
+OperationMode = "TYPE, SequenceArgument"
+
+[SF.Seq[9].Main[128].TS.SData.ActualArgs.OperationMode]
+UseDef = False
+Expr = "\"Production\""
+ParamType = 2
+Flags = 0
+
+[DEF, SF.Seq[9].Main[128].TS.SData.Prototype]
+OperationMode = Str
+
+[DEF, SF.Seq[9].Main[128]]
+%NAME = "Model.Station.SetOperationMode"
+
+[SF.Seq[9].Main[129].TS]
+Id = "ID#:7EHR8ETs7hGc4jAvHim4wD"
+
+[DEF, SF.Seq[9].Main[129].TS]
+SData = "TYPE, SeqCallStepAdditions"
+
+[SF.Seq[9].Main[129].TS.SData]
+SFPath = "Noffz.UTP.TEF.API.seq"
+SeqName = "UI.Station.OperationMode.SetValue"
+CustomThreadAffinity = "-1"
+Trace = "Off"
+
+[DEF, SF.Seq[9].Main[129].TS.SData]
+ActualArgs = Arguments
+Prototype = Obj
+
+[DEF, SF.Seq[9].Main[129].TS.SData.ActualArgs]
+Text = "TYPE, SequenceArgument"
+Color = "TYPE, SequenceArgument"
+
+[SF.Seq[9].Main[129].TS.SData.ActualArgs.Text]
+UseDef = False
+Expr = "ResStr(\"UI_LABELS\", \"OPERATION_MODE_PRODUCTION\")"
+ParamType = 2
+Flags = 0
+
+[SF.Seq[9].Main[129].TS.SData.ActualArgs.Color]
+ParamType = 4
+ParamRepresentation = 1
+Flags = 0
+
+[DEF, SF.Seq[9].Main[129].TS.SData.Prototype]
+Text = Str
+Color = Num
+
+[SF.Seq[9].Main[129].TS.SData.Prototype]
+Color = 16777215
+
+[SF.Seq[9].Main[129].TS.SData.Prototype.Color]
+%NUMFMT = "%#x"
+
+[DEF, SF.Seq[9].Main[129]]
+%NAME = "UI.Station.OperationMode.SetValue"
+
+[SF.Seq[9].Main[130].TS]
+Id = "ID#:70HR8ETs7hGc4jAvHim4wD"
+Icon = "ni_blank.ico"
+StatusExpr = "\"\""
+%FLG: StatusExpr = 1
+
+[SF.Seq[9].Main[131].TS]
+Id = "ID#:8qOtu7Cv7hG3utQli0T1uC"
+PostExpr = "StationGlobals.EMPTYING = False"
+
+[DEF, SF.Seq[9].Main[131]]
+%NAME = "Set variable EMPTYING to false"
+
+[SF.Seq[9].Main[132].TS]
+Id = "ID#:ghy10ICl7hG3tNQli0T1uC"
+
+[DEF, SF.Seq[9].Main[132].TS]
+SData = "TYPE, SeqCallStepAdditions"
+
+[SF.Seq[9].Main[132].TS.SData]
+SFPath = "Noffz.UTP.TEF.API.seq"
+SeqName = "UI.Station.ShowPopupMessageDialog"
+CustomThreadAffinity = "-1"
+Trace = "Off"
+
+[DEF, SF.Seq[9].Main[132].TS.SData]
+ActualArgs = Arguments
+Prototype = Obj
+
+[DEF, SF.Seq[9].Main[132].TS.SData.ActualArgs]
 Message = "TYPE, SequenceArgument"
 Title = "TYPE, SequenceArgument"
 CenterPosition = "TYPE, SequenceArgument"
@@ -13835,56 +13931,56 @@ DialogTimeout = "TYPE, SequenceArgument"
 OkButtonPressed = "TYPE, SequenceArgument"
 CancelButtonPressed = "TYPE, SequenceArgument"
 
-[SF.Seq[9].Main[128].TS.SData.ActualArgs.Message]
+[SF.Seq[9].Main[132].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"EMPTYING HAS BEEN FINISHED - CONTINUE WITH PRODUCTION\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"EMPTYING_DONE\")"
 ParamType = 2
 Flags = 0
 
-[SF.Seq[9].Main[128].TS.SData.ActualArgs.Title]
+[SF.Seq[9].Main[132].TS.SData.ActualArgs.Title]
 UseDef = False
 Expr = "\"EMPTYING PROCESS\""
 ParamType = 2
 Flags = 0
 
-[SF.Seq[9].Main[128].TS.SData.ActualArgs.CenterPosition]
+[SF.Seq[9].Main[132].TS.SData.ActualArgs.CenterPosition]
 ParamType = 16
 Flags = 0
 
-[SF.Seq[9].Main[128].TS.SData.ActualArgs.XPosition]
+[SF.Seq[9].Main[132].TS.SData.ActualArgs.XPosition]
 ParamType = 4
 ParamRepresentation = 1
 Flags = 0
 
-[SF.Seq[9].Main[128].TS.SData.ActualArgs.YPosition]
+[SF.Seq[9].Main[132].TS.SData.ActualArgs.YPosition]
 ParamType = 4
 ParamRepresentation = 1
 Flags = 0
 
-[SF.Seq[9].Main[128].TS.SData.ActualArgs.IsModal]
+[SF.Seq[9].Main[132].TS.SData.ActualArgs.IsModal]
 ParamType = 16
 Flags = 0
 
-[SF.Seq[9].Main[128].TS.SData.ActualArgs.ShowOkButton]
+[SF.Seq[9].Main[132].TS.SData.ActualArgs.ShowOkButton]
 ParamType = 16
 Flags = 0
 
-[SF.Seq[9].Main[128].TS.SData.ActualArgs.ShowCancelButton]
+[SF.Seq[9].Main[132].TS.SData.ActualArgs.ShowCancelButton]
 ParamType = 16
 Flags = 0
 
-[SF.Seq[9].Main[128].TS.SData.ActualArgs.DialogTimeout]
+[SF.Seq[9].Main[132].TS.SData.ActualArgs.DialogTimeout]
 ParamType = 4
 ParamRepresentation = 1
 Flags = 0
 
-[SF.Seq[9].Main[128].TS.SData.ActualArgs.OkButtonPressed]
+[SF.Seq[9].Main[132].TS.SData.ActualArgs.OkButtonPressed]
 ParamType = 16
 
-[SF.Seq[9].Main[128].TS.SData.ActualArgs.CancelButtonPressed]
+[SF.Seq[9].Main[132].TS.SData.ActualArgs.CancelButtonPressed]
 ParamType = 16
 
-[DEF, SF.Seq[9].Main[128].TS.SData.Prototype]
+[DEF, SF.Seq[9].Main[132].TS.SData.Prototype]
 Message = Str
 Title = Str
 CenterPosition = Bool
@@ -13897,50 +13993,50 @@ DialogTimeout = Num
 OkButtonPressed = Bool
 CancelButtonPressed = Bool
 
-[SF.Seq[9].Main[128].TS.SData.Prototype.Message]
+[SF.Seq[9].Main[132].TS.SData.Prototype.Message]
 %COMMENT = "Message to show."
 
-[SF.Seq[9].Main[128].TS.SData.Prototype.Title]
+[SF.Seq[9].Main[132].TS.SData.Prototype.Title]
 %COMMENT = "Dialog title. (Default: Empty)"
 
-[SF.Seq[9].Main[128].TS.SData.Prototype]
+[SF.Seq[9].Main[132].TS.SData.Prototype]
 CenterPosition = True
 ShowOkButton = True
 %FLG: OkButtonPressed = 4
 %FLG: CancelButtonPressed = 4
 
-[SF.Seq[9].Main[128].TS.SData.Prototype.CenterPosition]
+[SF.Seq[9].Main[132].TS.SData.Prototype.CenterPosition]
 %COMMENT = "If True, the dialog is positioned in the center of the screen. (Default: True)"
 
-[SF.Seq[9].Main[128].TS.SData.Prototype.XPosition]
+[SF.Seq[9].Main[132].TS.SData.Prototype.XPosition]
 %COMMENT = "Position of the dialog, X coordinate. Parameter is ignored, if CenterPosition is True. (Default: 0)."
 
-[SF.Seq[9].Main[128].TS.SData.Prototype.YPosition]
+[SF.Seq[9].Main[132].TS.SData.Prototype.YPosition]
 %COMMENT = "Position of the dialog, Y coordinate. Parameter is ignored, if CenterPosition is True. (Default: 0)."
 
-[SF.Seq[9].Main[128].TS.SData.Prototype.IsModal]
+[SF.Seq[9].Main[132].TS.SData.Prototype.IsModal]
 %COMMENT = "If True, the dialog is modal to UTP TEF or Sequence Editor. (Default: False)"
 
-[SF.Seq[9].Main[128].TS.SData.Prototype.ShowOkButton]
+[SF.Seq[9].Main[132].TS.SData.Prototype.ShowOkButton]
 %COMMENT = "Show OK button in the dialog. (Default: True)"
 
-[SF.Seq[9].Main[128].TS.SData.Prototype.ShowCancelButton]
+[SF.Seq[9].Main[132].TS.SData.Prototype.ShowCancelButton]
 %COMMENT = "Show Cancel button in the dialog. (Default: False)"
 
-[SF.Seq[9].Main[128].TS.SData.Prototype.DialogTimeout]
+[SF.Seq[9].Main[132].TS.SData.Prototype.DialogTimeout]
 %COMMENT Line0001 = "Optional. Dialog timeout in seconds. If 0, the timeout is not used and the dialog is shown until operator press a button"
 %COMMENT Line0002 = ". (Default: 0)"
 
-[SF.Seq[9].Main[128].TS.SData.Prototype.OkButtonPressed]
+[SF.Seq[9].Main[132].TS.SData.Prototype.OkButtonPressed]
 %COMMENT = "Returns True, if OK button was pressed."
 
-[SF.Seq[9].Main[128].TS.SData.Prototype.CancelButtonPressed]
+[SF.Seq[9].Main[132].TS.SData.Prototype.CancelButtonPressed]
 %COMMENT = "Returns True, if Cancel button was pressed."
 
-[DEF, SF.Seq[9].Main[128]]
+[DEF, SF.Seq[9].Main[132]]
 %NAME = "Tell operator that EMTYING IS FINISHED"
 
-[SF.Seq[9].Main[129].TS]
+[SF.Seq[9].Main[133].TS]
 Id = "ID#:bVMovpDj7hGc1zAvHim4wD"
 Icon = "ni_blank.ico"
 StatusExpr = "\"\""
@@ -13955,8 +14051,8 @@ StatusExpr = "\"\""
 [SF.Seq[9].Setup[0].TS]
 Id = "ID#:MfgLFFul7hG3tNQli0T1uC"
 PostExpr Line0001 = "Locals.ReasonfOfEmptying = StationGlobals.EMPTYING_reason == Enums.ReasonForEmptying.ALARM ? \"ALARM\" : StationGlobals."
-PostExpr Line0002 = "EMPTYING_reason == Enums.ReasonForEmptying.OPERATOR_MISTAKE ? \"Turn Table moved in manual mode\" : \"NUMBER OF THE DUTs"
-PostExpr Line0003 = " THAT SHOULD BE TESTED HAS BEEN CHANGED\" "
+PostExpr Line0002 = "EMPTYING_reason == Enums.ReasonForEmptying.OPERATOR_MISTAKE ? ResStr(\"SPECIAL_UI_MESSAGES\", \"ALARM_TABLE_TURNED\")  :"
+PostExpr Line0003 = " ResStr(\"SPECIAL_UI_MESSAGES\", \"ALARM_DUT_NUMBER_CHANGED\")"
 
 [DEF, SF.Seq[9].Setup[0]]
 %NAME = "Get the reason of emptying"
@@ -13984,7 +14080,8 @@ FontSize = "TYPE, SequenceArgument"
 
 [SF.Seq[9].Setup[1].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"EMPTYING IS BEING PERFORMED - Reason : \" + Locals.ReasonfOfEmptying + \" - PRESS START AFTER EVRY STATION EMPTYING\""
+Expr Line0001 = "ResStr(\"SPECIAL_UI_MESSAGES\", \"EMPTYING_PERFORMED_0\") + Locals.ReasonfOfEmptying + ResStr(\"SPECIAL_UI_MESSAGES\", \"
+Expr Line0002 = ""EMPTYING_PERFORMED_1\")"
 ParamType = 2
 Flags = 0
 
@@ -14816,7 +14913,8 @@ CancelButtonPressed = "TYPE, SequenceArgument"
 
 [SF.Seq[11].Main[1].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"ERROR(\"+Str(Parameters.Actuator_ErrorCode)+\"): \"+ \"Error with acutator \" + Parameters.Actuator_Name "
+Expr Line0001 = "\"ERROR(\"+Str(Parameters.Actuator_ErrorCode)+\"): \"+ ResStr(\"SPECIAL_UI_MESSAGES\", \"ERROR_FAIL\") + Parameters.Actu"
+Expr Line0002 = "ator_Name "
 ParamType = 2
 Flags = 0
 
@@ -15789,7 +15887,7 @@ CancelButtonPressed = "TYPE, SequenceArgument"
 
 [SF.Seq[16].Main[0].TS.SData.ActualArgs.Message]
 UseDef = False
-Expr = "\"Custom button was clicked.\""
+Expr = "ResStr(\"SPECIAL_UI_MESSAGES\", \"CUSTOM_BUTTON_CLICKED\")"
 ParamType = 2
 Flags = 0
 
