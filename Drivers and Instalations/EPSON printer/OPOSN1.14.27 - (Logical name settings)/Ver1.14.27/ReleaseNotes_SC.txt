@@ -1,0 +1,396 @@
+               EPSON OPOS ADK for .NET 1.14.27版本  发行说明
+                                                         精工爱普生公司
+ 
+                                                        2023年2月22日
+
+1. 概述
+    EPSON OPOS ADK for .NET 1.14.27版本已被发行。使用该发行，您可以开发与
+    Microsoft POS for .NET 1.14.1版本兼容的应用程序(与UnifiedPOS规格1.14.1版本
+    对应)。    
+    当开发应用程序时，请使用单独的开发环境诸如Microsoft Visual Studio .NET。
+
+    本发行说明包含多个软件包的相关信息。
+     - EPSON OPOS ADK for .NET 1.14.27 标准安装
+     - EPSON OPOS ADK for .NET 1.14.27 仅限TM-T88V安装
+     - EPSON OPOS ADK for .NET 1.14.27 仅限TM-T88VI安装
+     - EPSON OPOS ADK for .NET 1.14.27 仅限TM-T70II安装
+     - EPSON OPOS ADK for .NET 1.14.27 仅限TM-T20安装
+     - EPSON OPOS ADK for .NET 1.14.27 仅限TM-T81安装
+     - EPSON OPOS ADK for .NET 1.14.27 仅限TM-T82安装
+     - EPSON OPOS ADK for .NET 1.14.27 仅限TM-T81II安装
+     - EPSON OPOS ADK for .NET 1.14.27 仅限TM-T82II安装
+     - EPSON OPOS ADK for .NET 1.14.27 仅限TM-T90II安装
+     - EPSON OPOS ADK for .NET 1.14.27 仅限TM-L90安装
+     - EPSON OPOS ADK for .NET 1.14.27 仅限TM-T20II安装
+     - EPSON OPOS ADK for .NET 1.14.27 仅限TM-P20安装
+     - EPSON OPOS ADK for .NET 1.14.27 仅限TM-P80安装
+
+    UnifiedPOS Retail Peripheral Architecture的规格 见下文。
+      https://www.omg.org/retail/unified-pos.htm
+
+    MSDN POS for .NET SDK 文档 见下文。
+      https://learn.microsoft.com/en-us/previous-versions/windows/embedded/bb429024(v=winembedded.4)
+
+2. 已确认的操作环境
+    EPSON OPOS ADK for .NET的操作在以下环境中已确认。
+  (1) OS (操作系统)
+    Windows Server 2008 SP2 (32位/64位)
+    Windows Server 2008 R2 SP1 (64位)
+    Windows Server 2012 (64位)
+    Windows Server 2012 R2 (64位)
+    Windows Server 2016 (64位)
+    Windows Server 2019 (64位)
+    Windows Server 2022 (64位)
+    Windows 7 SP1 (32位/64位)
+    Windows 8 (32位/64位)
+    Windows 8.1 (32位/64位)
+    Windows 10 (32位/64位)
+    Windows 11 (64位)
+    Windows Embedded Standard 7 (32位/64位)
+    Windows Embedded POSReady 7 (32位/64位)
+  (2) .NET Framework
+    Microsoft .NET Framework 4.0 或更高
+  (3) 编程语言
+    Microsoft Visual C# .NET
+    Microsoft Visual Basic .NET
+  (4) POS for .NET
+    Microsoft POS for .NET 1.14.1
+
+3. 安装与卸载
+    请注意由于受到EPSON OPOS for .NET ADK安装程序上的InstallShield 12的限制，
+    初始化和清除过程可能会减速。
+    请遵照“EPSON OPOS ADK for .NET安装指南”中的步骤进行安装与卸载。
+
+4. OPOS.NET 安装
+4.1 所支持的设备与已确认的固件版本
+    有关详情请参考“SupportedDevicesList.txt”。
+
+4.2. 特别说明
+4.2.1 示例程序
+      - 当您使用该示例程序时，登录ID需要的是管理员帐户组。
+      - 使用逻辑设备名称注册。
+          POSPrinter        : POSPrinter
+          LineDisplay       : LineDisplay
+          MICR              : MICR
+          CheckScanner      : CheckScanner
+          CashDrawer        : CashDrawer
+          ElectronicJournal : ElectronicJournal
+      - 该示例程序显示一个（多个）控制方法的示例。
+        因此，不保证所有设备的所有设置均能正确操作。
+
+4.2.2 安装与卸载
+      - 当安装该软件时，请在以下目录中创建一个名为“EPSON”的目录。
+       <System Drive>:\ProgramData\
+
+        ServiceObject操作所要求的临时文件与信息文件保存在该“EPSON”目录中。
+        不要删除该目录。
+
+4.2.3 当使用EPSON原始常量时
+      - 在“Epson.opos.tm.common.dll”中定义EPSON原始常量。
+        当使用EPSON原始常量时，添加一个参照到安装目录上的
+       “Epson.opos.tm.common.dll”中。
+
+4.2.4 跟踪功能
+      当使用跟踪（日志）功能时
+      - 跟踪结果保存在以下目录中。
+       <System Drive>:\ProgramData\EPSON\pos\tm\Trace
+
+      - 跟踪日志文件与Communication module日志文件的默认保存位置如下所示：
+       <System Drive>:\ProgramData\EPSON\devicecontrollog
+
+4.2.5 串行接口
+      - 通常COM端口的COM1到COM9都可以使用。要使用COM端口的COM10及以上端口，
+        必须添加“\\.\”到已注册于SetupPOS的端口名称的开头。
+        例如，使用COM10端口时，注册“\\.\COM10”。
+
+4.2.6 并行接口
+      - 关闭设备电源之后，在ServiceObject意识到电源已关闭之前会有数秒钟的延迟。
+      - ECP模式不支持设置于BIOS上的并行模式。
+        同时也不推荐EPP模式。
+
+4.2.7 POSPrinter
+       - 尽管可以通过将DirectIO方法的命令参数指定为OUTPUT_NORMAL或
+         OUTPUT_REALTIME来直接发送命令到打印机，但不要发送影响打印机设置的命
+         令。
+       - 请勿在强光处使用分离发行模式下的TM-L90 Peeler。。
+       - 多色阶打印：
+         由于多色阶打印要使用更多的打印数据，通过串行或Ethernet接口打印可能
+         会变得不稳定，且打印结果会出现白色条纹。
+
+4.2.8 LineDisplay
+       - 在DM-D30和DM-D70中，当MarqueeRepeatWait或MarqueeUnitWait的设置低于
+         300毫秒时，将按300毫秒动作。
+
+4.2.9 打印机电源打开时的状态送信
+       - 在已经使用OPOS.NET后，当打开打印机电源时，一些打印机被设置传送打印机
+         状态的三个字节到主机。使用该状态以便在打印机电源打开时OPOS.NET可以
+         识别。
+
+4.2.10 徽标实用程序（TMFlogo等）
+       - 徽标实用程序不在该软件包中。为上载徽标数据到永久性内存，
+         请使用SetBitmap方法，或获取该徽标实用程序。
+
+4.2.11 其他特别说明
+       - 当关闭/打开设备电源时，在关闭设备后经常要等待至少5秒钟后再打开设备。
+       - 当以Ethernet接口使用非交换集线器时: 高流量可能引起许多数据包被丢弃并且
+         打印机显示为脱机。
+       - 以下的配置是已知的限制:
+       - 操作系统的默认来宾帐户和Ethernet接口。
+         注意:
+           一个已知的替代方法将不使用“默认”来宾帐户，但会创建并使用其他的来宾
+            帐户。
+
+       - 当打印机处于使用状态时，如果计算机进入待机/休眠模式，驱动程序可能变得
+         不稳定，所以不支持待机/休眠模式。
+
+4.2.12 蓝牙接口
+    1) 在关闭打印机电源后20秒以内，即便重新打开电源也不能打印
+
+4.3 修订历史记录
+    [1.14.27版本]
+       - TM-m50II的支持端口中追加了蓝牙。
+    [1.14.26版本]
+       - 已添加支持TM-m50II
+       - 已添加支持TM-m55
+       - 修复了执行DirectIO(DISP_DI_ROW_COLUMN)的DM-D70后显示崩溃的问题。
+    [1.14.25版本]
+       - 已添加支持TM-m30III
+    [1.14.24版本]
+       - 已添加支持TM-P80II
+       - 已添加支持TM-P20II
+    [1.14.22版本]
+       - 更改 Code128 的条码数据生成方式。
+    [1.14.21版本]
+       - 已添加支持TM-L100
+       - 已添加支持，Windows 11 (64位)，与Windows Server 2022 (64位)。
+    [1.14.20版本]
+       - 已添加支持EU-m30
+       - 已添加支持TM-H6000V(日语模式)。
+       - 修复了执行 LineDisplay 方法后使用 Barcode Scanner 进行条码扫描
+         失败的问题。
+    [1.14.19版本]
+       - 已添加支持TM-T88VII
+       - 支持TM-T81III和TM-T82X纸宽58mm
+    [1.14.17版本]
+       - 已添加支持DM-D70
+    [1.14.16版本]
+       - 已添加支持TM-m30II-NT
+       - 已添加支持TM-m30II-S
+       - 已添加支持TM-m30II-SL
+       - 已添加支持TM-m50
+       - 修复了可能无法初始化POSPrinter的问题、在非易失性内存（NVRAM）
+         中注册41张或更多图像时。
+    [1.14.15版本]
+       - 在TM-m30II-H中增加了对多字体功能的支持。
+       - 已添加支持TM-m30II-42C
+    [1.14.14版本]
+      没有变化
+    [1.14.13版本]
+       - 已添加支持TM-m30II
+       - 修复了启用异步模式后，无法按RecLineChars指定执行打印的错误。
+    [1.14.12版本]
+       - 已添加支持TM-T20III(日语模式)。
+       - 已添加支持TM-T20III-42C(日语模式)。
+       - 修复了初始化连接到TM-T88VI的LineDisplay时失败的错误。
+    [1.14.11版本]
+       - 已添加支持TM-L90LinerFree(TakenSensor模式)
+       - 修复了重新初始化后无法打印半宽假名的问题。
+    [1.14.10版本]
+       - 已添加支持TM-T20III
+       - 已添加支持TM-T20III-42C
+       - 已添加支持TM-T82III
+       - 已添加支持TM-T82III42C
+       - 修复了使用TM-P60II，P80，P20进行第二次初始化后打印失败的问题。
+       - 修复了错误，因为在MICR读取期间由于离线而检查无法读取。
+    [1.14.9版本]
+       - 它对应于在使用模型的一部分执行DeviceEnabed后无法立即打印的现象。
+    [1.14.8版本]
+       - 已添加支持TM-T20IIIL
+       - 已添加支持TM-T20X
+       - 已添加支持TM-T81III
+       - 已添加支持TM-T82IIIL
+       - 已添加支持TM-T82X
+       - 已添加支持TM-T83III
+       - 已添加支持TM-T100
+    [1.14.7版本]
+       - 更正了在两个应用程序调用Claim方法后，在其中一个应用程序中调用Release方法
+         后的Claim方法失败的问题。
+    [1.14.6版本]
+       - 已添加支持TM-H6000V
+    [1.12.26版本]
+       - 已添加支持TM-J7200。
+       - 已添加支持TM-J7700。
+       - 已添加支持TM-P80(日语模式)。
+    [1.12.25版本]
+       - 已添加支持TM-T81II-42C。
+       - 可以提供TM-T81II的自动纸张节约功能了。
+       - 已添加可选的外部蜂鸣器。（仅限TM-T81II）
+    [1.12.24版本]
+       - TM-U950所支持的接口中追加了USB。
+    [1.12.23版本]
+       - 已添加支持TM-T88VI。
+       - TM-T88VI和TM-m30的支持复数接口的打印。
+       - DM-D110的支持端口中追加了以太网、蓝牙、并行。
+       - DM-D210的支持端口中追加了以太网、蓝牙、并行。
+       - DM-D30的支持端口中追加了以串行、并行。
+       - DM-D30支持独立连接。
+       - 在日语机上指定反斜线可打印日日元符号。
+       - 复数打印机同时打印时不能正确打印的问题已对应。
+       - 驱动初始化时电池的状态发生改变导致初始化失败的问题已对应。
+    [1.12.22版本]
+       - TM-m10的支持端口中追加了以太网。
+       - TM-m30的支持端口中追加了以太网。
+       - TM-D30的支持端口中追加了以太网。
+       - 已添加支持，Windows 10 (32位)，与Windows 10 (64位)。
+
+      * 注意
+         TM-m10和TM-m30不支持使用多个接口的打印。
+         DM-D30不支持独立连接。
+    [1.12.21版本]
+       - TM-P80自动切纸型号
+       - TM-P80-42C自动切纸型号
+       - TM-L90LinerFree的支持端口中追加了以太网。
+    [1.12.20版本]
+       问题修改
+    [1.12.19版本]
+       - TM-P20的支持端口中追加了以太网。
+    [1.12.17版本]
+      (1)POSPrinter
+       - TM-T20II所支持的接口中追加了蓝牙。
+       - TM-T20II-42C所支持的接口中追加了蓝牙。
+       - TM-T88V所支持的接口中追加了蓝牙。
+       - TM-T70II所支持的接口中追加了蓝牙。
+      (2)CashDrawer
+       - CashDrawer所支持的接口中追加了蓝牙。
+    [1.12.15版本]
+       - 已添加支持，Windows Server 2012 R2 (64位)，Windows 8.1 (32位)，
+         与Windows 8.1 (64位)。
+       - 可以提供TM-T82的自动纸张节约功能了。
+       - 可以提供TM-T82-42C的自动纸张节约功能了。
+       - TM-T82的支持端口中追加了并行。
+       - TM-T82-42C的支持端口中追加了并行。
+    [1.12.14版本]
+       - TM-P80的支持端口中追加了以太网。
+       - TM-P80-42C的支持端口中追加了以太网。
+    [1.12.13版本]
+       - TM-T20II的支持端口中追加了以太网。
+       - TM-T20II-42C的支持端口中追加了以太网。
+    [1.12.12版本]
+       - TM-T90II的支持端口中追加了以太网。
+    [1.12.11版本]
+       - TM-L90繁体中文型(GB18030)号已被添加为被支持的设备。
+       - 可以提供TM-L90的自动纸张节约功能了。
+       - 追加条码GS1, Composit, Datamatrix, Micro QR符号。(仅TM-L90)
+    [1.12.9版本]
+        - TM-T70II的支持端口中追加了以太网。
+    [1.12.8版本]
+        - TM-P60IIPEELER的支持端口中追加了以太网。
+    [1.12.7版本]
+       - 已添加支持，Windows Server 2012 (64位)，Windows 8 (32位)，
+         与Windows 8 (64位)。
+         - TM-T82II的支持端口中追加了以太网。
+         - TM-T82II-42C的支持端口中追加了以太网。
+    [1.12.3版本]
+      没有变化
+    [1.12.2版本]
+     (1)POSPrinter
+       - TM-T81II的支持端口中追加了以太网。
+    [1.12版本]
+      (1)基于UPOS V1.12版本的新功能如下所示
+         POSPrinter：
+            - 追加ESC指令功能
+             删除线功能
+            - 追加条码GS1常数符号
+      (2)SetupPOS
+        - 改变USB接口的设置方法。
+        - 该设备可以测试SetupPOS。
+      (3)POS打印机（POSPrinter）
+        - 追加了可通过DirectIOEvent通知ESC / POS命令的响应类型。
+        - 取消了在非易失性内存（NVRAM）上注册图像数量的限制。
+
+      特别说明:上述变化是以下类别和设备。
+          类别：POSPrinter,MICR,CheckScanner,LineDisplay,CashDrawer
+          设备：TM-H6000II/III/IV,TM-T20,TM-T70,TM-T88III/IV/V,
+                TM-T90,TM-L90,TM-U220
+    [1.11.20版本]
+     (1) 通用
+       - 已添加支持Windows Embedded POSReady 7 (32位)。
+       - 已添加支持Windows Embedded POSReady 7 (64位)。
+     (2) POSPrinter
+       - 可以提供TM-T88V的自动纸张节约功能了。
+    [1.11.18版本]
+     (1) POSPrinter
+        - TM-T20的支持端口中追加了以太网。
+        - TM-T20-42C的支持端口中追加了以太网。
+     (2) ElectronicJournal
+        - TM-T20的支持端口中追加了以太网。
+        - TM-T20-42C的支持端口中追加了以太网。
+    [1.11.17版本]
+     (1) POSPrinter
+       OPOS.NET 1.11.17 仅限TM-T82安装:
+        - 支持TM-T82型号南亚字符。
+        - 支持TM-T82-42C型号南亚字符。
+        - TM-T82的支持端口中追加了以太网。
+        - TM-T82-42C的支持端口中追加了以太网。
+    [1.11.16版本]
+     (1) 通用
+       - 已添加支持，Windows Server 2008 R2 SP1 (64位)，Windows 7 SP1 (32位)，
+         与Windows 7 SP1 (64位)。
+     (2) POSPrinter
+       - TM-H6000IV多国语字符型号已被添加为被支持的设备。
+    [1.11.15版本]
+     (1) POSPrinter
+       - 已添加支持TM-T82。
+       - 已添加支持TM-T82-42C。
+    [1.11.14版本]
+     (1) 通用
+       - 已添加支持Windows Embedded Standard 7 (32位)。
+       - 已添加支持Windows Embedded Standard 7 (64位)。
+     (2) POSPrinter
+       - 已添加支持TM-T81。
+       - 已添加支持TM-H6000IV。
+       - 已添加支持TM-H2000。
+     (3) MICR
+       - 已添加支持TM-H6000IV。
+       - 已添加支持 TM-H2000。
+     (4) ElectronicJournal
+       - 已添加支持TM-H6000IV。
+    [1.11.13版本]
+     (1) 通用
+       - 已添加支持64位操作系统上的32位应用程序。
+     (2) POSPrinter
+       - 已添加支持TM-T20(日语模式)。
+       - 已添加支持TM-T20-42C(日语模式)。
+       - 已添加支持以串行连接的TM-T20。
+       - 已添加支持以串行连接的TM-T20-42C。
+       - 当以并行连接使用TM-T88V时，即使在纸张处于即将用完的状态下设备仍能够
+         操作。
+     (3) ElectronicJournal
+       - 已添加支持TM-T20(日语模式)。
+       - 已添加支持TM-T20-42C(日语模式)。
+       - 已添加支持以串行连接的TM-T20。
+       - 已添加支持以串行连接的TM-T20-42C。
+    [1.11.12版本]
+     (1) POSPrinter
+       - 已添加支持TM-T88V(日语模式)。
+       - 已添加支持TM-T20。
+       - 已添加支持TM-T20-42C。
+       - 已添加多色阶打印功能。（仅限TM-T88V）
+       - 已添加可选的外部蜂鸣器。（仅限TM-T88V）
+       - 已添加一项设置以允许更改默认字符设置。(TM-T20)
+       - 添加支持字符串打印的Unicode。(TM-T20)
+     (2) ElectronicJournal
+       - 已添加支持TM-T20。
+       - 已添加支持TM-T20-42C。
+    [1.11.11版本]
+     (1) 通用
+       - 已添加支持单位软件包。
+       - 已添加支持Windows Server 2008 SP2，Windows Server 2008 R2，
+         Windows Embedded Standard，Windows Embedded POSReady 2009，
+         与Windows 7。
+     (2) POSPrinter
+       - 已添加支持TM-T88V。
+       - 已添加一项设置以允许更改默认字符设置。（仅限TM-T88V）
+       - 添加支持字符串打印的Unicode。(仅限TM-T88V)
+     (3) ElectronicJournal
+       - 已添加支持TM-T88V。
