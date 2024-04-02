@@ -1966,7 +1966,6 @@ ConditionExpr = "FileGlobals.OperationMode == \"Production\""
 
 [SF.Seq[1].Main[35].TS]
 Id = "ID#:i8tpT2py7hG3ddQli0T1uC"
-Mode = "Skip"
 PostExpr = "FileGlobals.DUT_PASSED_Previous_Stations = True"
 
 [SF.Seq[1].Main[35]]
@@ -1977,6 +1976,7 @@ PostExpr = "FileGlobals.DUT_PASSED_Previous_Stations = True"
 
 [SF.Seq[1].Main[36].TS]
 Id = "ID#:HO4e0P/a7hGcxjAvHim4wD"
+Mode = "Skip"
 PostExpr Line0001 = "FileGlobals.DUT_PASSED_Previous_Stations = FileGlobals.DUT.LOADING && FileGlobals.DUT.EOLA && FileGlobals.DUT.EOLB && Fi"
 PostExpr Line0002 = "leGlobals.DUT.EOLC && FileGlobals.DUT.PIN_CHECK"
 

@@ -69,6 +69,7 @@ NI_Flow_For = StepType
 NoffzUTP_TEF_Model_Station_GetOperationMode = StepType
 NoffzUTP_TEF_Model_TestSocket_SetSerialNumber = StepType
 NoffzUTP_TEF_UI_TestSocket_StepList_Clear = StepType
+NI_Lock = StepType
 
 [DEF, SF]
 Seq = Objs
@@ -6219,7 +6220,7 @@ Rx = Strs
 [SF.Seq[4]]
 %FLG: Parameters = 4456448
 %FLG: Locals = 4194304
-%HI: Main = [79]
+%HI: Main = [81]
 %FLG: Main = 4194304
 %HI: Setup = [0]
 %FLG: Setup = 4194304
@@ -6430,9 +6431,13 @@ TestSocketName = Str
 %[77] = Step
 %TYPE: %[77] = "NI_Wait"
 %[78] = Step
-%TYPE: %[78] = "Action"
+%TYPE: %[78] = "NI_Lock"
 %[79] = Step
-%TYPE: %[79] = "Label"
+%TYPE: %[79] = "Action"
+%[80] = Step
+%TYPE: %[80] = "NI_Lock"
+%[81] = Step
+%TYPE: %[81] = "Label"
 
 [SF.Seq[4].Main[0].TS]
 Id = "ID#:xUbdqK3B7hG309Qli0T1uC"
@@ -7180,7 +7185,7 @@ StatusExpr = "\"\""
 %FLG: %[64] = 67108864
 %FLG: %[73] = 67108864
 %FLG: %[76] = 67108864
-%FLG: %[79] = 67108864
+%FLG: %[81] = 67108864
 
 [SF.Seq[4].Main[63].TS]
 Id = "ID#:DkfdqK3B7hG309Qli0T1uC"
@@ -7313,30 +7318,75 @@ Name = "ResStr(\"NI_WAIT_STEP_TYPE\", \"TIME_TO_WAIT\")"
 ValueToLog = "Evaluate(Step.TimeExpr)"
 
 [SF.Seq[4].Main[77]]
-TimeExpr = "3"
+TimeExpr = "4"
 
 [DEF, SF.Seq[4].Main[77]]
-%NAME = "Wait 3s for Vision application to upload Failure images"
+%NAME = "Wait 4s for Vision application to upload Failure images"
 
 [SF.Seq[4].Main[78].TS]
+Id = "ID#:OVdnjRHw7hGc5TAvHim4wD"
+%HI: AdditionalResultsHints = [2]
+
+[DEF, SF.Seq[4].Main[78].TS.AdditionalResultsHints]
+%[0] = "TYPE, NI_CustomResult"
+%[1] = "TYPE, NI_CustomResult"
+%[2] = "TYPE, NI_CustomResult"
+
+[SF.Seq[4].Main[78].TS.AdditionalResultsHints[0]]
+Name = "ResStr(\"NI_MUTEX_STEP_TYPE\", \"CREATE_LOCK_HINT\")"
+ValueToLog = "Step.CreateIfDoesNotExist"
+
+[SF.Seq[4].Main[78].TS.AdditionalResultsHints[1]]
+Name = "ResStr(\"NI_MUTEX_STEP_TYPE\", \"LOCK_OPERATION_LIFETIME_HINT\")"
+ValueToLog Line0001 = "ResStr(\"NI_MUTEX_STEP_TYPE\", (Step.LockLifetime == 0 ? \"LIFETIME_SEQUENCE\" :\n    Step.LockLifetime == 1 ? \"LIFETIM"
+ValueToLog Line0002 = "E_THREAD\" :\n    Step.LockLifetime == 2 ? \"LIFETIME_REFERENCE\" :\n    \"\"))"
+
+[SF.Seq[4].Main[78].TS.AdditionalResultsHints[2]]
+Name = "ResStr(\"NI_MUTEX_STEP_TYPE\", \"TIMEOUT\")"
+ValueToLog = "Step.TimeoutEnabled ? Str(Evaluate(Step.TimeoutExpr)) : ResStr(\"NI_MUTEX_STEP_TYPE\", \"DISABLED\")"
+
+[DEF, SF.Seq[4].Main[78]]
+Result = Obj
+%NAME = "Lock NOK IMAGE FOLDER "
+
+[DEF, SF.Seq[4].Main[78].Result]
+Error = "TYPE, Error"
+Status = Str
+ReportText = Str
+Common = "TYPE, CommonResults"
+TimeoutOccurred = Bool
+
+[SF.Seq[4].Main[78].Result]
+%FLG: Error = 4194304
+%FLG: Status = 4194304
+%FLG: ReportText = 4194304
+%FLG: Common = 0
+
+[SF.Seq[4].Main[78]]
+%FLG: Result = 4194304
+NameOrRefExpr = "\"Failure image\""
+Operation = 1
+CreateIfDoesNotExist = True
+
+[SF.Seq[4].Main[79].TS]
 Id = "ID#:p58SppHq7hGc3jAvHim4wD"
 
-[DEF, SF.Seq[4].Main[78].TS]
+[DEF, SF.Seq[4].Main[79].TS]
 SData = "TYPE, FlexGStepAdditions"
 
-[SF.Seq[4].Main[78].TS.SData.ViCall]
+[SF.Seq[4].Main[79].TS.SData.ViCall]
 VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\Getting Test Results\\Get Failure image locations.vi"
 Namespace = "Getting Test Results.lvlib"
 TDChecksum = -1839175554
 %HI: Parms = [3]
 
-[DEF, SF.Seq[4].Main[78].TS.SData.ViCall.Parms]
+[DEF, SF.Seq[4].Main[79].TS.SData.ViCall.Parms]
 %[0] = "TYPE, VIParameter"
 %[1] = "TYPE, VIParameter"
 %[2] = "TYPE, VIParameter"
 %[3] = "TYPE, VIParameter"
 
-[SF.Seq[4].Main[78].TS.SData.ViCall.Parms[0]]
+[SF.Seq[4].Main[79].TS.SData.ViCall.Parms[0]]
 Label = "SerialNumber"
 ArgVal = "FileGlobals.DUT.Serial_Number"
 Type = 1
@@ -7344,10 +7394,10 @@ WireRequirement = 1
 DisplayType = "ASCII String"
 ConnectorNumber = 10
 
-[DEF, SF.Seq[4].Main[78].TS.SData.ViCall.Parms[0]]
+[DEF, SF.Seq[4].Main[79].TS.SData.ViCall.Parms[0]]
 %NAME = "SerialNumber"
 
-[SF.Seq[4].Main[78].TS.SData.ViCall.Parms[1]]
+[SF.Seq[4].Main[79].TS.SData.ViCall.Parms[1]]
 Label = "Left/Right"
 ArgVal = "Locals.TestSocketName == \"PIN_CHECK_LEFT\" ? True : False"
 Type = 2
@@ -7355,10 +7405,10 @@ WireRequirement = 1
 DisplayType = "Boolean"
 ConnectorNumber = 9
 
-[DEF, SF.Seq[4].Main[78].TS.SData.ViCall.Parms[1]]
+[DEF, SF.Seq[4].Main[79].TS.SData.ViCall.Parms[1]]
 %NAME = "Left/Right"
 
-[SF.Seq[4].Main[78].TS.SData.ViCall.Parms[2]]
+[SF.Seq[4].Main[79].TS.SData.ViCall.Parms[2]]
 Label = "Array of images of locations "
 ArgVal = "Parameters.AcquireTesting.FileAttachmentSet"
 Type = 5
@@ -7368,10 +7418,10 @@ DisplayType = "1D Array (ASCII String)"
 Direction = 1
 ConnectorNumber = 3
 
-[DEF, SF.Seq[4].Main[78].TS.SData.ViCall.Parms[2]]
+[DEF, SF.Seq[4].Main[79].TS.SData.ViCall.Parms[2]]
 %NAME = "Array of images of locations "
 
-[SF.Seq[4].Main[78].TS.SData.ViCall.Parms[3]]
+[SF.Seq[4].Main[79].TS.SData.ViCall.Parms[3]]
 Label = "error out"
 ArgVal = "Step.Result.Error"
 Type = 3
@@ -7382,22 +7432,22 @@ Direction = 1
 ConnectorNumber = 0
 LegacyClusterType = 2
 
-[DEF, SF.Seq[4].Main[78].TS.SData.ViCall.Parms[3].ArrayClusterEls]
+[DEF, SF.Seq[4].Main[79].TS.SData.ViCall.Parms[3].ArrayClusterEls]
 %[0] = "TYPE, VIParameterElement"
 %[1] = "TYPE, VIParameterElement"
 %[2] = "TYPE, VIParameterElement"
 
-[SF.Seq[4].Main[78].TS.SData.ViCall.Parms[3].ArrayClusterEls[0]]
+[SF.Seq[4].Main[79].TS.SData.ViCall.Parms[3].ArrayClusterEls[0]]
 Label = "status"
 ArgVal = "Step.Result.Error.Occurred"
 Type = 2
 WireRequirement = 1
 DisplayType = "Boolean"
 
-[DEF, SF.Seq[4].Main[78].TS.SData.ViCall.Parms[3].ArrayClusterEls[0]]
+[DEF, SF.Seq[4].Main[79].TS.SData.ViCall.Parms[3].ArrayClusterEls[0]]
 %NAME = "status"
 
-[SF.Seq[4].Main[78].TS.SData.ViCall.Parms[3].ArrayClusterEls[1]]
+[SF.Seq[4].Main[79].TS.SData.ViCall.Parms[3].ArrayClusterEls[1]]
 Label = "code"
 ArgVal = "Step.Result.Error.Code"
 Type = 0
@@ -7405,26 +7455,36 @@ WireRequirement = 1
 NumType = 4
 DisplayType = "Number (I32)"
 
-[DEF, SF.Seq[4].Main[78].TS.SData.ViCall.Parms[3].ArrayClusterEls[1]]
+[DEF, SF.Seq[4].Main[79].TS.SData.ViCall.Parms[3].ArrayClusterEls[1]]
 %NAME = "code"
 
-[SF.Seq[4].Main[78].TS.SData.ViCall.Parms[3].ArrayClusterEls[2]]
+[SF.Seq[4].Main[79].TS.SData.ViCall.Parms[3].ArrayClusterEls[2]]
 Label = "source"
 ArgVal = "Step.Result.Error.Msg"
 Type = 1
 WireRequirement = 1
 DisplayType = "ASCII String"
 
-[DEF, SF.Seq[4].Main[78].TS.SData.ViCall.Parms[3].ArrayClusterEls[2]]
+[DEF, SF.Seq[4].Main[79].TS.SData.ViCall.Parms[3].ArrayClusterEls[2]]
 %NAME = "source"
 
-[DEF, SF.Seq[4].Main[78].TS.SData.ViCall.Parms[3]]
+[DEF, SF.Seq[4].Main[79].TS.SData.ViCall.Parms[3]]
 %NAME = "error out"
 
-[DEF, SF.Seq[4].Main[78]]
+[DEF, SF.Seq[4].Main[79]]
 %NAME = "Get Failure image locations for FileAttachmentSet"
 
-[SF.Seq[4].Main[79].TS]
+[SF.Seq[4].Main[80].TS]
+Id = "ID#:O1dnjRHw7hGc5TAvHim4wD"
+
+[SF.Seq[4].Main[80]]
+NameOrRefExpr = "\"Failure image\""
+Operation = 2
+
+[DEF, SF.Seq[4].Main[80]]
+%NAME = "Unock NOK IMAGE FOLDER "
+
+[SF.Seq[4].Main[81].TS]
 Id = "ID#:EEfdqK3B7hG309Qli0T1uC"
 Icon = "ni_blank.ico"
 StatusExpr = "\"\""
@@ -11409,6 +11469,7 @@ NI_Flow_For = "NI_Flow_For"
 NoffzUTP_TEF_Model_Station_GetOperationMode = "NoffzUTP_TEF_Model_Station_GetOperationMode"
 NoffzUTP_TEF_Model_TestSocket_SetSerialNumber = "NoffzUTP_TEF_Model_TestSocket_SetSerialNumber"
 NoffzUTP_TEF_UI_TestSocket_StepList_Clear = "NoffzUTP_TEF_UI_TestSocket_StepList_Clear"
+NI_Lock = "NI_Lock"
 
 [DEF, Path]
 %LOCATION = "StdTypes"
@@ -18210,6 +18271,322 @@ ReportText = Str
 Common = "TYPE, CommonResults"
 
 [NoffzUTP_TEF_UI_TestSocket_StepList_Clear.Result]
+%FLG: Error = 4194304
+%INSTFLG: Error = 4194304
+%INSTOVRD: Error = 4194304
+%FLG: Status = 4194304
+%INSTFLG: Status = 4194304
+%FLG: ReportText = 4194304
+%INSTFLG: ReportText = 4194304
+%INSTOVRD: Common = 4194304
+
+[DEF, NI_Lock]
+%LOCATION = "StepTypes"
+DescriptionFormat = "TYPE, Expression"
+%FLG: DescriptionFormat = 524288
+DefaultNameFormat = "TYPE, Expression"
+%FLG: DefaultNameFormat = 524288
+Menu = "TYPE, StepTypeMenu"
+Substeps = "TYPE, StepTypeSubstepsArray"
+CodeTemplates = Str
+%FLG: CodeTemplates = 524288
+AdditionalResultsHints = Objs
+%FLG: AdditionalResultsHints = 524288
+TS = "TYPE, TEInf"
+NI_Data = "TYPE, StepTypeNIData"
+Result = Obj
+%FLG: Result = 2097152
+NameOrRefExpr = "TYPE, Expression"
+LifetimeRefExpr = "TYPE, Expression"
+TimeoutEnabled = Bool
+TimeoutExpr = "TYPE, Expression"
+ErrorOnTimeout = Bool
+AlreadyExistsExpr = "TYPE, Expression"
+NumThreadsWaitingExpr = "TYPE, Expression"
+Operation = Num
+Lifetime = Num
+LockLifetime = Num
+CreateIfDoesNotExist = Bool
+BlockStartTypes = Str
+%FLG: BlockStartTypes = 524288
+BlockEndTypes = Str
+%FLG: BlockEndTypes = 524288
+AppliesToBlockStructure = Bool
+%FLG: AppliesToBlockStructure = 524288
+CanEncapsulate = Bool
+%FLG: CanEncapsulate = 524288
+%ROOT_TYPE = True
+
+[NI_Lock]
+DescriptionFormat Line0001 = "ResStr(\"NI_MUTEX_STEP_TYPE_OPER_NAME\", Str( Step.Operation ) ) + \"(\" + LocalizeExpression(Step.NameOrRefExpr) + \")\"
+DescriptionFormat Line0002 = """
+%FLG: DescriptionFormat = 4194328
+%INSTFLG: DescriptionFormat = 4718616
+%INSTOVRD: DescriptionFormat = 4718616
+DefaultNameFormat = "ResStr(\"NI_MUTEX_STEP_TYPE\", \"DEF_STEP_NAME\")"
+%FLG: DefaultNameFormat = 4194328
+%INSTFLG: DefaultNameFormat = 4718616
+%INSTOVRD: DefaultNameFormat = 4718616
+%INSTFLG: Menu = 524312
+%INSTOVRD: Menu = 524312
+%HI: Substeps = [2]
+%INSTFLG: Substeps = 524312
+%INSTOVRD: Substeps = 655384
+CodeTemplates = "Default_Template"
+%FLG: CodeTemplates = 4194328
+%HI: AdditionalResultsHints = [1]
+%FLG: AdditionalResultsHints = 4194328
+%INSTFLG: TS = 262168
+%INSTOVRD: TS = 4456472
+%FLG: Result = 4194304
+%INSTFLG: Result = 6291456
+ErrorOnTimeout = True
+Lifetime = 3
+%FLG: BlockStartTypes = 4194328
+%FLG: BlockEndTypes = 4194328
+%FLG: AppliesToBlockStructure = 4194328
+%FLG: CanEncapsulate = 4194328
+%TIMESTAMP = 1618215648
+%VERSION = "21.0.0.2"
+%TYPELASTMOD = "21.0.0.0"
+%MINPRODVER = "21.0.0.0"
+%TYPE_FLG = 33554446
+
+[NI_Lock.Menu]
+ItemName = "ResStr(\"NI_MUTEX_STEP_TYPE\", \"MENU_ITEM_NAME\")"
+Group = "NI_NonAdvSynchronization"
+
+[DEF, NI_Lock.Substeps]
+%[0] = Step
+%TYPE: %[0] = "Substep"
+%[1] = Step
+%TYPE: %[1] = "PostSubstep"
+%[2] = Step
+%TYPE: %[2] = "EditSubstep"
+
+[NI_Lock.Substeps[0].TS]
+Id = "ID#:/AAp+G3ORUqJ2tKFptFzVB"
+
+[DEF, NI_Lock.Substeps[0].TS]
+SData = "TYPE, FlexCStepAdditions"
+%FLG: SData = 2097152
+
+[NI_Lock.Substeps[0].TS.SData.Call]
+LibPath = "syncsteps.dll"
+Func = "?SetMutexAdditionalResultsHintsForOperation@@YAXPAUStep@TS@@@Z"
+%HI: Parms = [1]
+
+[DEF, NI_Lock.Substeps[0].TS.SData.Call.Parms]
+%[0] = "TYPE, FCParameter"
+%[1] = "TYPE, FCParameter"
+
+[NI_Lock.Substeps[0].TS.SData.Call.Parms[0]]
+Name = "Return Value"
+Type = 3
+%INSTOVRD: ResultAct = 5177369
+%INSTOVRD: Flags = 5177369
+
+[NI_Lock.Substeps[0].TS.SData.Call.Parms[1]]
+Name = "step"
+Type = 205
+StructType = "TS::Step"
+%INSTOVRD: ResultAct = 5177369
+ArgVal = "Step"
+%INSTOVRD: Flags = 5177369
+
+[DEF, NI_Lock.Substeps[0]]
+%NAME = "OnNewStep"
+
+[DEF, NI_Lock.Substeps[1].TS]
+SData = "TYPE, FlexCStepAdditions"
+%FLG: SData = 2097152
+
+[NI_Lock.Substeps[1].TS.SData.Call]
+LibPath = "syncsteps.dll"
+Func = "DoMutexOperation"
+%HI: Parms = [1]
+
+[DEF, NI_Lock.Substeps[1].TS.SData.Call.Parms]
+%[0] = "TYPE, FCParameter"
+%[1] = "TYPE, FCParameter"
+
+[NI_Lock.Substeps[1].TS.SData.Call.Parms[0]]
+Name = "Return Value"
+Type = 3
+%INSTOVRD: ResultAct = 5177369
+%INSTOVRD: Flags = 5177369
+
+[NI_Lock.Substeps[1].TS.SData.Call.Parms[1]]
+Name = "seqContext"
+Type = 4
+%INSTOVRD: ResultAct = 5177369
+ArgVal = "ThisContext"
+ArgDisplayVal = "ThisContext"
+%INSTOVRD: Flags = 5177369
+
+[NI_Lock.Substeps[1].TS]
+%INSTFLG: SData = 2097152
+%INSTOVRD: SData = 2097152
+ConnectionLifetime = 0
+
+[NI_Lock.Substeps[1].TS.CustomResults.%EPTYPE]
+Name = "\"Foo\""
+ValueToLog = "12"
+IsAnyType = False
+
+[NI_Lock.Substeps[1]]
+%INSTFLG: TS = 262168
+%INSTOVRD: TS = 262168
+
+[NI_Lock.Substeps[1].Result]
+%INSTOVRD: Error = 4194304
+%INSTFLG: ReportText = 0
+%INSTOVRD: Common = 4194304
+
+[DEF, NI_Lock.Substeps[1]]
+%NAME = "Post"
+
+[DEF, NI_Lock.Substeps[2].TS]
+SData = "TYPE, FlexCStepAdditions"
+%FLG: SData = 2097152
+
+[NI_Lock.Substeps[2].TS.SData.Call]
+LibPath = "syncsteps.dll"
+Func = "EditMutexStep"
+%HI: Parms = [3]
+
+[DEF, NI_Lock.Substeps[2].TS.SData.Call.Parms]
+%[0] = "TYPE, FCParameter"
+%[1] = "TYPE, FCParameter"
+%[2] = "TYPE, FCParameter"
+%[3] = "TYPE, FCParameter"
+
+[NI_Lock.Substeps[2].TS.SData.Call.Parms[0]]
+Name = "Return Value"
+Type = 3
+%INSTOVRD: ResultAct = 5177369
+%INSTOVRD: Flags = 5177369
+
+[NI_Lock.Substeps[2].TS.SData.Call.Parms[1]]
+Name = "sequenceContext"
+Type = 4
+%INSTOVRD: ResultAct = 5177369
+ArgVal = "ThisContext"
+%INSTOVRD: Flags = 5177369
+
+[NI_Lock.Substeps[2].TS.SData.Call.Parms[2]]
+Name = "reserved"
+%INSTOVRD: ResultAct = 5177369
+ArgVal = "0"
+%INSTOVRD: Flags = 5177369
+
+[NI_Lock.Substeps[2].TS.SData.Call.Parms[3]]
+Name = "changeCount"
+NumPass = 1
+%INSTOVRD: ResultAct = 5177369
+ArgVal = "RunState.InitialSelection.SelectedFile.ChangeCount"
+ArgDisplayVal = "RunState.InitialSelection.SelectedFile.ChangeCount"
+%INSTOVRD: Flags = 5177369
+
+[NI_Lock.Substeps[2].TS]
+%INSTFLG: SData = 2097152
+%INSTOVRD: SData = 2097152
+ConnectionLifetime = 0
+
+[NI_Lock.Substeps[2].TS.CustomResults.%EPTYPE]
+Name = "\"Foo\""
+ValueToLog = "12"
+IsAnyType = False
+
+[NI_Lock.Substeps[2]]
+%INSTFLG: TS = 262168
+%INSTOVRD: TS = 262168
+MenuName = "ResStr(\"NI_MUTEX_STEP_TYPE\", \"EDIT_STEP_MENU_NAME\")"
+SupportsReadOnly = True
+HasEditPanel = True
+
+[NI_Lock.Substeps[2].Result]
+%INSTOVRD: Error = 4194304
+%INSTFLG: ReportText = 0
+%INSTOVRD: Common = 4194304
+
+[DEF, NI_Lock.Substeps[2]]
+%NAME = "Edit"
+
+[DEF, NI_Lock.AdditionalResultsHints]
+%EPTYPE = "TYPE, NI_CustomResult"
+%[0] = "TYPE, NI_CustomResult"
+%[1] = "TYPE, NI_CustomResult"
+
+[NI_Lock.AdditionalResultsHints[0]]
+Name = "ResStr(\"NI_MUTEX_STEP_TYPE\", \"LOCK_NAME\")"
+ValueToLog Line0001 = "RunState.Thread.RunTimeVariables.SetValInterface(\"NationalInstruments_TestStand_SyncObj_TempNameOrRefAdditionalResult\""
+ValueToLog Line0002 = ", PropOption_InsertIfMissing, &Evaluate(Step.NameOrRefExpr)),\nRunState.Thread.RunTimeVariables.SetValString(\"NationalI"
+ValueToLog Line0003 = "nstruments_TestStand_SyncObj_TempNameOrRefAdditionalResultString\", PropOption_InsertIfMissing,\n#NoValidation(\nRunStat"
+ValueToLog Line0004 = "e.Thread.RunTimeVariables.NationalInstruments_TestStand_SyncObj_TempNameOrRefAdditionalResult.AsPropertyObject.Type.Valu"
+ValueToLog Line0005 = "eType == PropValType_String ? \n*RunState.Thread.RunTimeVariables.NationalInstruments_TestStand_SyncObj_TempNameOrRefAdd"
+ValueToLog Line0006 = "itionalResult :\n(RunState.Thread.RunTimeVariables.NationalInstruments_TestStand_SyncObj_TempNameOrRefAdditionalResult.A"
+ValueToLog Line0007 = "sPropertyObject.Type.ValueType == PropValType_Array && RunState.Thread.RunTimeVariables.NationalInstruments_TestStand_Sy"
+ValueToLog Line0008 = "ncObj_TempNameOrRefAdditionalResult.AsPropertyObject.Type.ElementType.ValueType == PropValType_String) ?\n\" {\" + Str(*"
+ValueToLog Line0009 = "RunState.Thread.RunTimeVariables.NationalInstruments_TestStand_SyncObj_TempNameOrRefAdditionalResult, \"\", 1, False, \""
+ValueToLog Line0010 = ", \") + \"}\" :\nStep.NameOrRefExpr\n)),\nRunState.Thread.RunTimeVariables.DeleteSubProperty(\"NationalInstruments_TestS"
+ValueToLog Line0011 = "tand_SyncObj_TempNameOrRefAdditionalResult\", 0), // Make sure we don't extend lifetime if result was a reference or arr"
+ValueToLog Line0012 = "ay of references\n#NoValidation(RunState.Thread.RunTimeVariables.NationalInstruments_TestStand_SyncObj_TempNameOrRefAddi"
+ValueToLog Line0013 = "tionalResultString)"
+
+[NI_Lock.AdditionalResultsHints[1]]
+Name = "ResStr(\"NI_MUTEX_STEP_TYPE\", \"OPERATION\")"
+ValueToLog = "ResStr(\"NI_MUTEX_STEP_TYPE_OPER_NAME\", Str(Step.Operation))"
+
+[NI_Lock.TS]
+Icon = "ni_mutex.ico"
+%INSTFLG: SData = 2097152
+%INSTOVRD: SData = 7143448
+BatchSyncOpt = 2
+ConnectionLifetime = 0
+%INSTFLG: PassAct = 1
+%INSTOVRD: PassAct = 5046297
+%INSTFLG: FailAct = 1
+%INSTOVRD: FailAct = 5046297
+%INSTFLG: PassActTarget = 1
+%INSTOVRD: PassActTarget = 5046297
+%INSTFLG: FailActTarget = 1
+%INSTOVRD: FailActTarget = 5046297
+%FLG: Requirements = 1
+%INSTFLG: Requirements = 1
+
+[DEF, NI_Lock.TS]
+SData = "TYPE, NoneStepAdditions"
+%FLG: SData = 2097152
+Requirements = Obj
+%FLG: Requirements = 2097152
+
+[DEF, NI_Lock.TS.Requirements]
+Links = Strs
+
+[NI_Lock.TS.Requirements]
+%FLG: Links = 71303168
+%INSTFLG: Links = 71303168
+%INSTOVRD: Links = 72286233
+
+[NI_Lock.TS.CustomResults.%EPTYPE]
+Name = "\"Foo\""
+ValueToLog = "12"
+IsAnyType = False
+
+[NI_Lock.NI_Data]
+%HI: EditPanels = [0]
+
+[NI_Lock.NI_Data.EditPanels]
+%[0] = "NIStepTypeControls.dll|NationalInstruments.TestStand.StepTypeControls.LockTabInfo"
+
+[DEF, NI_Lock.Result]
+Error = "TYPE, Error"
+Status = Str
+ReportText = Str
+Common = "TYPE, CommonResults"
+
+[NI_Lock.Result]
 %FLG: Error = 4194304
 %INSTFLG: Error = 4194304
 %INSTOVRD: Error = 4194304
