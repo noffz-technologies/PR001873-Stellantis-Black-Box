@@ -17151,7 +17151,7 @@ FilePathToTXTfile = Str
 %EPTYPE = TEResult
 
 [SF.Seq[21].Locals]
-FilePathToTXTfile = "C:\\\\Users\\\\BHTC\\\\Desktop\\\\RETURN MODE TESTS SELECTION\\\\SelectedTests.txt"
+FilePathToTXTfile = "C:\\UTP\\misc\\RETURN MODE TESTS SELECTION\\SelectedTests.txt"
 
 [DEF, SF.Seq[21].Main]
 %[0] = Step
@@ -17200,12 +17200,11 @@ TDChecksum = -315110159
 
 [SF.Seq[21].Main[1].TS.SData.ViCall.Parms[0]]
 Label = "Path to file"
-ArgVal = "\"C:\\\\Users\\\\BHTC\\\\Desktop\\\\RETURN MODE TESTS SELECTION\\\\SelectedTests.txt\""
+ArgVal = "Locals.FilePathToTXTfile"
 Type = 1
 WireRequirement = 1
 StrPass = 2
 DisplayType = "Path"
-UseDefaultValues = True
 ConnectorNumber = 11
 
 [DEF, SF.Seq[21].Main[1].TS.SData.ViCall.Parms[0]]

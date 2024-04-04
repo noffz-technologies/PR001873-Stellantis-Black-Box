@@ -1,0 +1,3 @@
+> RunDialog
+!!Error: 3804, Specified command cannot be executed from the Command window.
+> 

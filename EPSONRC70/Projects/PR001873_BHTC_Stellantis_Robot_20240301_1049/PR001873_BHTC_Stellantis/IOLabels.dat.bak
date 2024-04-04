@@ -1,0 +1,299 @@
+ENVT0100,LM:2024/02/21 10:00:17:236,DS:0000004256,CS:16923,MA:70-A6-CC-49-43-7C,EI:           
+sRCVersion="7.5.4"
+InputBitLabels {
+	nNumberOfLabels=16
+	Label1 {
+		nBit=512
+		sLabel="nStart"
+		sDescription=""
+	}
+	Label2 {
+		nBit=513
+		sLabel="nSelProg1"
+		sDescription=""
+	}
+	Label3 {
+		nBit=514
+		sLabel="nSelProg2"
+		sDescription=""
+	}
+	Label4 {
+		nBit=515
+		sLabel="nSelProg3"
+		sDescription=""
+	}
+	Label5 {
+		nBit=516
+		sLabel="nStop"
+		sDescription=""
+	}
+	Label6 {
+		nBit=517
+		sLabel="nPause"
+		sDescription=""
+	}
+	Label7 {
+		nBit=518
+		sLabel="nContinue"
+		sDescription=""
+	}
+	Label8 {
+		nBit=519
+		sLabel="nReset"
+		sDescription=""
+	}
+	Label9 {
+		nBit=520
+		sLabel="nSetMotorsOn"
+		sDescription=""
+	}
+	Label10 {
+		nBit=521
+		sLabel="nSetMotorsOff"
+		sDescription=""
+	}
+	Label11 {
+		nBit=522
+		sLabel="nHome"
+		sDescription=""
+	}
+	Label12 {
+		nBit=523
+		sLabel="nShutdown"
+		sDescription=""
+	}
+	Label13 {
+		nBit=544
+		sLabel="nGoWait"
+		sDescription=""
+	}
+	Label14 {
+		nBit=545
+		sLabel="nPickUpLeftDut"
+		sDescription=""
+	}
+	Label15 {
+		nBit=546
+		sLabel="nPickUpRightDut"
+		sDescription=""
+	}
+	Label16 {
+		nBit=548
+		sLabel="nGoToLabeling"
+		sDescription=""
+	}
+}
+InputByteLabels {
+	nNumberOfLabels=0
+}
+InputWordLabels {
+	nNumberOfLabels=0
+}
+OutputBitLabels {
+	nNumberOfLabels=34
+	Label1 {
+		nBit=512
+		sLabel="nReady"
+		sDescription=""
+	}
+	Label2 {
+		nBit=513
+		sLabel="nRunning"
+		sDescription=""
+	}
+	Label3 {
+		nBit=514
+		sLabel="nPaused"
+		sDescription=""
+	}
+	Label4 {
+		nBit=515
+		sLabel="nError"
+		sDescription=""
+	}
+	Label5 {
+		nBit=517
+		sLabel="nSafeguardOn"
+		sDescription=""
+	}
+	Label6 {
+		nBit=518
+		sLabel="nSError"
+		sDescription=""
+	}
+	Label7 {
+		nBit=519
+		sLabel="nWarning"
+		sDescription=""
+	}
+	Label8 {
+		nBit=520
+		sLabel="nMotorsOn"
+		sDescription=""
+	}
+	Label9 {
+		nBit=521
+		sLabel="nAtHome"
+		sDescription=""
+	}
+	Label10 {
+		nBit=522
+		sLabel="nCurrProg1"
+		sDescription=""
+	}
+	Label11 {
+		nBit=523
+		sLabel="nCurrProg2"
+		sDescription=""
+	}
+	Label12 {
+		nBit=524
+		sLabel="nCurrProg4"
+		sDescription=""
+	}
+	Label13 {
+		nBit=525
+		sLabel="nAutoMode"
+		sDescription=""
+	}
+	Label14 {
+		nBit=526
+		sLabel="nTeachMode"
+		sDescription=""
+	}
+	Label15 {
+		nBit=527
+		sLabel="nErrorCode1"
+		sDescription=""
+	}
+	Label16 {
+		nBit=528
+		sLabel="nErrorCode2"
+		sDescription=""
+	}
+	Label17 {
+		nBit=529
+		sLabel="nErrorCode4"
+		sDescription=""
+	}
+	Label18 {
+		nBit=530
+		sLabel="nErrorCode8"
+		sDescription=""
+	}
+	Label19 {
+		nBit=531
+		sLabel="nErrorCode16"
+		sDescription=""
+	}
+	Label20 {
+		nBit=532
+		sLabel="nErrorCode32"
+		sDescription=""
+	}
+	Label21 {
+		nBit=533
+		sLabel="nErrorCode64"
+		sDescription=""
+	}
+	Label22 {
+		nBit=534
+		sLabel="nErrorCode128"
+		sDescription=""
+	}
+	Label23 {
+		nBit=535
+		sLabel="nErrorCode256"
+		sDescription=""
+	}
+	Label24 {
+		nBit=536
+		sLabel="nErrorCode512"
+		sDescription=""
+	}
+	Label25 {
+		nBit=537
+		sLabel="nErrorCode1024"
+		sDescription=""
+	}
+	Label26 {
+		nBit=538
+		sLabel="nErrorCode2048"
+		sDescription=""
+	}
+	Label27 {
+		nBit=539
+		sLabel="nErrorCode4096"
+		sDescription=""
+	}
+	Label28 {
+		nBit=540
+		sLabel="nErrorCode8192"
+		sDescription=""
+	}
+	Label29 {
+		nBit=542
+		sLabel="nEStopOff"
+		sDescription=""
+	}
+	Label30 {
+		nBit=543
+		sLabel="InLabeling"
+		sDescription=""
+	}
+	Label31 {
+		nBit=544
+		sLabel="InLeftDut"
+		sDescription=""
+	}
+	Label32 {
+		nBit=545
+		sLabel="InRightDut"
+		sDescription=""
+	}
+	Label33 {
+		nBit=546
+		sLabel="InStart"
+		sDescription=""
+	}
+	Label34 {
+		nBit=547
+		sLabel="NotInValidPos"
+		sDescription=""
+	}
+}
+OutputByteLabels {
+	nNumberOfLabels=0
+}
+OutputWordLabels {
+	nNumberOfLabels=0
+}
+MemoryBitLabels {
+	nNumberOfLabels=4
+	Label1 {
+		nBit=0
+		sLabel="memInStart"
+		sDescription=""
+	}
+	Label2 {
+		nBit=1
+		sLabel="memInLabeling"
+		sDescription=""
+	}
+	Label3 {
+		nBit=2
+		sLabel="memInLeftDut"
+		sDescription=""
+	}
+	Label4 {
+		nBit=3
+		sLabel="memInRightDut"
+		sDescription=""
+	}
+}
+MemoryByteLabels {
+	nNumberOfLabels=0
+}
+MemoryWordLabels {
+	nNumberOfLabels=0
+}
