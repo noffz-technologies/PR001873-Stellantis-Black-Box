@@ -15606,7 +15606,7 @@ Autosize = "TYPE, SequenceArgument"
 
 [SF.Seq[13].Main[6].TS.SData.ActualArgs.ImagePath]
 UseDef = False
-Expr = "\"C:\\UTP\\misc\\Pictures\\STLA Picture.jpg\""
+Expr = "@\"C:\\UTP\\misc\\Pictures\\STLA Picture.jpg\""
 ParamType = 2
 Flags = 0
 
@@ -15673,7 +15673,7 @@ Autosize = "TYPE, SequenceArgument"
 
 [SF.Seq[13].Main[9].TS.SData.ActualArgs.ImagePath]
 UseDef = False
-Expr = "\"C:\\UTP\\misc\\Pictures\\HDCC Picture.jpg\""
+Expr = "@\"C:\\UTP\\misc\\Pictures\\HDCC Picture.jpg\""
 ParamType = 2
 Flags = 0
 

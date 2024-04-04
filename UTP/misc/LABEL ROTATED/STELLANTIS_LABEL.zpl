@@ -1,0 +1,21 @@
+^XA
+
+^FWN,0
+
+^FO18,12^BQ,,5^FDQA,P57009158AB T00H3023420008^FS ^FX QR CODE DATA
+
+^CFB,24
+^FO50,155^FDBHTC^FS ^FX BHTC Constant
+
+^CFA,24
+^FO172,24^FDP57009158AB^FS ^FX Customer Part Number
+^FO422,24^FDMade^FS ^FX Made in Mexico constant
+^FO498,24^FDin^FS ^FX Made in Mexico constant
+^FO542,24^FDMexico^FS ^FX Made in Mexico constant
+^FO172,82^FDT00H3023420008^FS ^FX Traceabillity Number
+^FO172,140^FD5HB 017.163-20^FS ^FX BHTC Part Number
+^FO454,140^FDHW30^FS ^FX HW Version
+^FO529,140^FD/^FS ^Slash constant
+^FO551,140^FDSW057^FS ^FX SW Version
+
+^XZ

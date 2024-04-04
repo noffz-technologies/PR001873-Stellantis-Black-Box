@@ -1,0 +1,187 @@
+<?xml version="1.0"?>
+<UTPDashboardSettings xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Categories>
+    <item>
+      <key>
+        <string>list1</string>
+      </key>
+      <value>
+        <ButtonListData>
+          <header>Configure</header>
+          <permissionName>Configure</permissionName>
+          <requiresPermission>true</requiresPermission>
+          <buttonDataList>
+            <ButtonData>
+              <name>Variant Editor</name>
+              <description>Create and configure test variations for flexible product testing</description>
+              <nameFontSize>24</nameFontSize>
+              <descriptionFontSize>15</descriptionFontSize>
+              <appPathToRun>C:\ProgramData\Noffz\UTP Variant Management Package\Noffz.UTP.VariantEditor.exe</appPathToRun>
+              <appNameToShowIfRunning />
+              <appParametersToRun>--open-last-active-configuration-file</appParametersToRun>
+              <imageHeightWidth>80</imageHeightWidth>
+              <permissionName />
+              <requiresPermission>false</requiresPermission>
+            </ButtonData>
+            <ButtonData>
+              <name>IO Configurator</name>
+              <description>Configure measurement devices and channels, create groups and tasks</description>
+              <nameFontSize>24</nameFontSize>
+              <descriptionFontSize>15</descriptionFontSize>
+              <appPathToRun>C:\ProgramData\Noffz\UTP IO Package\apps\Noffz.UTP.IO.Configurator.exe</appPathToRun>
+              <appNameToShowIfRunning />
+              <appParametersToRun />
+              <imageHeightWidth>80</imageHeightWidth>
+              <permissionName />
+              <requiresPermission>false</requiresPermission>
+            </ButtonData>
+          </buttonDataList>
+        </ButtonListData>
+      </value>
+    </item>
+    <item>
+      <key>
+        <string>list2</string>
+      </key>
+      <value>
+        <ButtonListData>
+          <header>Debug</header>
+          <permissionName>Debug</permissionName>
+          <requiresPermission>true</requiresPermission>
+          <buttonDataList>
+            <ButtonData>
+              <name>IO Viewer</name>
+              <description>Debug input/output operation, “sniff” live data, simulate signals</description>
+              <nameFontSize>24</nameFontSize>
+              <descriptionFontSize>15</descriptionFontSize>
+              <appPathToRun>C:\ProgramData\Noffz\UTP IO Package\apps\Noffz.UTP.IO.Viewer.exe</appPathToRun>
+              <appNameToShowIfRunning />
+              <appParametersToRun />
+              <imageHeightWidth>80</imageHeightWidth>
+              <permissionName />
+              <requiresPermission>false</requiresPermission>
+            </ButtonData>
+            <ButtonData>
+              <name>Log Viewer</name>
+              <description>View log files, see live log messages and trace execution</description>
+              <nameFontSize>24</nameFontSize>
+              <descriptionFontSize>15</descriptionFontSize>
+              <appPathToRun>C:\ProgramData\Noffz\UTP Log Package\Applications\Noffz.UTP.Log.Viewer.exe</appPathToRun>
+              <appNameToShowIfRunning />
+              <appParametersToRun />
+              <imageHeightWidth>80</imageHeightWidth>
+              <permissionName />
+              <requiresPermission>false</requiresPermission>
+            </ButtonData>
+          </buttonDataList>
+        </ButtonListData>
+      </value>
+    </item>
+    <item>
+      <key>
+        <string>list3</string>
+      </key>
+      <value>
+        <ButtonListData>
+          <header>Analyze</header>
+          <permissionName>Analyze</permissionName>
+          <requiresPermission>true</requiresPermission>
+          <buttonDataList>
+            <ButtonData>
+              <name>Data Viewer</name>
+              <description>View and analyze test data</description>
+              <nameFontSize>24</nameFontSize>
+              <descriptionFontSize>15</descriptionFontSize>
+              <appPathToRun>C:\ProgramData\Noffz\UTP Data Management Package\Noffz.UTP.DataViewer.exe</appPathToRun>
+              <appNameToShowIfRunning />
+              <appParametersToRun>--configuration-file="C:\UTP\config\UTP Data Manager\Noffz.UTP.DataManager.Configuration.config"</appParametersToRun>
+              <imageHeightWidth>80</imageHeightWidth>
+              <permissionName />
+              <requiresPermission>false</requiresPermission>
+            </ButtonData>
+          </buttonDataList>
+        </ButtonListData>
+      </value>
+    </item>
+    <item>
+      <key>
+        <string>list4</string>
+      </key>
+      <value>
+        <ButtonListData>
+          <header>Develop</header>
+          <permissionName>Develop</permissionName>
+          <requiresPermission>true</requiresPermission>
+          <buttonDataList>
+            <ButtonData>
+              <name>NI TestStand</name>
+              <description>Edit existing test sequence or create new from a template</description>
+              <nameFontSize>24</nameFontSize>
+              <descriptionFontSize>15</descriptionFontSize>
+              <appPathToRun>C:\Program Files (x86)\National Instruments\TestStand 2023\Bin\SeqEdit.exe</appPathToRun>
+              <appNameToShowIfRunning />
+              <appParametersToRun />
+              <imageHeightWidth>80</imageHeightWidth>
+              <permissionName />
+              <requiresPermission>false</requiresPermission>
+            </ButtonData>
+            <ButtonData>
+              <name>NI LabVIEW</name>
+              <description>Create custom steps, custom UI panels, add new functionality</description>
+              <nameFontSize>24</nameFontSize>
+              <descriptionFontSize>15</descriptionFontSize>
+              <appPathToRun>C:\Program Files (x86)\National Instruments\LabVIEW 2023\LabVIEW.exe</appPathToRun>
+              <appNameToShowIfRunning />
+              <appParametersToRun />
+              <imageHeightWidth>80</imageHeightWidth>
+              <permissionName />
+              <requiresPermission>false</requiresPermission>
+            </ButtonData>
+          </buttonDataList>
+        </ButtonListData>
+      </value>
+    </item>
+    <item>
+      <key>
+        <string>list5</string>
+      </key>
+      <value>
+        <ButtonListData>
+          <header>Support</header>
+          <permissionName />
+          <requiresPermission>false</requiresPermission>
+          <buttonDataList>
+            <ButtonData>
+              <name>TeamViewer</name>
+              <description>Request support</description>
+              <nameFontSize>24</nameFontSize>
+              <descriptionFontSize>15</descriptionFontSize>
+              <appPathToRun>data\teamviewer\TeamViewerQS.exe</appPathToRun>
+              <appNameToShowIfRunning>TeamViewer</appNameToShowIfRunning>
+              <appParametersToRun />
+              <imageHeightWidth>80</imageHeightWidth>
+              <permissionName />
+              <requiresPermission>false</requiresPermission>
+            </ButtonData>
+          </buttonDataList>
+        </ButtonListData>
+      </value>
+    </item>
+  </Categories>
+  <MainButton>
+    <name>UTP TEF</name>
+    <description>Run User Interface
+for Production or Validation Testing</description>
+    <nameFontSize>48</nameFontSize>
+    <descriptionFontSize>24</descriptionFontSize>
+    <appPathToRun>C:\Program Files\Noffz\Noffz.UTP.Starter.exe</appPathToRun>
+    <appNameToShowIfRunning>Noffz.UTP.UserInterface</appNameToShowIfRunning>
+    <appParametersToRun />
+    <imageHeightWidth>196</imageHeightWidth>
+    <permissionName>Execute</permissionName>
+    <requiresPermission>true</requiresPermission>
+  </MainButton>
+  <EnableTemperatureMonitoring>true</EnableTemperatureMonitoring>
+  <DemoModeIntervalMs>10000</DemoModeIntervalMs>
+  <DemoModeEnabled>false</DemoModeEnabled>
+</UTPDashboardSettings>

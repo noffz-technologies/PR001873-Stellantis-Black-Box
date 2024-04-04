@@ -5019,7 +5019,7 @@ SData = "TYPE, FlexGStepAdditions"
 [SF.Seq[7].Main[1].TS.SData.ViCall]
 VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\Queues\\Insert element in QUEUE.vi"
 Namespace = "Queues.lvlib"
-TDChecksum = -1423762497
+TDChecksum = 1139089296
 %HI: Parms = [4]
 
 [DEF, SF.Seq[7].Main[1].TS.SData.ViCall.Parms]
@@ -5046,7 +5046,7 @@ ArgVal = "FileGlobals.DUT"
 Type = 3
 WireRequirement = 1
 DisplayType = "Container"
-%HI: ArrayClusterEls = [9]
+%HI: ArrayClusterEls = [13]
 ConnectorNumber = 10
 
 [DEF, SF.Seq[7].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls]
@@ -5060,6 +5060,10 @@ ConnectorNumber = 10
 %[7] = "TYPE, VIParameterElement"
 %[8] = "TYPE, VIParameterElement"
 %[9] = "TYPE, VIParameterElement"
+%[10] = "TYPE, VIParameterElement"
+%[11] = "TYPE, VIParameterElement"
+%[12] = "TYPE, VIParameterElement"
+%[13] = "TYPE, VIParameterElement"
 
 [SF.Seq[7].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[0]]
 Label = "Serial Number"
@@ -5303,6 +5307,46 @@ DisplayType = "Enumeration (U16)"
 
 [DEF, SF.Seq[7].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[9]]
 %NAME = "Queue Priority"
+
+[SF.Seq[7].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[10]]
+Label = "Result_NOKPrint"
+Type = 5
+WireRequirement = 1
+ArrayType = 51
+DisplayType = "1D Array (ASCII String)"
+
+[DEF, SF.Seq[7].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[10]]
+%NAME = "Result_NOKPrint"
+
+[SF.Seq[7].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[11]]
+Label = "SetpointPrint_NOKPrint"
+Type = 5
+WireRequirement = 1
+ArrayType = 51
+DisplayType = "1D Array (ASCII String)"
+
+[DEF, SF.Seq[7].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[11]]
+%NAME = "SetpointPrint_NOKPrint"
+
+[SF.Seq[7].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[12]]
+Label = "TX_NOKPrint"
+Type = 5
+WireRequirement = 1
+ArrayType = 51
+DisplayType = "1D Array (ASCII String)"
+
+[DEF, SF.Seq[7].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[12]]
+%NAME = "TX_NOKPrint"
+
+[SF.Seq[7].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[13]]
+Label = "RX_NOKPrint"
+Type = 5
+WireRequirement = 1
+ArrayType = 51
+DisplayType = "1D Array (ASCII String)"
+
+[DEF, SF.Seq[7].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[13]]
+%NAME = "RX_NOKPrint"
 
 [DEF, SF.Seq[7].Main[1].TS.SData.ViCall.Parms[1]]
 %NAME = "Element"

@@ -1,0 +1,38 @@
+[__Header__]
+ProductName = "TestStand"
+ProductVersion = 21.0.0.49156
+CompatibleProdVersion = 21.0.0.0
+Version = 962
+Type = ""
+Path = ""
+ProductVersionString = "2021 (21.0.0.49156)"
+Description = ""
+CharEncoding = "SBCS"
+
+[StatisticData]
+PassedCount = 13
+FailedCount = 87
+%HI: StatusHistory = [19]
+
+[StatisticData.StatusHistory]
+%[0] = "Failed"
+%[1] = "Failed"
+%[2] = "Failed"
+%[3] = "Failed"
+%[4] = "Failed"
+%[5] = "Failed"
+%[6] = "Failed"
+%[7] = "Failed"
+%[8] = "Failed"
+%[9] = "Failed"
+%[10] = "Failed"
+%[11] = "Failed"
+%[12] = "Failed"
+%[13] = "Failed"
+%[14] = "Failed"
+%[15] = "Failed"
+%[16] = "Failed"
+%[17] = "Failed"
+%[18] = "Failed"
+%[19] = "Failed"
+
