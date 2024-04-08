@@ -4,25 +4,39 @@ PersistedBreakpoint = Obj
 PersistedWatchpointArray = Objs
 
 [PersistedBreakpointArray]
-%HI = [1]
+%HI = [3]
 
 [DEF, PersistedBreakpointArray]
 %[0] = "TYPE, PersistedBreakpoint"
 %[1] = "TYPE, PersistedBreakpoint"
+%[2] = "TYPE, PersistedBreakpoint"
+%[3] = "TYPE, PersistedBreakpoint"
 %NAME = ""
 
 [PersistedBreakpointArray[0]]
-Path = "C:\\UTP\\source\\InterfaceSequences\\LOADING_Interface.seq"
-SequenceName = "Post UUT"
+Path = "C:\\stellantis-black-box\\TestStand Sequences\\NOK Printer Test.seq"
 Group = 0
-StepName = "Get Test Socket Name"
-StepId = "ID#:tEhDcBps7hG3bNQli0T1uC"
+StepName = "Init printer"
+StepId = "ID#:Jg0VkxTX7hGcxSiHuqTN1A"
 
 [PersistedBreakpointArray[1]]
-Path = "C:\\UTP\\source\\InterfaceSequences\\LOADING_Interface.seq"
-SequenceName = "Pre UUT"
-StepName = "Select"
-StepId = "ID#:pxKJfCvl7hGc2DAvHim4wD"
+Path = "C:\\UTP\\source\\ProductSequences\\EOLA_StellantisBB.seq"
+SequenceName = "14.6.1.2.3 Measure currents check ADC values for power supply"
+StepName = "0123.050.00 Initiate EOL test mode (EOLA)"
+StepIndex = 47
+StepId = "ID#:cJ2AKVmT7hG3oNQli0T1uC"
+
+[PersistedBreakpointArray[2]]
+Path = "C:\\UTP\\source\\ProductSequences\\EOLA_StellantisBB.seq"
+Group = 0
+StepName = "Send the signal that Parallel sequence needs to start"
+StepId = "ID#:djjWdruz7hG3wNQli0T1uC"
+
+[PersistedBreakpointArray[3]]
+Path = "C:\\UTP\\source\\ProductSequences\\EOLA_StellantisBB.seq"
+Group = 2
+StepName = "Check if Sequence was terminated"
+StepId = "ID#:rT4tqg7B7hG30tQli0T1uC"
 
 [%TYPES]
 PersistedBreakpoint = "PersistedBreakpoint"
