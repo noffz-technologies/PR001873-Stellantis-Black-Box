@@ -4,39 +4,131 @@ PersistedBreakpoint = Obj
 PersistedWatchpointArray = Objs
 
 [PersistedBreakpointArray]
-%HI = [3]
+%HI = [15]
 
 [DEF, PersistedBreakpointArray]
 %[0] = "TYPE, PersistedBreakpoint"
 %[1] = "TYPE, PersistedBreakpoint"
 %[2] = "TYPE, PersistedBreakpoint"
 %[3] = "TYPE, PersistedBreakpoint"
+%[4] = "TYPE, PersistedBreakpoint"
+%[5] = "TYPE, PersistedBreakpoint"
+%[6] = "TYPE, PersistedBreakpoint"
+%[7] = "TYPE, PersistedBreakpoint"
+%[8] = "TYPE, PersistedBreakpoint"
+%[9] = "TYPE, PersistedBreakpoint"
+%[10] = "TYPE, PersistedBreakpoint"
+%[11] = "TYPE, PersistedBreakpoint"
+%[12] = "TYPE, PersistedBreakpoint"
+%[13] = "TYPE, PersistedBreakpoint"
+%[14] = "TYPE, PersistedBreakpoint"
+%[15] = "TYPE, PersistedBreakpoint"
 %NAME = ""
 
 [PersistedBreakpointArray[0]]
+Path = "C:\\stellantis-black-box\\LabVIEW VIs\\Chroma VIs\\Chroma test.seq"
+Group = 0
+StepName = "Chroma initialization"
+StepId = "ID#:lSvNPJrB7hG28FB7nf4f8B"
+
+[PersistedBreakpointArray[1]]
 Path = "C:\\stellantis-black-box\\TestStand Sequences\\NOK Printer Test.seq"
 Group = 0
 StepName = "Init printer"
 StepId = "ID#:Jg0VkxTX7hGcxSiHuqTN1A"
 
-[PersistedBreakpointArray[1]]
+[PersistedBreakpointArray[2]]
+Path = "C:\\UTP\\source\\InterfaceSequences\\EOLA_Interface.seq"
+SequenceName = "Pre UUT"
+Group = 0
+StepName = "UI.TestSocket.ShowMessage: \"\""
+StepId = "ID#:NgKeErZt7hG3b9Qli0T1uC"
+
+[PersistedBreakpointArray[3]]
+Path = "C:\\UTP\\source\\InterfaceSequences\\EOLB_Interface.seq"
+SequenceName = "Pre UUT"
+Group = 0
+StepName = "UI.TestSocket.ShowMessage: \"\""
+StepId = "ID#:Voyphlpu7hG3cNQli0T1uC"
+
+[PersistedBreakpointArray[4]]
+Path = "C:\\UTP\\source\\InterfaceSequences\\Station_Interface.seq"
+SequenceName = "Begin"
+Group = 0
+StepName = "Pool.Open"
+StepId = "ID#:jMIxFQlo7hG3ZtQli0T1uC"
+
+[PersistedBreakpointArray[5]]
+Path = "C:\\UTP\\source\\InterfaceSequences\\Station_Interface.seq"
+SequenceName = "Begin"
+StepName = "Load Configuration"
+StepIndex = 19
+StepId = "ID#:MYjeBRXlg02qSGkeh3L6TB"
+
+[PersistedBreakpointArray[6]]
+Path = "C:\\UTP\\source\\InterfaceSequences\\Station_Interface.seq"
+SequenceName = "Post Batch"
+Group = 0
+StepName = "Send the signal that Parallel sequence needs to start"
+StepId = "ID#:zsroZc3i7hGc1CqHuqTN1A"
+
+[PersistedBreakpointArray[7]]
+Path = "C:\\UTP\\source\\InterfaceSequences\\Station_Interface.seq"
+SequenceName = "Pre Batch"
+Group = 0
+StepName = "Send the signal that Parallel sequence needs to start"
+StepId = "ID#:bIKeEM3i7hGc1CqHuqTN1A"
+
+[PersistedBreakpointArray[8]]
 Path = "C:\\UTP\\source\\ProductSequences\\EOLA_StellantisBB.seq"
 SequenceName = "14.6.1.2.3 Measure currents check ADC values for power supply"
-StepName = "0123.050.00 Initiate EOL test mode (EOLA)"
-StepIndex = 47
-StepId = "ID#:cJ2AKVmT7hG3oNQli0T1uC"
+StepName = "Get Serial number from Index 9 data"
+StepIndex = 52
+StepId = "ID#:mpOzsG6T7hG3oNQli0T1uC"
 
-[PersistedBreakpointArray[2]]
+[PersistedBreakpointArray[9]]
+Path = "C:\\UTP\\source\\ProductSequences\\EOLA_StellantisBB.seq"
+SequenceName = "14.6.6.2.1 Check of CRC32 checksum"
+StepIndex = 1
+StepId = "ID#:6qSo/Yjz7hGc8CqHuqTN1A"
+
+[PersistedBreakpointArray[10]]
 Path = "C:\\UTP\\source\\ProductSequences\\EOLA_StellantisBB.seq"
 Group = 0
 StepName = "Send the signal that Parallel sequence needs to start"
 StepId = "ID#:djjWdruz7hG3wNQli0T1uC"
 
-[PersistedBreakpointArray[3]]
+[PersistedBreakpointArray[11]]
 Path = "C:\\UTP\\source\\ProductSequences\\EOLA_StellantisBB.seq"
 Group = 2
 StepName = "Check if Sequence was terminated"
 StepId = "ID#:rT4tqg7B7hG30tQli0T1uC"
+
+[PersistedBreakpointArray[12]]
+Path = "C:\\UTP\\source\\ProductSequences\\EOLB_StellantisBB.seq"
+SequenceName = "14.6.13.2.1 Set \"NVM\" Values"
+Group = 0
+StepName = "Set parameter GoToCleanup to True"
+StepId = "ID#:InAxtzDH7hG32NQli0T1uC"
+
+[PersistedBreakpointArray[13]]
+Path = "C:\\UTP\\source\\ProductSequences\\EOLB_StellantisBB.seq"
+Group = 0
+StepName = "Send the signal that Parallel sequence needs to start"
+StepId = "ID#:ah2ln7uz7hG3wNQli0T1uC"
+
+[PersistedBreakpointArray[14]]
+Path = "C:\\UTP\\source\\ProductSequences\\LABELING_StellantisBB.seq"
+SequenceName = "PRINT LABEL"
+StepName = "Send command to printer"
+StepIndex = 1
+StepId = "ID#:Pzm1e8WO7hG3m9Qli0T1uC"
+
+[PersistedBreakpointArray[15]]
+Path = "D:\\MES\\UTPTCmes.seq"
+Group = 0
+StepName = "UTPTCmes - Initialize"
+StepId = "ID#:dqczqwB67RGd2wAMKTmHhD"
 
 [%TYPES]
 PersistedBreakpoint = "PersistedBreakpoint"
@@ -58,7 +150,7 @@ Condition = Str
 SequenceName = "MainSequence"
 Group = 1
 IsEnabled = True
-%TIMESTAMP = 1628790143
+%TIMESTAMP = 1628815343
 %VERSION = "21.0.0.49156"
 %TYPELASTMOD = "21.0.0.49156"
 %MINPRODVER = "21.0.0.0"

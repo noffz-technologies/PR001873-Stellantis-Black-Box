@@ -6220,7 +6220,7 @@ Rx = Strs
 [SF.Seq[4]]
 %FLG: Parameters = 4456448
 %FLG: Locals = 4194304
-%HI: Main = [82]
+%HI: Main = [84]
 %FLG: Main = 4194304
 %HI: Setup = [0]
 %FLG: Setup = 4194304
@@ -6435,11 +6435,15 @@ TestSocketName = Str
 %[79] = Step
 %TYPE: %[79] = "Action"
 %[80] = Step
-%TYPE: %[80] = "Action"
+%TYPE: %[80] = "NI_Wait"
 %[81] = Step
-%TYPE: %[81] = "NI_Lock"
+%TYPE: %[81] = "Action"
 %[82] = Step
-%TYPE: %[82] = "Label"
+%TYPE: %[82] = "NI_Wait"
+%[83] = Step
+%TYPE: %[83] = "NI_Lock"
+%[84] = Step
+%TYPE: %[84] = "Label"
 
 [SF.Seq[4].Main[0].TS]
 Id = "ID#:xUbdqK3B7hG309Qli0T1uC"
@@ -7187,7 +7191,7 @@ StatusExpr = "\"\""
 %FLG: %[64] = 67108864
 %FLG: %[73] = 67108864
 %FLG: %[76] = 67108864
-%FLG: %[82] = 67108864
+%FLG: %[84] = 67108864
 
 [SF.Seq[4].Main[63].TS]
 Id = "ID#:DkfdqK3B7hG309Qli0T1uC"
@@ -7477,25 +7481,42 @@ DisplayType = "ASCII String"
 %NAME = "Get Failure image locations for FileAttachmentSet"
 
 [SF.Seq[4].Main[80].TS]
+Id = "ID#:TgADnPsO7xGdBDAvHim4wD"
+%HI: AdditionalResultsHints = [0]
+
+[DEF, SF.Seq[4].Main[80].TS.AdditionalResultsHints]
+%[0] = "TYPE, NI_CustomResult"
+
+[SF.Seq[4].Main[80].TS.AdditionalResultsHints[0]]
+Name = "ResStr(\"NI_WAIT_STEP_TYPE\", \"TIME_TO_WAIT\")"
+ValueToLog = "Evaluate(Step.TimeExpr)"
+
+[SF.Seq[4].Main[80]]
+TimeExpr = "0.1"
+
+[DEF, SF.Seq[4].Main[80]]
+%NAME = "wait 100ms"
+
+[SF.Seq[4].Main[81].TS]
 Id = "ID#:5ciRWIDy7hGc7zAvHim4wD"
 
-[DEF, SF.Seq[4].Main[80].TS]
+[DEF, SF.Seq[4].Main[81].TS]
 SData = "TYPE, FlexGStepAdditions"
 
-[SF.Seq[4].Main[80].TS.SData.ViCall]
+[SF.Seq[4].Main[81].TS.SData.ViCall]
 VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\Getting Test Results\\Copy Failure images to store folder.vi"
 Namespace = "Getting Test Results.lvlib"
 TDChecksum = 957094044
 %HI: Parms = [4]
 
-[DEF, SF.Seq[4].Main[80].TS.SData.ViCall.Parms]
+[DEF, SF.Seq[4].Main[81].TS.SData.ViCall.Parms]
 %[0] = "TYPE, VIParameter"
 %[1] = "TYPE, VIParameter"
 %[2] = "TYPE, VIParameter"
 %[3] = "TYPE, VIParameter"
 %[4] = "TYPE, VIParameter"
 
-[SF.Seq[4].Main[80].TS.SData.ViCall.Parms[0]]
+[SF.Seq[4].Main[81].TS.SData.ViCall.Parms[0]]
 Label = "FileAttachmentSet"
 ArgVal = "Parameters.AcquireTesting.FileAttachmentSet"
 Type = 5
@@ -7504,21 +7525,21 @@ ArrayType = 51
 DisplayType = "1D Array (ASCII String)"
 ConnectorNumber = 11
 
-[DEF, SF.Seq[4].Main[80].TS.SData.ViCall.Parms[0]]
+[DEF, SF.Seq[4].Main[81].TS.SData.ViCall.Parms[0]]
 %NAME = "FileAttachmentSet"
 
-[SF.Seq[4].Main[80].TS.SData.ViCall.Parms[1]]
+[SF.Seq[4].Main[81].TS.SData.ViCall.Parms[1]]
 Label = "Path to folder to store images"
-ArgVal = "\"C:\\UTP\\misc\\Failure image store\""
+ArgVal = "\"U:\\PrDat\\Files\\#EOL\\017163.501\""
 Type = 1
 WireRequirement = 1
 DisplayType = "ASCII String"
 ConnectorNumber = 10
 
-[DEF, SF.Seq[4].Main[80].TS.SData.ViCall.Parms[1]]
+[DEF, SF.Seq[4].Main[81].TS.SData.ViCall.Parms[1]]
 %NAME = "Path to folder to store images"
 
-[SF.Seq[4].Main[80].TS.SData.ViCall.Parms[2]]
+[SF.Seq[4].Main[81].TS.SData.ViCall.Parms[2]]
 Label = "error in"
 Type = 3
 WireRequirement = 1
@@ -7527,12 +7548,12 @@ UseDefaultValues = True
 %HI: ArrayClusterEls = [2]
 ConnectorNumber = 8
 
-[DEF, SF.Seq[4].Main[80].TS.SData.ViCall.Parms[2].ArrayClusterEls]
+[DEF, SF.Seq[4].Main[81].TS.SData.ViCall.Parms[2].ArrayClusterEls]
 %[0] = "TYPE, VIParameterElement"
 %[1] = "TYPE, VIParameterElement"
 %[2] = "TYPE, VIParameterElement"
 
-[SF.Seq[4].Main[80].TS.SData.ViCall.Parms[2].ArrayClusterEls[0]]
+[SF.Seq[4].Main[81].TS.SData.ViCall.Parms[2].ArrayClusterEls[0]]
 Label = "status"
 ArgVal = "'??? <Unknown Value>"
 Type = 2
@@ -7540,10 +7561,10 @@ WireRequirement = 1
 DisplayType = "Boolean"
 UseDefaultValues = True
 
-[DEF, SF.Seq[4].Main[80].TS.SData.ViCall.Parms[2].ArrayClusterEls[0]]
+[DEF, SF.Seq[4].Main[81].TS.SData.ViCall.Parms[2].ArrayClusterEls[0]]
 %NAME = "status"
 
-[SF.Seq[4].Main[80].TS.SData.ViCall.Parms[2].ArrayClusterEls[1]]
+[SF.Seq[4].Main[81].TS.SData.ViCall.Parms[2].ArrayClusterEls[1]]
 Label = "code"
 ArgVal = "'??? <Unknown Value>"
 Type = 0
@@ -7552,10 +7573,10 @@ NumType = 4
 DisplayType = "Number (I32)"
 UseDefaultValues = True
 
-[DEF, SF.Seq[4].Main[80].TS.SData.ViCall.Parms[2].ArrayClusterEls[1]]
+[DEF, SF.Seq[4].Main[81].TS.SData.ViCall.Parms[2].ArrayClusterEls[1]]
 %NAME = "code"
 
-[SF.Seq[4].Main[80].TS.SData.ViCall.Parms[2].ArrayClusterEls[2]]
+[SF.Seq[4].Main[81].TS.SData.ViCall.Parms[2].ArrayClusterEls[2]]
 Label = "source"
 ArgVal = "'??? <Unknown Value>"
 Type = 1
@@ -7563,13 +7584,13 @@ WireRequirement = 1
 DisplayType = "ASCII String"
 UseDefaultValues = True
 
-[DEF, SF.Seq[4].Main[80].TS.SData.ViCall.Parms[2].ArrayClusterEls[2]]
+[DEF, SF.Seq[4].Main[81].TS.SData.ViCall.Parms[2].ArrayClusterEls[2]]
 %NAME = "source"
 
-[DEF, SF.Seq[4].Main[80].TS.SData.ViCall.Parms[2]]
+[DEF, SF.Seq[4].Main[81].TS.SData.ViCall.Parms[2]]
 %NAME = "error in"
 
-[SF.Seq[4].Main[80].TS.SData.ViCall.Parms[3]]
+[SF.Seq[4].Main[81].TS.SData.ViCall.Parms[3]]
 Label = "FileAttachmentSet updated"
 ArgVal = "Parameters.AcquireTesting.FileAttachmentSet"
 Type = 5
@@ -7579,10 +7600,10 @@ DisplayType = "1D Array (ASCII String)"
 Direction = 1
 ConnectorNumber = 3
 
-[DEF, SF.Seq[4].Main[80].TS.SData.ViCall.Parms[3]]
+[DEF, SF.Seq[4].Main[81].TS.SData.ViCall.Parms[3]]
 %NAME = "FileAttachmentSet updated"
 
-[SF.Seq[4].Main[80].TS.SData.ViCall.Parms[4]]
+[SF.Seq[4].Main[81].TS.SData.ViCall.Parms[4]]
 Label = "error out"
 ArgVal = "Step.Result.Error"
 Type = 3
@@ -7593,22 +7614,22 @@ Direction = 1
 ConnectorNumber = 0
 LegacyClusterType = 2
 
-[DEF, SF.Seq[4].Main[80].TS.SData.ViCall.Parms[4].ArrayClusterEls]
+[DEF, SF.Seq[4].Main[81].TS.SData.ViCall.Parms[4].ArrayClusterEls]
 %[0] = "TYPE, VIParameterElement"
 %[1] = "TYPE, VIParameterElement"
 %[2] = "TYPE, VIParameterElement"
 
-[SF.Seq[4].Main[80].TS.SData.ViCall.Parms[4].ArrayClusterEls[0]]
+[SF.Seq[4].Main[81].TS.SData.ViCall.Parms[4].ArrayClusterEls[0]]
 Label = "status"
 ArgVal = "Step.Result.Error.Occurred"
 Type = 2
 WireRequirement = 1
 DisplayType = "Boolean"
 
-[DEF, SF.Seq[4].Main[80].TS.SData.ViCall.Parms[4].ArrayClusterEls[0]]
+[DEF, SF.Seq[4].Main[81].TS.SData.ViCall.Parms[4].ArrayClusterEls[0]]
 %NAME = "status"
 
-[SF.Seq[4].Main[80].TS.SData.ViCall.Parms[4].ArrayClusterEls[1]]
+[SF.Seq[4].Main[81].TS.SData.ViCall.Parms[4].ArrayClusterEls[1]]
 Label = "code"
 ArgVal = "Step.Result.Error.Code"
 Type = 0
@@ -7616,36 +7637,53 @@ WireRequirement = 1
 NumType = 4
 DisplayType = "Number (I32)"
 
-[DEF, SF.Seq[4].Main[80].TS.SData.ViCall.Parms[4].ArrayClusterEls[1]]
+[DEF, SF.Seq[4].Main[81].TS.SData.ViCall.Parms[4].ArrayClusterEls[1]]
 %NAME = "code"
 
-[SF.Seq[4].Main[80].TS.SData.ViCall.Parms[4].ArrayClusterEls[2]]
+[SF.Seq[4].Main[81].TS.SData.ViCall.Parms[4].ArrayClusterEls[2]]
 Label = "source"
 ArgVal = "Step.Result.Error.Msg"
 Type = 1
 WireRequirement = 1
 DisplayType = "ASCII String"
 
-[DEF, SF.Seq[4].Main[80].TS.SData.ViCall.Parms[4].ArrayClusterEls[2]]
+[DEF, SF.Seq[4].Main[81].TS.SData.ViCall.Parms[4].ArrayClusterEls[2]]
 %NAME = "source"
 
-[DEF, SF.Seq[4].Main[80].TS.SData.ViCall.Parms[4]]
+[DEF, SF.Seq[4].Main[81].TS.SData.ViCall.Parms[4]]
 %NAME = "error out"
 
-[DEF, SF.Seq[4].Main[80]]
+[DEF, SF.Seq[4].Main[81]]
 %NAME = "Copy Failure images to store folder"
 
-[SF.Seq[4].Main[81].TS]
+[SF.Seq[4].Main[82].TS]
+Id = "ID#:mGu9qfsO7xGdBDAvHim4wD"
+%HI: AdditionalResultsHints = [0]
+
+[DEF, SF.Seq[4].Main[82].TS.AdditionalResultsHints]
+%[0] = "TYPE, NI_CustomResult"
+
+[SF.Seq[4].Main[82].TS.AdditionalResultsHints[0]]
+Name = "ResStr(\"NI_WAIT_STEP_TYPE\", \"TIME_TO_WAIT\")"
+ValueToLog = "Evaluate(Step.TimeExpr)"
+
+[SF.Seq[4].Main[82]]
+TimeExpr = "0.1"
+
+[DEF, SF.Seq[4].Main[82]]
+%NAME = "wait 100ms"
+
+[SF.Seq[4].Main[83].TS]
 Id = "ID#:O1dnjRHw7hGc5TAvHim4wD"
 
-[SF.Seq[4].Main[81]]
+[SF.Seq[4].Main[83]]
 NameOrRefExpr = "\"Failure image\""
 Operation = 2
 
-[DEF, SF.Seq[4].Main[81]]
+[DEF, SF.Seq[4].Main[83]]
 %NAME = "Unock NOK IMAGE FOLDER "
 
-[SF.Seq[4].Main[82].TS]
+[SF.Seq[4].Main[84].TS]
 Id = "ID#:EEfdqK3B7hG309Qli0T1uC"
 Icon = "ni_blank.ico"
 StatusExpr = "\"\""

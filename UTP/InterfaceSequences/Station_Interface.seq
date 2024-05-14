@@ -177,7 +177,7 @@ FailureAction = Num
 %FLG: Locals = 4194304
 %HI: Main = [84]
 %FLG: Main = 4194304
-%HI: Setup = [2]
+%HI: Setup = [3]
 %FLG: Setup = 4194304
 %HI: Cleanup = [0]
 %FLG: Cleanup = 4194304
@@ -2465,9 +2465,11 @@ DisplayType = "ASCII String"
 %[0] = Step
 %TYPE: %[0] = "NoffzUTP_IOPoolOpen"
 %[1] = Step
-%TYPE: %[1] = "NoffzUTP_IOPoolGetSessionHandle"
+%TYPE: %[1] = "SequenceCall"
 %[2] = Step
-%TYPE: %[2] = "NI_LV_RunVIAsynchronously"
+%TYPE: %[2] = "NoffzUTP_IOPoolGetSessionHandle"
+%[3] = Step
+%TYPE: %[3] = "NI_LV_RunVIAsynchronously"
 
 [SF.Seq[0].Setup[0].TS]
 Id = "ID#:jMIxFQlo7hG3ZtQli0T1uC"
@@ -2513,45 +2515,75 @@ SkippedItems = Strs
 %NAME = "Pool.Open"
 
 [SF.Seq[0].Setup[1].TS]
-Id = "ID#:tZenMuOj7hG3sdQli0T1uC"
+Id = "ID#:NAtHmW8R7xGdGjxSoad3JD"
+Mode = "Skip"
 
 [DEF, SF.Seq[0].Setup[1].TS]
 SData = "TYPE, SeqCallStepAdditions"
 
 [SF.Seq[0].Setup[1].TS.SData]
-SFPath = "Noffz.UTP.IO.seq"
-SeqName = "UTP.IO.GetSessionHandle"
-Trace = "Off"
+SFPath = "UTPTCmes.seq"
+SeqName = "UTPTCmes - Initialize"
 
 [DEF, SF.Seq[0].Setup[1].TS.SData]
 ActualArgs = Arguments
 Prototype = Obj
 
 [DEF, SF.Seq[0].Setup[1].TS.SData.ActualArgs]
-SessionHandle = "TYPE, SequenceArgument"
+Station = "TYPE, SequenceArgument"
 
-[SF.Seq[0].Setup[1].TS.SData.ActualArgs.SessionHandle]
+[SF.Seq[0].Setup[1].TS.SData.ActualArgs.Station]
 UseDef = False
-Expr = "StationGlobals.UTPIOSession"
-ParamType = 4
-ParamRepresentation = 1
+Expr = "\"017163.EOL.501\""
+ParamType = 2
+Flags = 0
 
 [DEF, SF.Seq[0].Setup[1].TS.SData.Prototype]
-SessionHandle = Num
-
-[SF.Seq[0].Setup[1].TS.SData.Prototype]
-%FLG: SessionHandle = 4
+Station = Str
 
 [DEF, SF.Seq[0].Setup[1]]
-%NAME = "Pool.GetSessionHandle"
+%NAME = "TCmes-Initlize"
 
 [SF.Seq[0].Setup[2].TS]
-Id = "ID#:6IxbTeKj7hG3sdQli0T1uC"
+Id = "ID#:tZenMuOj7hG3sdQli0T1uC"
 
 [DEF, SF.Seq[0].Setup[2].TS]
 SData = "TYPE, SeqCallStepAdditions"
 
 [SF.Seq[0].Setup[2].TS.SData]
+SFPath = "Noffz.UTP.IO.seq"
+SeqName = "UTP.IO.GetSessionHandle"
+Trace = "Off"
+
+[DEF, SF.Seq[0].Setup[2].TS.SData]
+ActualArgs = Arguments
+Prototype = Obj
+
+[DEF, SF.Seq[0].Setup[2].TS.SData.ActualArgs]
+SessionHandle = "TYPE, SequenceArgument"
+
+[SF.Seq[0].Setup[2].TS.SData.ActualArgs.SessionHandle]
+UseDef = False
+Expr = "StationGlobals.UTPIOSession"
+ParamType = 4
+ParamRepresentation = 1
+
+[DEF, SF.Seq[0].Setup[2].TS.SData.Prototype]
+SessionHandle = Num
+
+[SF.Seq[0].Setup[2].TS.SData.Prototype]
+%FLG: SessionHandle = 4
+
+[DEF, SF.Seq[0].Setup[2]]
+%NAME = "Pool.GetSessionHandle"
+
+[SF.Seq[0].Setup[3].TS]
+Id = "ID#:6IxbTeKj7hG3sdQli0T1uC"
+
+[DEF, SF.Seq[0].Setup[3].TS]
+SData = "TYPE, SeqCallStepAdditions"
+
+[SF.Seq[0].Setup[3].TS.SData]
 SFPathExpr = "Evaluate(Step.SequenceFileExpr)"
 SeqNameExpr = "\"MainSequence\""
 SpecifyByExpr = True
@@ -2560,43 +2592,43 @@ AutoWaitAsync = False
 CustomThreadAffinity = "-1"
 ThreadOpt = 1
 
-[DEF, SF.Seq[0].Setup[2].TS.SData]
+[DEF, SF.Seq[0].Setup[3].TS.SData]
 ActualArgs = Arguments
 Prototype = Obj
 
-[DEF, SF.Seq[0].Setup[2].TS.SData.ActualArgs]
+[DEF, SF.Seq[0].Setup[3].TS.SData.ActualArgs]
 Parameter0 = "TYPE, SequenceArgument"
 Parameter1 = "TYPE, SequenceArgument"
 
-[SF.Seq[0].Setup[2].TS.SData.ActualArgs.Parameter0]
+[SF.Seq[0].Setup[3].TS.SData.ActualArgs.Parameter0]
 UseDef = False
 Expr = "RunState.ThisContext"
 ParamType = 1
 
-[SF.Seq[0].Setup[2].TS.SData.ActualArgs.Parameter1]
+[SF.Seq[0].Setup[3].TS.SData.ActualArgs.Parameter1]
 UseDef = False
 Expr = "StationGlobals.UTPIOSession"
 ParamType = 1
 Flags = 0
 
-[DEF, SF.Seq[0].Setup[2].TS.SData.Prototype]
+[DEF, SF.Seq[0].Setup[3].TS.SData.Prototype]
 Parameter0 = Obj
 Parameter1 = Obj
 
-[SF.Seq[0].Setup[2].TS.SData.Prototype]
+[SF.Seq[0].Setup[3].TS.SData.Prototype]
 %FLG: Parameter0 = 4
 
-[SF.Seq[0].Setup[2].VIModule.ViCall]
+[SF.Seq[0].Setup[3].VIModule.ViCall]
 VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\0. STATION\\Update Operating Mode.vi"
 Namespace = "0. STATION.lvlib"
 TDChecksum = -756213802
 %HI: Parms = [1]
 
-[DEF, SF.Seq[0].Setup[2].VIModule.ViCall.Parms]
+[DEF, SF.Seq[0].Setup[3].VIModule.ViCall.Parms]
 %[0] = "TYPE, VIParameter"
 %[1] = "TYPE, VIParameter"
 
-[SF.Seq[0].Setup[2].VIModule.ViCall.Parms[0]]
+[SF.Seq[0].Setup[3].VIModule.ViCall.Parms[0]]
 Label = "Sequence Context In"
 ArgVal = "RunState.ThisContext"
 Type = 4
@@ -2604,10 +2636,10 @@ WireRequirement = 1
 DisplayType = "Object Reference"
 ConnectorNumber = 11
 
-[DEF, SF.Seq[0].Setup[2].VIModule.ViCall.Parms[0]]
+[DEF, SF.Seq[0].Setup[3].VIModule.ViCall.Parms[0]]
 %NAME = "Sequence Context In"
 
-[SF.Seq[0].Setup[2].VIModule.ViCall.Parms[1]]
+[SF.Seq[0].Setup[3].VIModule.ViCall.Parms[1]]
 Label = "UTP IO Session in"
 ArgVal = "StationGlobals.UTPIOSession"
 Type = 4
@@ -2616,13 +2648,13 @@ ReferenceType = 3
 DisplayType = "Number (U32)"
 ConnectorNumber = 10
 
-[DEF, SF.Seq[0].Setup[2].VIModule.ViCall.Parms[1]]
+[DEF, SF.Seq[0].Setup[3].VIModule.ViCall.Parms[1]]
 %NAME = "UTP IO Session in"
 
-[SF.Seq[0].Setup[2]]
+[SF.Seq[0].Setup[3]]
 %FLG: VIModule = 2097152
 
-[DEF, SF.Seq[0].Setup[2]]
+[DEF, SF.Seq[0].Setup[3]]
 %NAME = "Run VI Asynchronously"
 
 [DEF, SF.Seq[0].Cleanup]
@@ -7242,7 +7274,7 @@ FailureAction = Num
 %FLG: Locals = 4194304
 %FLG: Main = 4194304
 %FLG: Setup = 4194304
-%HI: Cleanup = [7]
+%HI: Cleanup = [8]
 %FLG: Cleanup = 4194304
 %FLG: RecordResults = 4194312
 %FLG: RTS = 4456456
@@ -7276,7 +7308,9 @@ TestSocket = Str
 %[6] = Step
 %TYPE: %[6] = "Action"
 %[7] = Step
-%TYPE: %[7] = "NoffzUTP_IOPoolClose"
+%TYPE: %[7] = "SequenceCall"
+%[8] = Step
+%TYPE: %[8] = "NoffzUTP_IOPoolClose"
 
 [SF.Seq[3].Cleanup[0].TS]
 Id = "ID#:EqWfds3i7hGc1CqHuqTN1A"
@@ -7794,9 +7828,23 @@ DisplayType = "ASCII String"
 %NAME = "Chroma Deinitialization"
 
 [SF.Seq[3].Cleanup[7].TS]
-Id = "ID#:qINH3AHQ7hGcwjAvHim4wD"
+Id = "ID#:QJUO4W8R7xGdGjxSoad3JD"
+Mode = "Skip"
+
+[DEF, SF.Seq[3].Cleanup[7].TS]
+SData = "TYPE, SeqCallStepAdditions"
+
+[SF.Seq[3].Cleanup[7].TS.SData]
+SFPath = "UTPTCmes.seq"
+SeqName = "UTPTCmes - DeInitialize"
 
 [DEF, SF.Seq[3].Cleanup[7]]
+%NAME = "TCmes - Deinitilize"
+
+[SF.Seq[3].Cleanup[8].TS]
+Id = "ID#:qINH3AHQ7hGcwjAvHim4wD"
+
+[DEF, SF.Seq[3].Cleanup[8]]
 %NAME = "Pool.Close"
 
 [DEF, SF.Seq[3].RTS]
