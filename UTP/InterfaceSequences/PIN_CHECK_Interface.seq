@@ -435,7 +435,7 @@ SData = "TYPE, FlexGStepAdditions"
 [SF.Seq[0].Main[6].TS.SData.ViCall]
 VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\Queues\\Create QUEUE.vi"
 Namespace = "Queues.lvlib"
-TDChecksum = -1123586333
+TDChecksum = -1192920013
 %HI: Parms = [2]
 
 [DEF, SF.Seq[0].Main[6].TS.SData.ViCall.Parms]
@@ -764,7 +764,7 @@ SData = "TYPE, FlexGStepAdditions"
 [SF.Seq[1].Main[1].TS.SData.ViCall]
 VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\Queues\\Get element from QUEUE.vi"
 Namespace = "Queues.lvlib"
-TDChecksum = -1622153188
+TDChecksum = -1911238179
 %HI: Parms = [5]
 
 [DEF, SF.Seq[1].Main[1].TS.SData.ViCall.Parms]
@@ -855,7 +855,7 @@ ArgVal = "FileGlobals.DUT"
 Type = 3
 WireRequirement = 1
 DisplayType = "Container"
-%HI: ArrayClusterEls = [13]
+%HI: ArrayClusterEls = [14]
 Direction = 1
 ConnectorNumber = 3
 
@@ -874,6 +874,7 @@ ConnectorNumber = 3
 %[11] = "TYPE, VIParameterElement"
 %[12] = "TYPE, VIParameterElement"
 %[13] = "TYPE, VIParameterElement"
+%[14] = "TYPE, VIParameterElement"
 
 [SF.Seq[1].Main[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[0]]
 Label = "Serial Number"
@@ -1171,6 +1172,15 @@ DisplayType = "1D Array (ASCII String)"
 
 [DEF, SF.Seq[1].Main[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[13]]
 %NAME = "RX_NOKPrint"
+
+[SF.Seq[1].Main[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[14]]
+Label = "Daily Number"
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+
+[DEF, SF.Seq[1].Main[1].TS.SData.ViCall.Parms[3].ArrayClusterEls[14]]
+%NAME = "Daily Number"
 
 [DEF, SF.Seq[1].Main[1].TS.SData.ViCall.Parms[3]]
 %NAME = "element"
@@ -3408,7 +3418,7 @@ SData = "TYPE, FlexGStepAdditions"
 [SF.Seq[2].Main[20].TS.SData.ViCall]
 VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\Queues\\Insert element in QUEUE.vi"
 Namespace = "Queues.lvlib"
-TDChecksum = 1139089296
+TDChecksum = -871723910
 %HI: Parms = [4]
 
 [DEF, SF.Seq[2].Main[20].TS.SData.ViCall.Parms]
@@ -3435,7 +3445,7 @@ ArgVal = "FileGlobals.DUT"
 Type = 3
 WireRequirement = 1
 DisplayType = "Container"
-%HI: ArrayClusterEls = [13]
+%HI: ArrayClusterEls = [14]
 ConnectorNumber = 10
 
 [DEF, SF.Seq[2].Main[20].TS.SData.ViCall.Parms[1].ArrayClusterEls]
@@ -3453,6 +3463,7 @@ ConnectorNumber = 10
 %[11] = "TYPE, VIParameterElement"
 %[12] = "TYPE, VIParameterElement"
 %[13] = "TYPE, VIParameterElement"
+%[14] = "TYPE, VIParameterElement"
 
 [SF.Seq[2].Main[20].TS.SData.ViCall.Parms[1].ArrayClusterEls[0]]
 Label = "Serial Number"
@@ -3751,6 +3762,16 @@ DisplayType = "1D Array (ASCII String)"
 [DEF, SF.Seq[2].Main[20].TS.SData.ViCall.Parms[1].ArrayClusterEls[13]]
 %NAME = "RX_NOKPrint"
 
+[SF.Seq[2].Main[20].TS.SData.ViCall.Parms[1].ArrayClusterEls[14]]
+Label = "Daily Number"
+ArgVal = "\"\""
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+
+[DEF, SF.Seq[2].Main[20].TS.SData.ViCall.Parms[1].ArrayClusterEls[14]]
+%NAME = "Daily Number"
+
 [DEF, SF.Seq[2].Main[20].TS.SData.ViCall.Parms[1]]
 %NAME = "Element"
 
@@ -3893,7 +3914,7 @@ SData = "TYPE, FlexGStepAdditions"
 [SF.Seq[2].Main[23].TS.SData.ViCall]
 VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\Queues\\Insert element in QUEUE.vi"
 Namespace = "Queues.lvlib"
-TDChecksum = 1139089296
+TDChecksum = -871723910
 %HI: Parms = [4]
 
 [DEF, SF.Seq[2].Main[23].TS.SData.ViCall.Parms]
@@ -3920,7 +3941,7 @@ ArgVal = "FileGlobals.DUT"
 Type = 3
 WireRequirement = 1
 DisplayType = "Container"
-%HI: ArrayClusterEls = [13]
+%HI: ArrayClusterEls = [14]
 ConnectorNumber = 10
 
 [DEF, SF.Seq[2].Main[23].TS.SData.ViCall.Parms[1].ArrayClusterEls]
@@ -3938,6 +3959,7 @@ ConnectorNumber = 10
 %[11] = "TYPE, VIParameterElement"
 %[12] = "TYPE, VIParameterElement"
 %[13] = "TYPE, VIParameterElement"
+%[14] = "TYPE, VIParameterElement"
 
 [SF.Seq[2].Main[23].TS.SData.ViCall.Parms[1].ArrayClusterEls[0]]
 Label = "Serial Number"
@@ -4235,6 +4257,16 @@ DisplayType = "1D Array (ASCII String)"
 
 [DEF, SF.Seq[2].Main[23].TS.SData.ViCall.Parms[1].ArrayClusterEls[13]]
 %NAME = "RX_NOKPrint"
+
+[SF.Seq[2].Main[23].TS.SData.ViCall.Parms[1].ArrayClusterEls[14]]
+Label = "Daily Number"
+ArgVal = "\"\""
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+
+[DEF, SF.Seq[2].Main[23].TS.SData.ViCall.Parms[1].ArrayClusterEls[14]]
+%NAME = "Daily Number"
 
 [DEF, SF.Seq[2].Main[23].TS.SData.ViCall.Parms[1]]
 %NAME = "Element"
@@ -4668,7 +4700,7 @@ SData = "TYPE, FlexGStepAdditions"
 [SF.Seq[2].Main[41].TS.SData.ViCall]
 VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\Queues\\Insert element in QUEUE.vi"
 Namespace = "Queues.lvlib"
-TDChecksum = 1139089296
+TDChecksum = -871723910
 %HI: Parms = [4]
 
 [DEF, SF.Seq[2].Main[41].TS.SData.ViCall.Parms]
@@ -4695,7 +4727,7 @@ ArgVal = "FileGlobals.DUT"
 Type = 3
 WireRequirement = 1
 DisplayType = "Container"
-%HI: ArrayClusterEls = [13]
+%HI: ArrayClusterEls = [14]
 ConnectorNumber = 10
 
 [DEF, SF.Seq[2].Main[41].TS.SData.ViCall.Parms[1].ArrayClusterEls]
@@ -4713,6 +4745,7 @@ ConnectorNumber = 10
 %[11] = "TYPE, VIParameterElement"
 %[12] = "TYPE, VIParameterElement"
 %[13] = "TYPE, VIParameterElement"
+%[14] = "TYPE, VIParameterElement"
 
 [SF.Seq[2].Main[41].TS.SData.ViCall.Parms[1].ArrayClusterEls[0]]
 Label = "Serial Number"
@@ -5011,6 +5044,16 @@ DisplayType = "1D Array (ASCII String)"
 [DEF, SF.Seq[2].Main[41].TS.SData.ViCall.Parms[1].ArrayClusterEls[13]]
 %NAME = "RX_NOKPrint"
 
+[SF.Seq[2].Main[41].TS.SData.ViCall.Parms[1].ArrayClusterEls[14]]
+Label = "Daily Number"
+ArgVal = "\"\""
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+
+[DEF, SF.Seq[2].Main[41].TS.SData.ViCall.Parms[1].ArrayClusterEls[14]]
+%NAME = "Daily Number"
+
 [DEF, SF.Seq[2].Main[41].TS.SData.ViCall.Parms[1]]
 %NAME = "Element"
 
@@ -5153,7 +5196,7 @@ SData = "TYPE, FlexGStepAdditions"
 [SF.Seq[2].Main[44].TS.SData.ViCall]
 VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\Queues\\Insert element in QUEUE.vi"
 Namespace = "Queues.lvlib"
-TDChecksum = 1139089296
+TDChecksum = -871723910
 %HI: Parms = [4]
 
 [DEF, SF.Seq[2].Main[44].TS.SData.ViCall.Parms]
@@ -5180,7 +5223,7 @@ ArgVal = "FileGlobals.DUT"
 Type = 3
 WireRequirement = 1
 DisplayType = "Container"
-%HI: ArrayClusterEls = [13]
+%HI: ArrayClusterEls = [14]
 ConnectorNumber = 10
 
 [DEF, SF.Seq[2].Main[44].TS.SData.ViCall.Parms[1].ArrayClusterEls]
@@ -5198,6 +5241,7 @@ ConnectorNumber = 10
 %[11] = "TYPE, VIParameterElement"
 %[12] = "TYPE, VIParameterElement"
 %[13] = "TYPE, VIParameterElement"
+%[14] = "TYPE, VIParameterElement"
 
 [SF.Seq[2].Main[44].TS.SData.ViCall.Parms[1].ArrayClusterEls[0]]
 Label = "Serial Number"
@@ -5495,6 +5539,16 @@ DisplayType = "1D Array (ASCII String)"
 
 [DEF, SF.Seq[2].Main[44].TS.SData.ViCall.Parms[1].ArrayClusterEls[13]]
 %NAME = "RX_NOKPrint"
+
+[SF.Seq[2].Main[44].TS.SData.ViCall.Parms[1].ArrayClusterEls[14]]
+Label = "Daily Number"
+ArgVal = "\"\""
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+
+[DEF, SF.Seq[2].Main[44].TS.SData.ViCall.Parms[1].ArrayClusterEls[14]]
+%NAME = "Daily Number"
 
 [DEF, SF.Seq[2].Main[44].TS.SData.ViCall.Parms[1]]
 %NAME = "Element"
@@ -7859,7 +7913,7 @@ SData = "TYPE, FlexGStepAdditions"
 [SF.Seq[5].Main[1].TS.SData.ViCall]
 VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\Getting Test Results\\Concatenate DUT results.vi"
 Namespace = "Getting Test Results.lvlib"
-TDChecksum = -73574978
+TDChecksum = 735376813
 %HI: Parms = [2]
 
 [DEF, SF.Seq[5].Main[1].TS.SData.ViCall.Parms]
@@ -7873,7 +7927,7 @@ ArgVal = "FileGlobals.DUT"
 Type = 3
 WireRequirement = 1
 DisplayType = "Container"
-%HI: ArrayClusterEls = [13]
+%HI: ArrayClusterEls = [14]
 ConnectorNumber = 11
 
 [DEF, SF.Seq[5].Main[1].TS.SData.ViCall.Parms[0].ArrayClusterEls]
@@ -7891,6 +7945,7 @@ ConnectorNumber = 11
 %[11] = "TYPE, VIParameterElement"
 %[12] = "TYPE, VIParameterElement"
 %[13] = "TYPE, VIParameterElement"
+%[14] = "TYPE, VIParameterElement"
 
 [SF.Seq[5].Main[1].TS.SData.ViCall.Parms[0].ArrayClusterEls[0]]
 Label = "Serial Number"
@@ -8189,6 +8244,16 @@ DisplayType = "1D Array (ASCII String)"
 [DEF, SF.Seq[5].Main[1].TS.SData.ViCall.Parms[0].ArrayClusterEls[13]]
 %NAME = "RX_NOKPrint"
 
+[SF.Seq[5].Main[1].TS.SData.ViCall.Parms[0].ArrayClusterEls[14]]
+Label = "Daily Number"
+ArgVal = "\"\""
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+
+[DEF, SF.Seq[5].Main[1].TS.SData.ViCall.Parms[0].ArrayClusterEls[14]]
+%NAME = "Daily Number"
+
 [DEF, SF.Seq[5].Main[1].TS.SData.ViCall.Parms[0]]
 %NAME = "DUT"
 
@@ -8361,7 +8426,7 @@ ArgVal = "FileGlobals.DUT"
 Type = 3
 WireRequirement = 1
 DisplayType = "Container"
-%HI: ArrayClusterEls = [13]
+%HI: ArrayClusterEls = [14]
 Direction = 1
 ConnectorNumber = 3
 
@@ -8380,6 +8445,7 @@ ConnectorNumber = 3
 %[11] = "TYPE, VIParameterElement"
 %[12] = "TYPE, VIParameterElement"
 %[13] = "TYPE, VIParameterElement"
+%[14] = "TYPE, VIParameterElement"
 
 [SF.Seq[5].Main[1].TS.SData.ViCall.Parms[2].ArrayClusterEls[0]]
 Label = "Serial Number"
@@ -8678,6 +8744,15 @@ DisplayType = "1D Array (ASCII String)"
 [DEF, SF.Seq[5].Main[1].TS.SData.ViCall.Parms[2].ArrayClusterEls[13]]
 %NAME = "RX_NOKPrint"
 
+[SF.Seq[5].Main[1].TS.SData.ViCall.Parms[2].ArrayClusterEls[14]]
+Label = "Daily Number"
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+
+[DEF, SF.Seq[5].Main[1].TS.SData.ViCall.Parms[2].ArrayClusterEls[14]]
+%NAME = "Daily Number"
+
 [DEF, SF.Seq[5].Main[1].TS.SData.ViCall.Parms[2]]
 %NAME = "DUT with added Results"
 
@@ -8693,7 +8768,7 @@ SData = "TYPE, FlexGStepAdditions"
 [SF.Seq[5].Main[2].TS.SData.ViCall]
 VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\Getting Test Results\\Add results for NOK printing.vi"
 Namespace = "Getting Test Results.lvlib"
-TDChecksum = 561130061
+TDChecksum = -370279315
 %HI: Parms = [5]
 
 [DEF, SF.Seq[5].Main[2].TS.SData.ViCall.Parms]
@@ -8710,7 +8785,7 @@ ArgVal = "FileGlobals.DUT"
 Type = 3
 WireRequirement = 1
 DisplayType = "Container"
-%HI: ArrayClusterEls = [13]
+%HI: ArrayClusterEls = [14]
 ConnectorNumber = 0
 
 [DEF, SF.Seq[5].Main[2].TS.SData.ViCall.Parms[0].ArrayClusterEls]
@@ -8728,6 +8803,7 @@ ConnectorNumber = 0
 %[11] = "TYPE, VIParameterElement"
 %[12] = "TYPE, VIParameterElement"
 %[13] = "TYPE, VIParameterElement"
+%[14] = "TYPE, VIParameterElement"
 
 [SF.Seq[5].Main[2].TS.SData.ViCall.Parms[0].ArrayClusterEls[0]]
 Label = "Serial Number"
@@ -9026,6 +9102,16 @@ DisplayType = "1D Array (ASCII String)"
 [DEF, SF.Seq[5].Main[2].TS.SData.ViCall.Parms[0].ArrayClusterEls[13]]
 %NAME = "RX_NOKPrint"
 
+[SF.Seq[5].Main[2].TS.SData.ViCall.Parms[0].ArrayClusterEls[14]]
+Label = "Daily Number"
+ArgVal = "\"\""
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+
+[DEF, SF.Seq[5].Main[2].TS.SData.ViCall.Parms[0].ArrayClusterEls[14]]
+%NAME = "Daily Number"
+
 [DEF, SF.Seq[5].Main[2].TS.SData.ViCall.Parms[0]]
 %NAME = "DUT"
 
@@ -9083,7 +9169,7 @@ ArgVal = "FileGlobals.DUT"
 Type = 3
 WireRequirement = 1
 DisplayType = "Container"
-%HI: ArrayClusterEls = [13]
+%HI: ArrayClusterEls = [14]
 Direction = 1
 ConnectorNumber = 4
 
@@ -9102,6 +9188,7 @@ ConnectorNumber = 4
 %[11] = "TYPE, VIParameterElement"
 %[12] = "TYPE, VIParameterElement"
 %[13] = "TYPE, VIParameterElement"
+%[14] = "TYPE, VIParameterElement"
 
 [SF.Seq[5].Main[2].TS.SData.ViCall.Parms[5].ArrayClusterEls[0]]
 Label = "Serial Number"
@@ -9400,6 +9487,15 @@ DisplayType = "1D Array (ASCII String)"
 [DEF, SF.Seq[5].Main[2].TS.SData.ViCall.Parms[5].ArrayClusterEls[13]]
 %NAME = "RX_NOKPrint"
 
+[SF.Seq[5].Main[2].TS.SData.ViCall.Parms[5].ArrayClusterEls[14]]
+Label = "Daily Number"
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+
+[DEF, SF.Seq[5].Main[2].TS.SData.ViCall.Parms[5].ArrayClusterEls[14]]
+%NAME = "Daily Number"
+
 [DEF, SF.Seq[5].Main[2].TS.SData.ViCall.Parms[5]]
 %NAME = "DUT with added Results"
 
@@ -9685,7 +9781,7 @@ SData = "TYPE, FlexGStepAdditions"
 [SF.Seq[6].Main[7].TS.SData.ViCall]
 VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\Queues\\Insert element in QUEUE.vi"
 Namespace = "Queues.lvlib"
-TDChecksum = 1139089296
+TDChecksum = -871723910
 %HI: Parms = [4]
 
 [DEF, SF.Seq[6].Main[7].TS.SData.ViCall.Parms]
@@ -9712,7 +9808,7 @@ ArgVal = "FileGlobals.DUT"
 Type = 3
 WireRequirement = 1
 DisplayType = "Container"
-%HI: ArrayClusterEls = [13]
+%HI: ArrayClusterEls = [14]
 ConnectorNumber = 10
 
 [DEF, SF.Seq[6].Main[7].TS.SData.ViCall.Parms[1].ArrayClusterEls]
@@ -9730,6 +9826,7 @@ ConnectorNumber = 10
 %[11] = "TYPE, VIParameterElement"
 %[12] = "TYPE, VIParameterElement"
 %[13] = "TYPE, VIParameterElement"
+%[14] = "TYPE, VIParameterElement"
 
 [SF.Seq[6].Main[7].TS.SData.ViCall.Parms[1].ArrayClusterEls[0]]
 Label = "Serial Number"
@@ -10027,6 +10124,16 @@ DisplayType = "1D Array (ASCII String)"
 
 [DEF, SF.Seq[6].Main[7].TS.SData.ViCall.Parms[1].ArrayClusterEls[13]]
 %NAME = "RX_NOKPrint"
+
+[SF.Seq[6].Main[7].TS.SData.ViCall.Parms[1].ArrayClusterEls[14]]
+Label = "Daily Number"
+ArgVal = "\"\""
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+
+[DEF, SF.Seq[6].Main[7].TS.SData.ViCall.Parms[1].ArrayClusterEls[14]]
+%NAME = "Daily Number"
 
 [DEF, SF.Seq[6].Main[7].TS.SData.ViCall.Parms[1]]
 %NAME = "Element"
@@ -10611,7 +10718,7 @@ SData = "TYPE, FlexGStepAdditions"
 [SF.Seq[9].Main[1].TS.SData.ViCall]
 VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\Queues\\Insert element in QUEUE.vi"
 Namespace = "Queues.lvlib"
-TDChecksum = 1139089296
+TDChecksum = -871723910
 %HI: Parms = [4]
 
 [DEF, SF.Seq[9].Main[1].TS.SData.ViCall.Parms]
@@ -10638,7 +10745,7 @@ ArgVal = "FileGlobals.DUT"
 Type = 3
 WireRequirement = 1
 DisplayType = "Container"
-%HI: ArrayClusterEls = [13]
+%HI: ArrayClusterEls = [14]
 ConnectorNumber = 10
 
 [DEF, SF.Seq[9].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls]
@@ -10656,6 +10763,7 @@ ConnectorNumber = 10
 %[11] = "TYPE, VIParameterElement"
 %[12] = "TYPE, VIParameterElement"
 %[13] = "TYPE, VIParameterElement"
+%[14] = "TYPE, VIParameterElement"
 
 [SF.Seq[9].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[0]]
 Label = "Serial Number"
@@ -10939,6 +11047,16 @@ DisplayType = "1D Array (ASCII String)"
 
 [DEF, SF.Seq[9].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[13]]
 %NAME = "RX_NOKPrint"
+
+[SF.Seq[9].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[14]]
+Label = "Daily Number"
+ArgVal = "\"\""
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+
+[DEF, SF.Seq[9].Main[1].TS.SData.ViCall.Parms[1].ArrayClusterEls[14]]
+%NAME = "Daily Number"
 
 [DEF, SF.Seq[9].Main[1].TS.SData.ViCall.Parms[1]]
 %NAME = "Element"
@@ -15367,13 +15485,14 @@ Result_NOKPrint = Strs
 SetpointPrint_NOKPrint = Strs
 TX_NOKPrint = Strs
 RX_NOKPrint = Strs
+Daily_Number = Str
 %ROOT_TYPE = True
 
 [DUT_INFO]
 Serial_Number = "0"
 Queue_Priority = 0
-%TIMESTAMP = 1707220298
-%VERSION = "0.0.0.1"
+%TIMESTAMP = 1715814029
+%VERSION = "0.0.0.4"
 %TYPELASTMOD = "21.0.0.49156"
 %EXTDATA = True
 
@@ -15581,6 +15700,13 @@ ClusterMemberLabelName = "TX_NOKPrint"
 [EXTDATA, DUT_INFO.RX_NOKPrint, CLUST]
 DataVersion = 1
 ClusterMemberLabelName = "RX_NOKPrint"
+
+[DUT_INFO.Daily_Number]
+%EXTDATA = True
+
+[EXTDATA, DUT_INFO.Daily_Number, CLUST]
+DataVersion = 1
+ClusterMemberLabelName = "Daily Number"
 
 [EXTDATA, DUT_INFO, CLUST]
 AllowClusterPassing = True
