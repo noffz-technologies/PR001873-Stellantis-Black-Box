@@ -2427,11 +2427,47 @@
                         </LimitValueItemContainer>
                       </StepItem>
                       <StepItem>
+                        <Name>Get TCmes Search results</Name>
+                        <UniqueId>ID#:2mExWwET7xGdHzxSoad3JD</UniqueId>
+                        <StepType>SequenceCall</StepType>
+                        <StepItemGroup>Main</StepItemGroup>
+                        <Index>78</Index>
+                        <RunMode>Skip</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
+                        <Name>0123.150.00 UTPTCmesRetrieveReleaseIdent</Name>
+                        <UniqueId>ID#:A3eAbAMT7xGdHzxSoad3JD</UniqueId>
+                        <StepType>PassFailTest</StepType>
+                        <StepItemGroup>Main</StepItemGroup>
+                        <Index>79</Index>
+                        <RunMode>Skip</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
+                        <Name />
+                        <UniqueId>ID#:22ExWwET7xGdHzxSoad3JD</UniqueId>
+                        <StepType>Label</StepType>
+                        <StepItemGroup>Main</StepItemGroup>
+                        <Index>80</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
                         <Name>Set Parameter GoToCleanup to False</Name>
                         <UniqueId>ID#:cDD0dh/H7hG32NQli0T1uC</UniqueId>
                         <StepType>Statement</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>78</Index>
+                        <Index>81</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -13557,11 +13593,23 @@
                         </LimitValueItemContainer>
                       </StepItem>
                       <StepItem>
+                        <Name>Wait 10ms</Name>
+                        <UniqueId>ID#:rmJH+9MS7xGdHjAvHim4wD</UniqueId>
+                        <StepType>NI_Wait</StepType>
+                        <StepItemGroup>Main</StepItemGroup>
+                        <Index>4</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
                         <Name>End</Name>
                         <UniqueId>ID#:1TyBVljA7hG30dQli0T1uC</UniqueId>
                         <StepType>NI_Flow_End</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>4</Index>
+                        <Index>5</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -13573,7 +13621,7 @@
                         <UniqueId>ID#:OsBw8O3A7hG30tQli0T1uC</UniqueId>
                         <StepType>Label</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>5</Index>
+                        <Index>6</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -13585,7 +13633,7 @@
                         <UniqueId>ID#:YONvjfHA7hG30tQli0T1uC</UniqueId>
                         <StepType>PassFailTest</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>6</Index>
+                        <Index>7</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -13597,7 +13645,7 @@
                         <UniqueId>ID#:LP5DkfjA7hG30tQli0T1uC</UniqueId>
                         <StepType>PassFailTest</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>7</Index>
+                        <Index>8</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -13609,7 +13657,7 @@
                         <UniqueId>ID#:X+NvjfHA7hG30tQli0T1uC</UniqueId>
                         <StepType>Label</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>8</Index>
+                        <Index>9</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -13621,7 +13669,7 @@
                         <UniqueId>ID#:MMBw8O3A7hG30tQli0T1uC</UniqueId>
                         <StepType>NI_Flow_For</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>9</Index>
+                        <Index>10</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -13633,7 +13681,7 @@
                         <UniqueId>ID#:McBw8O3A7hG30tQli0T1uC</UniqueId>
                         <StepType>Statement</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>10</Index>
+                        <Index>11</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -13645,7 +13693,7 @@
                         <UniqueId>ID#:MsBw8O3A7hG30tQli0T1uC</UniqueId>
                         <StepType>Action</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>11</Index>
+                        <Index>12</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -13657,7 +13705,19 @@
                         <UniqueId>ID#:M8Bw8O3A7hG30tQli0T1uC</UniqueId>
                         <StepType>PassFailTest</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>12</Index>
+                        <Index>13</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
+                        <Name>Wait 10ms</Name>
+                        <UniqueId>ID#:2isiBtQS7xGdHjAvHim4wD</UniqueId>
+                        <StepType>NI_Wait</StepType>
+                        <StepItemGroup>Main</StepItemGroup>
+                        <Index>14</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -13669,7 +13729,7 @@
                         <UniqueId>ID#:NMBw8O3A7hG30tQli0T1uC</UniqueId>
                         <StepType>NI_Flow_End</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>13</Index>
+                        <Index>15</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -13681,7 +13741,7 @@
                         <UniqueId>ID#:XeNvjfHA7hG30tQli0T1uC</UniqueId>
                         <StepType>Label</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>14</Index>
+                        <Index>16</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -13693,7 +13753,7 @@
                         <UniqueId>ID#:tvsKR/nA7hG30tQli0T1uC</UniqueId>
                         <StepType>PassFailTest</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>15</Index>
+                        <Index>17</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -13705,7 +13765,7 @@
                         <UniqueId>ID#:t/sKR/nA7hG30tQli0T1uC</UniqueId>
                         <StepType>PassFailTest</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>16</Index>
+                        <Index>18</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -13717,7 +13777,7 @@
                         <UniqueId>ID#:XuNvjfHA7hG30tQli0T1uC</UniqueId>
                         <StepType>Label</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>17</Index>
+                        <Index>19</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -13729,7 +13789,7 @@
                         <UniqueId>ID#:JHAxtzDH7hG32NQli0T1uC</UniqueId>
                         <StepType>Statement</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>18</Index>
+                        <Index>20</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -21186,6 +21246,6 @@
   </AppInfo>
   <AppInfo>
     <Version>9.2.0.0</Version>
-    <LastModification>2024-05-14T17:08:03.0038419-06:00</LastModification>
+    <LastModification>2024-05-15T15:52:44.5308097-06:00</LastModification>
   </AppInfo>
 </ProductConfiguration>
