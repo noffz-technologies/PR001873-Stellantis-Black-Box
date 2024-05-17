@@ -2135,7 +2135,7 @@
                         <StepType>NI_Lock</StepType>
                         <StepItemGroup>Main</StepItemGroup>
                         <Index>59</Index>
-                        <RunMode>Skip</RunMode>
+                        <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
                           <LimitValueItems />
@@ -2147,7 +2147,7 @@
                         <StepType>Action</StepType>
                         <StepItemGroup>Main</StepItemGroup>
                         <Index>60</Index>
-                        <RunMode>Skip</RunMode>
+                        <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
                           <LimitValueItems />
@@ -2159,7 +2159,7 @@
                         <StepType>Action</StepType>
                         <StepItemGroup>Main</StepItemGroup>
                         <Index>61</Index>
-                        <RunMode>Skip</RunMode>
+                        <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
                           <LimitValueItems />
@@ -2171,7 +2171,7 @@
                         <StepType>Action</StepType>
                         <StepItemGroup>Main</StepItemGroup>
                         <Index>62</Index>
-                        <RunMode>Skip</RunMode>
+                        <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
                           <LimitValueItems />
@@ -2183,7 +2183,7 @@
                         <StepType>SequenceCall</StepType>
                         <StepItemGroup>Main</StepItemGroup>
                         <Index>63</Index>
-                        <RunMode>Skip</RunMode>
+                        <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
                           <LimitValueItems />
@@ -2195,7 +2195,7 @@
                         <StepType>NI_Wait</StepType>
                         <StepItemGroup>Main</StepItemGroup>
                         <Index>64</Index>
-                        <RunMode>Skip</RunMode>
+                        <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
                           <LimitValueItems />
@@ -2207,7 +2207,7 @@
                         <StepType>NI_Lock</StepType>
                         <StepItemGroup>Main</StepItemGroup>
                         <Index>65</Index>
-                        <RunMode>Skip</RunMode>
+                        <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
                           <LimitValueItems />
@@ -2468,7 +2468,7 @@
                         <StepType>NI_Lock</StepType>
                         <StepItemGroup>Main</StepItemGroup>
                         <Index>81</Index>
-                        <RunMode>Skip</RunMode>
+                        <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
                           <LimitValueItems />
@@ -2480,7 +2480,7 @@
                         <StepType>SequenceCall</StepType>
                         <StepItemGroup>Main</StepItemGroup>
                         <Index>82</Index>
-                        <RunMode>Skip</RunMode>
+                        <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
                           <LimitValueItems />
@@ -2492,7 +2492,7 @@
                         <StepType>PassFailTest</StepType>
                         <StepItemGroup>Main</StepItemGroup>
                         <Index>83</Index>
-                        <RunMode>Skip</RunMode>
+                        <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
                           <LimitValueItems />
@@ -2504,7 +2504,7 @@
                         <StepType>NI_Wait</StepType>
                         <StepItemGroup>Main</StepItemGroup>
                         <Index>84</Index>
-                        <RunMode>Skip</RunMode>
+                        <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
                           <LimitValueItems />
@@ -2516,7 +2516,7 @@
                         <StepType>NI_Lock</StepType>
                         <StepItemGroup>Main</StepItemGroup>
                         <Index>85</Index>
-                        <RunMode>Skip</RunMode>
+                        <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
                           <LimitValueItems />
@@ -21384,6 +21384,6 @@
   </AppInfo>
   <AppInfo>
     <Version>9.2.0.0</Version>
-    <LastModification>2024-05-17T12:41:07.8462241-06:00</LastModification>
+    <LastModification>2024-05-17T13:21:00.6835166-06:00</LastModification>
   </AppInfo>
 </ProductConfiguration>
