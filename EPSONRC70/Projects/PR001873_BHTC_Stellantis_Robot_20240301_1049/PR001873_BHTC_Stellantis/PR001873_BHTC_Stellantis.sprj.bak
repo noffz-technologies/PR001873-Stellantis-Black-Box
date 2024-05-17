@@ -1,12 +1,12 @@
-ENVT0100,LM:2024/04/02 13:33:38:090,DS:0000007161,CS:30976,MA:30-2F-1E-29-9E-DA,EI:           
+ENVT0100,LM:2024/05/17 17:42:35:089,DS:0000007161,CS:11522,MA:40-ED-00-21-E0-EC,EI:           
 SystemProperties {
 	sRCVersion="7.5.4"
 	sRCRevision=""
 	sGUID="b4d57c2e-1350-42d5-a20b-cf69273b295e"
 	sPath="C:\\EpsonRC70\\Projects\\PR001873_BHTC_Stellantis_Robot_20240301_1049\\PR001873_BHTC_Stellantis\\"
 	sCreated="13.9.2023. 10:19:33"
-	sLastModified="3/19/2024 4:53:08 PM"
-	bBuildComplete=False
+	sLastModified="5/17/2024 11:40:21 AM"
+	bBuildComplete=True
 	bFirstBuildComplete=True
 	bRebuildRequired=False
 	bClearControllerProject=False
@@ -43,7 +43,7 @@ ProgramFile1 {
 	sName="Main.prg"
 	bCompiled=True
 	bStoreInController=True
-	sTimeSavedInController="2/22/2024 7:51:06 AM"
+	sTimeSavedInController="2/22/2024 2:51:06 PM"
 }
 nIncludeFileCount=0
 nPointFileCount=1
@@ -51,7 +51,7 @@ PointFile1 {
 	sName="Points1.pts"
 	nRobot=1
 	bDefault=True
-	sTimeSavedInController="3/19/2024 4:53:10 PM"
+	sTimeSavedInController="5/17/2024 5:42:27 PM"
 }
 nForceFileCount=0
 OperatorSettings {

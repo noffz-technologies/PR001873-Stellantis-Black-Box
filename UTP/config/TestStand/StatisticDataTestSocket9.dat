@@ -10,6 +10,15 @@ Description = ""
 CharEncoding = "SBCS"
 
 [StatisticData]
-PassedCount = 0
+PassedCount = 6
 FailedCount = 0
+%HI: StatusHistory = [5]
+
+[StatisticData.StatusHistory]
+%[0] = "Passed"
+%[1] = "Passed"
+%[2] = "Passed"
+%[3] = "Passed"
+%[4] = "Passed"
+%[5] = "Passed"
 

@@ -4,7 +4,7 @@ PersistedBreakpoint = Obj
 PersistedWatchpointArray = Objs
 
 [PersistedBreakpointArray]
-%HI = [15]
+%HI = [18]
 
 [DEF, PersistedBreakpointArray]
 %[0] = "TYPE, PersistedBreakpoint"
@@ -23,6 +23,9 @@ PersistedWatchpointArray = Objs
 %[13] = "TYPE, PersistedBreakpoint"
 %[14] = "TYPE, PersistedBreakpoint"
 %[15] = "TYPE, PersistedBreakpoint"
+%[16] = "TYPE, PersistedBreakpoint"
+%[17] = "TYPE, PersistedBreakpoint"
+%[18] = "TYPE, PersistedBreakpoint"
 %NAME = ""
 
 [PersistedBreakpointArray[0]]
@@ -52,79 +55,99 @@ StepName = "UI.TestSocket.ShowMessage: \"\""
 StepId = "ID#:Voyphlpu7hG3cNQli0T1uC"
 
 [PersistedBreakpointArray[4]]
+Path = "C:\\UTP\\source\\InterfaceSequences\\LOADING_Interface.seq"
+SequenceName = "UNLOADING"
+StepName = "Set Operation mode for MES"
+StepIndex = 1
+StepId = "ID#:wJwLjaPq7hGc3jAvHim4wD"
+
+[PersistedBreakpointArray[5]]
 Path = "C:\\UTP\\source\\InterfaceSequences\\Station_Interface.seq"
 SequenceName = "Begin"
 Group = 0
 StepName = "Pool.Open"
 StepId = "ID#:jMIxFQlo7hG3ZtQli0T1uC"
 
-[PersistedBreakpointArray[5]]
+[PersistedBreakpointArray[6]]
 Path = "C:\\UTP\\source\\InterfaceSequences\\Station_Interface.seq"
 SequenceName = "Begin"
 StepName = "Load Configuration"
 StepIndex = 19
 StepId = "ID#:MYjeBRXlg02qSGkeh3L6TB"
 
-[PersistedBreakpointArray[6]]
+[PersistedBreakpointArray[7]]
 Path = "C:\\UTP\\source\\InterfaceSequences\\Station_Interface.seq"
 SequenceName = "Post Batch"
 Group = 0
 StepName = "Send the signal that Parallel sequence needs to start"
 StepId = "ID#:zsroZc3i7hGc1CqHuqTN1A"
 
-[PersistedBreakpointArray[7]]
+[PersistedBreakpointArray[8]]
 Path = "C:\\UTP\\source\\InterfaceSequences\\Station_Interface.seq"
 SequenceName = "Pre Batch"
 Group = 0
 StepName = "Send the signal that Parallel sequence needs to start"
 StepId = "ID#:bIKeEM3i7hGc1CqHuqTN1A"
 
-[PersistedBreakpointArray[8]]
+[PersistedBreakpointArray[9]]
 Path = "C:\\UTP\\source\\ProductSequences\\EOLA_StellantisBB.seq"
 SequenceName = "14.6.1.2.3 Measure currents check ADC values for power supply"
 StepName = "Get Serial number from Index 9 data"
 StepIndex = 52
 StepId = "ID#:mpOzsG6T7hG3oNQli0T1uC"
 
-[PersistedBreakpointArray[9]]
+[PersistedBreakpointArray[10]]
 Path = "C:\\UTP\\source\\ProductSequences\\EOLA_StellantisBB.seq"
 SequenceName = "14.6.6.2.1 Check of CRC32 checksum"
 StepIndex = 1
 StepId = "ID#:6qSo/Yjz7hGc8CqHuqTN1A"
 
-[PersistedBreakpointArray[10]]
+[PersistedBreakpointArray[11]]
 Path = "C:\\UTP\\source\\ProductSequences\\EOLA_StellantisBB.seq"
 Group = 0
 StepName = "Send the signal that Parallel sequence needs to start"
 StepId = "ID#:djjWdruz7hG3wNQli0T1uC"
 
-[PersistedBreakpointArray[11]]
+[PersistedBreakpointArray[12]]
 Path = "C:\\UTP\\source\\ProductSequences\\EOLA_StellantisBB.seq"
 Group = 2
 StepName = "Check if Sequence was terminated"
 StepId = "ID#:rT4tqg7B7hG30tQli0T1uC"
 
-[PersistedBreakpointArray[12]]
+[PersistedBreakpointArray[13]]
+Path = "C:\\UTP\\source\\ProductSequences\\EOLB_StellantisBB.seq"
+SequenceName = "14.6.13.2.1 Set \"NVM\" Values"
+Group = 0
+StepIndex = -1
+
+[PersistedBreakpointArray[14]]
 Path = "C:\\UTP\\source\\ProductSequences\\EOLB_StellantisBB.seq"
 SequenceName = "14.6.13.2.1 Set \"NVM\" Values"
 Group = 0
 StepName = "Set parameter GoToCleanup to True"
 StepId = "ID#:InAxtzDH7hG32NQli0T1uC"
 
-[PersistedBreakpointArray[13]]
+[PersistedBreakpointArray[15]]
 Path = "C:\\UTP\\source\\ProductSequences\\EOLB_StellantisBB.seq"
 Group = 0
 StepName = "Send the signal that Parallel sequence needs to start"
 StepId = "ID#:ah2ln7uz7hG3wNQli0T1uC"
 
-[PersistedBreakpointArray[14]]
+[PersistedBreakpointArray[16]]
+Path = "C:\\UTP\\source\\ProductSequences\\LABELING_StellantisBB.seq"
+SequenceName = "PRINT LABEL"
+Group = 0
+StepName = "Get Current DUT on Test Socket"
+StepId = "ID#:X/IaZ6nb7hGcyDAvHim4wD"
+
+[PersistedBreakpointArray[17]]
 Path = "C:\\UTP\\source\\ProductSequences\\LABELING_StellantisBB.seq"
 SequenceName = "PRINT LABEL"
 StepName = "Send command to printer"
 StepIndex = 1
 StepId = "ID#:Pzm1e8WO7hG3m9Qli0T1uC"
 
-[PersistedBreakpointArray[15]]
+[PersistedBreakpointArray[18]]
 Path = "D:\\MES\\UTPTCmes.seq"
 Group = 0
 StepName = "UTPTCmes - Initialize"

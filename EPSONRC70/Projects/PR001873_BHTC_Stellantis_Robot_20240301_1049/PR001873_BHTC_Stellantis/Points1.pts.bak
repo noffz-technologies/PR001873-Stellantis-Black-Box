@@ -1,4 +1,4 @@
-ENVT0100,LM:2024/03/19 16:53:10:972,DS:0000002290,CS:28798,MA:30-2F-1E-29-9E-DA,EI:           
+ENVT0100,LM:2024/05/14 22:25:34:066,DS:0000002290,CS:29306,MA:40-ED-00-21-E0-EC,EI:           
 sVersion="2.0.0"
 bDisplayR=False
 bDisplayS=False
@@ -13,7 +13,7 @@ Point1 {
 	rX=-129.562
 	rY=264.168
 	rZ=0
-	rU=188.738
+	rU=170.067
 	rV=0
 	rW=0
 	rR=0
@@ -36,10 +36,10 @@ Point2 {
 	sLabel="LeftDutPos"
 	sDescription=""
 	nUndefined=0
-	rX=-129.562
-	rY=264.168
+	rX=-130.562
+	rY=263.468
 	rZ=-40.379
-	rU=188.536
+	rU=169.865
 	rV=0
 	rW=0
 	rR=0
@@ -62,10 +62,10 @@ Point3 {
 	sLabel="RightDutPos"
 	sDescription=""
 	nUndefined=0
-	rX=129.858
-	rY=266.185
+	rX=128.358
+	rY=265.485
 	rZ=-40.379
-	rU=188.697
+	rU=170.026
 	rV=0
 	rW=0
 	rR=0
@@ -90,8 +90,8 @@ Point4 {
 	nUndefined=0
 	rX=210.055
 	rY=6.988
-	rZ=-56.453
-	rU=128.168
+	rZ=-56.953
+	rU=110.997
 	rV=0
 	rW=0
 	rR=0
@@ -117,7 +117,7 @@ Point5 {
 	rX=42.808
 	rY=211.166
 	rZ=0
-	rU=161.723
+	rU=143.052
 	rV=0
 	rW=0
 	rR=0
@@ -143,7 +143,7 @@ Point6 {
 	rX=245.68
 	rY=43.318
 	rZ=-12.803
-	rU=188.738
+	rU=170.067
 	rV=0
 	rW=0
 	rR=0
