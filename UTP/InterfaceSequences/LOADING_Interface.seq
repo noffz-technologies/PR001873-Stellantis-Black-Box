@@ -7242,7 +7242,7 @@ NameOrRefExpr = "\"MES\""
 Operation = 2
 
 [DEF, SF.Seq[3].Main[35]]
-%NAME = "Lock"
+%NAME = "Unlock"
 
 [SF.Seq[3].Main[36].TS]
 Id = "ID#:pA0ZsarB7hG309Qli0T1uC"
@@ -7450,7 +7450,7 @@ NameOrRefExpr = "\"MES\""
 Operation = 2
 
 [DEF, SF.Seq[3].Main[42]]
-%NAME = "Lock"
+%NAME = "Unlock"
 
 [SF.Seq[3].Main[43].TS]
 Id = "ID#:pg0ZsarB7hG309Qli0T1uC"

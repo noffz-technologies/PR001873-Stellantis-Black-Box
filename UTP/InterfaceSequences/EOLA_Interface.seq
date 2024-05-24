@@ -1784,7 +1784,7 @@ PostExpr = "Locals.Variant = FileGlobals.DUT.Variant"
 
 [SF.Seq[1].Main[27].TS]
 Id = "ID#:5wbhGblt7hG3b9Qli0T1uC"
-PostExpr = "Locals.SerialNumber = Locals.TestSocketName"
+PostExpr = "Locals.SerialNumber = \"EMPTY_SN\""
 
 [SF.Seq[1].Main[27]]
 %COMMENT = "Before EOLA station we are still unable to get Serial Number for the DUT "
