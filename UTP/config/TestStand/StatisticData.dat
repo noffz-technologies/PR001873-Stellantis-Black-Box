@@ -11,11 +11,5 @@ CharEncoding = "SBCS"
 
 [StatisticData]
 PassedCount = 0
-FailedCount = 3
-%HI: StatusHistory = [2]
-
-[StatisticData.StatusHistory]
-%[0] = "Failed"
-%[1] = "Failed"
-%[2] = "Failed"
+FailedCount = 0
 
