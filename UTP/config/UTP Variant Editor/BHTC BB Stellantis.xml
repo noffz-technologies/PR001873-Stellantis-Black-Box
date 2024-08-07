@@ -4,15 +4,15 @@
     <Name>StellantisBB</Name>
     <VariantIdentifiers>
       <VariantName>
-        <Name>017163-00-AV</Name>
+        <Name>017163-00-BA</Name>
         <Description />
       </VariantName>
       <VariantName>
-        <Name>017163-20-AU</Name>
+        <Name>017163-20-AZ</Name>
         <Description />
       </VariantName>
       <VariantName>
-        <Name>017163-40-AF</Name>
+        <Name>017163-40-AW</Name>
         <Description />
       </VariantName>
       <VariantName>
@@ -24,7 +24,7 @@
         <Description />
       </VariantName>
       <VariantName>
-        <Name>017375-00-AE</Name>
+        <Name>017375-00-BB</Name>
         <Description />
       </VariantName>
     </VariantIdentifiers>
@@ -40,19 +40,19 @@
             <SequenceItems />
           </VariantItem>
           <VariantItem>
-            <Name>017163-00-AV</Name>
+            <Name>017163-00-BA</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-20-AU</Name>
+            <Name>017163-20-AZ</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-40-AF</Name>
+            <Name>017163-40-AW</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -70,7 +70,7 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017375-00-AE</Name>
+            <Name>017375-00-BB</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -88,19 +88,19 @@
             <SequenceItems />
           </VariantItem>
           <VariantItem>
-            <Name>017163-00-AV</Name>
+            <Name>017163-00-BA</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-20-AU</Name>
+            <Name>017163-20-AZ</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-40-AF</Name>
+            <Name>017163-40-AW</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -118,7 +118,7 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017375-00-AE</Name>
+            <Name>017375-00-BB</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -136,19 +136,19 @@
             <SequenceItems />
           </VariantItem>
           <VariantItem>
-            <Name>017163-00-AV</Name>
+            <Name>017163-00-BA</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-20-AU</Name>
+            <Name>017163-20-AZ</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-40-AF</Name>
+            <Name>017163-40-AW</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -166,7 +166,7 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017375-00-AE</Name>
+            <Name>017375-00-BB</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -2799,38 +2799,26 @@
                         </LimitValueItemContainer>
                       </StepItem>
                       <StepItem>
-                        <Name>0221.010.01 Check ICT test flag and others (n.i.O. High Byte)</Name>
-                        <UniqueId>ID#:Qs3GuXuT7hG3oNQli0T1uC</UniqueId>
-                        <StepType>NumericLimitTest</StepType>
+                        <Name>Get ICT flag from nio Byte</Name>
+                        <UniqueId>ID#:mI65Gq9U7xGdNDxSoad3JD</UniqueId>
+                        <StepType>Action</StepType>
                         <StepItemGroup>Main</StepItemGroup>
                         <Index>3</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
-                          <LimitValueItems>
-                            <LimitValueItem>
-                              <Name>Low</Name>
-                              <ValueType>Numeric</ValueType>
-                              <Value>0</Value>
-                            </LimitValueItem>
-                            <LimitValueItem>
-                              <Name>High</Name>
-                              <ValueType>Numeric</ValueType>
-                              <Value>0</Value>
-                            </LimitValueItem>
-                            <LimitValueItem>
-                              <Name>Comparison Type</Name>
-                              <Value>EQ</Value>
-                            </LimitValueItem>
-                            <LimitValueItem>
-                              <Name>Units</Name>
-                              <Value>Byte Value</Value>
-                            </LimitValueItem>
-                            <LimitValueItem>
-                              <Name>Numeric Format</Name>
-                              <Value />
-                            </LimitValueItem>
-                          </LimitValueItems>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
+                        <Name>0221.010.01 Check ICT test flag and others (n.i.O. High Byte)</Name>
+                        <UniqueId>ID#:Qs3GuXuT7hG3oNQli0T1uC</UniqueId>
+                        <StepType>PassFailTest</StepType>
+                        <StepItemGroup>Main</StepItemGroup>
+                        <Index>4</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <LimitValueItems />
                         </LimitValueItemContainer>
                       </StepItem>
                       <StepItem>
@@ -2838,7 +2826,7 @@
                         <UniqueId>ID#:3lnX7HqT7hG3oNQli0T1uC</UniqueId>
                         <StepType>Label</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>4</Index>
+                        <Index>5</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -2848,41 +2836,6 @@
                       <StepItem>
                         <Name>0221.020.00 Check ICT test flag and others (i.O. Low Byte)</Name>
                         <UniqueId>ID#:nriCMHuT7hG3oNQli0T1uC</UniqueId>
-                        <StepType>NumericLimitTest</StepType>
-                        <StepItemGroup>Main</StepItemGroup>
-                        <Index>5</Index>
-                        <RunMode>Normal</RunMode>
-                        <LimitValueItemContainer>
-                          <Name>Limits</Name>
-                          <LimitValueItems>
-                            <LimitValueItem>
-                              <Name>Low</Name>
-                              <ValueType>Numeric</ValueType>
-                              <Value>0</Value>
-                            </LimitValueItem>
-                            <LimitValueItem>
-                              <Name>High</Name>
-                              <ValueType>Numeric</ValueType>
-                              <Value>0</Value>
-                            </LimitValueItem>
-                            <LimitValueItem>
-                              <Name>Comparison Type</Name>
-                              <Value>EQ</Value>
-                            </LimitValueItem>
-                            <LimitValueItem>
-                              <Name>Units</Name>
-                              <Value>Byte Value</Value>
-                            </LimitValueItem>
-                            <LimitValueItem>
-                              <Name>Numeric Format</Name>
-                              <Value />
-                            </LimitValueItem>
-                          </LimitValueItems>
-                        </LimitValueItemContainer>
-                      </StepItem>
-                      <StepItem>
-                        <Name>0221.020.01 Check ICT test flag and others (i.O. High Byte)</Name>
-                        <UniqueId>ID#:eIbO5HuT7hG3oNQli0T1uC</UniqueId>
                         <StepType>NumericLimitTest</StepType>
                         <StepItemGroup>Main</StepItemGroup>
                         <Index>6</Index>
@@ -2916,9 +2869,9 @@
                         </LimitValueItemContainer>
                       </StepItem>
                       <StepItem>
-                        <Name />
-                        <UniqueId>ID#:31nX7HqT7hG3oNQli0T1uC</UniqueId>
-                        <StepType>Label</StepType>
+                        <Name>Get ICT flag from io Byte</Name>
+                        <UniqueId>ID#:mY65Gq9U7xGdNDxSoad3JD</UniqueId>
+                        <StepType>Action</StepType>
                         <StepItemGroup>Main</StepItemGroup>
                         <Index>7</Index>
                         <RunMode>Normal</RunMode>
@@ -2928,43 +2881,19 @@
                         </LimitValueItemContainer>
                       </StepItem>
                       <StepItem>
-                        <Name>0221.030.00 Check PCB variant</Name>
-                        <UniqueId>ID#:n7iCMHuT7hG3oNQli0T1uC</UniqueId>
-                        <StepType>NumericLimitTest</StepType>
+                        <Name>0221.020.01 Check ICT test flag and others (i.O. High Byte)</Name>
+                        <UniqueId>ID#:eIbO5HuT7hG3oNQli0T1uC</UniqueId>
+                        <StepType>PassFailTest</StepType>
                         <StepItemGroup>Main</StepItemGroup>
                         <Index>8</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
-                          <Name>Limits</Name>
-                          <LimitValueItems>
-                            <LimitValueItem>
-                              <Name>Low</Name>
-                              <ValueType>Numeric</ValueType>
-                              <Value>0</Value>
-                            </LimitValueItem>
-                            <LimitValueItem>
-                              <Name>High</Name>
-                              <ValueType>Numeric</ValueType>
-                              <Value>0</Value>
-                            </LimitValueItem>
-                            <LimitValueItem>
-                              <Name>Comparison Type</Name>
-                              <Value>EQ</Value>
-                            </LimitValueItem>
-                            <LimitValueItem>
-                              <Name>Units</Name>
-                              <Value>Byte Value</Value>
-                            </LimitValueItem>
-                            <LimitValueItem>
-                              <Name>Numeric Format</Name>
-                              <Value />
-                            </LimitValueItem>
-                          </LimitValueItems>
+                          <LimitValueItems />
                         </LimitValueItemContainer>
                       </StepItem>
                       <StepItem>
                         <Name />
-                        <UniqueId>ID#:4FnX7HqT7hG3oNQli0T1uC</UniqueId>
+                        <UniqueId>ID#:31nX7HqT7hG3oNQli0T1uC</UniqueId>
                         <StepType>Label</StepType>
                         <StepItemGroup>Main</StepItemGroup>
                         <Index>9</Index>
@@ -2975,8 +2904,8 @@
                         </LimitValueItemContainer>
                       </StepItem>
                       <StepItem>
-                        <Name>0221.040.00 Check Layout version</Name>
-                        <UniqueId>ID#:oLiCMHuT7hG3oNQli0T1uC</UniqueId>
+                        <Name>0221.030.00 Check PCB variant</Name>
+                        <UniqueId>ID#:n7iCMHuT7hG3oNQli0T1uC</UniqueId>
                         <StepType>NumericLimitTest</StepType>
                         <StepItemGroup>Main</StepItemGroup>
                         <Index>10</Index>
@@ -3011,7 +2940,7 @@
                       </StepItem>
                       <StepItem>
                         <Name />
-                        <UniqueId>ID#:4VnX7HqT7hG3oNQli0T1uC</UniqueId>
+                        <UniqueId>ID#:4FnX7HqT7hG3oNQli0T1uC</UniqueId>
                         <StepType>Label</StepType>
                         <StepItemGroup>Main</StepItemGroup>
                         <Index>11</Index>
@@ -3022,8 +2951,8 @@
                         </LimitValueItemContainer>
                       </StepItem>
                       <StepItem>
-                        <Name>0221.050.00 Check Mounting version</Name>
-                        <UniqueId>ID#:obiCMHuT7hG3oNQli0T1uC</UniqueId>
+                        <Name>0221.040.00 Check Layout version</Name>
+                        <UniqueId>ID#:oLiCMHuT7hG3oNQli0T1uC</UniqueId>
                         <StepType>NumericLimitTest</StepType>
                         <StepItemGroup>Main</StepItemGroup>
                         <Index>12</Index>
@@ -3058,10 +2987,57 @@
                       </StepItem>
                       <StepItem>
                         <Name />
-                        <UniqueId>ID#:4lnX7HqT7hG3oNQli0T1uC</UniqueId>
+                        <UniqueId>ID#:4VnX7HqT7hG3oNQli0T1uC</UniqueId>
                         <StepType>Label</StepType>
                         <StepItemGroup>Main</StepItemGroup>
                         <Index>13</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
+                        <Name>0221.050.00 Check Mounting version</Name>
+                        <UniqueId>ID#:obiCMHuT7hG3oNQli0T1uC</UniqueId>
+                        <StepType>NumericLimitTest</StepType>
+                        <StepItemGroup>Main</StepItemGroup>
+                        <Index>14</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems>
+                            <LimitValueItem>
+                              <Name>Low</Name>
+                              <ValueType>Numeric</ValueType>
+                              <Value>0</Value>
+                            </LimitValueItem>
+                            <LimitValueItem>
+                              <Name>High</Name>
+                              <ValueType>Numeric</ValueType>
+                              <Value>0</Value>
+                            </LimitValueItem>
+                            <LimitValueItem>
+                              <Name>Comparison Type</Name>
+                              <Value>EQ</Value>
+                            </LimitValueItem>
+                            <LimitValueItem>
+                              <Name>Units</Name>
+                              <Value>Byte Value</Value>
+                            </LimitValueItem>
+                            <LimitValueItem>
+                              <Name>Numeric Format</Name>
+                              <Value />
+                            </LimitValueItem>
+                          </LimitValueItems>
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
+                        <Name />
+                        <UniqueId>ID#:4lnX7HqT7hG3oNQli0T1uC</UniqueId>
+                        <StepType>Label</StepType>
+                        <StepItemGroup>Main</StepItemGroup>
+                        <Index>15</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -3073,7 +3049,7 @@
                         <UniqueId>ID#:DxIHudWY7hG3pdQli0T1uC</UniqueId>
                         <StepType>PassFailTest</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>14</Index>
+                        <Index>16</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <LimitValueItems />
@@ -3084,7 +3060,7 @@
                         <UniqueId>ID#:5FnX7HqT7hG3oNQli0T1uC</UniqueId>
                         <StepType>Label</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>15</Index>
+                        <Index>17</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -3096,7 +3072,7 @@
                         <UniqueId>ID#:8IhEV3uT7hG3oNQli0T1uC</UniqueId>
                         <StepType>NumericLimitTest</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>16</Index>
+                        <Index>18</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -3131,7 +3107,7 @@
                         <UniqueId>ID#:9NQX0HyT7hG3oNQli0T1uC</UniqueId>
                         <StepType>NumericLimitTest</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>17</Index>
+                        <Index>19</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -3166,7 +3142,7 @@
                         <UniqueId>ID#:5VnX7HqT7hG3oNQli0T1uC</UniqueId>
                         <StepType>Label</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>18</Index>
+                        <Index>20</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -3178,7 +3154,7 @@
                         <UniqueId>ID#:TVWHECbH7hG32NQli0T1uC</UniqueId>
                         <StepType>Statement</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>19</Index>
+                        <Index>21</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -7615,19 +7591,19 @@
             </SequenceItems>
           </VariantItem>
           <VariantItem>
-            <Name>017163-00-AV</Name>
+            <Name>017163-00-BA</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-20-AU</Name>
+            <Name>017163-20-AZ</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-40-AF</Name>
+            <Name>017163-40-AW</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -7645,7 +7621,7 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017375-00-AE</Name>
+            <Name>017375-00-BB</Name>
             <FileGlobalValueItems />
             <SequenceItems>
               <SequenceItem>
@@ -13196,7 +13172,7 @@
                             <LimitValueItem>
                               <Name>High</Name>
                               <ValueType>Numeric</ValueType>
-                              <Value>30</Value>
+                              <Value>40</Value>
                             </LimitValueItem>
                             <LimitValueItem>
                               <Name>Comparison Type</Name>
@@ -13582,11 +13558,35 @@
                         </LimitValueItemContainer>
                       </StepItem>
                       <StepItem>
+                        <Name>Add T number to AttributeSet</Name>
+                        <UniqueId>ID#:sNkpOZFC7xGdKzxSoad3JD</UniqueId>
+                        <StepType>Statement</StepType>
+                        <StepItemGroup>Setup</StepItemGroup>
+                        <Index>13</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
+                        <Name>Add AttributeSet to DUT AtributeSet</Name>
+                        <UniqueId>ID#:nC09UZFC7xGdKzxSoad3JD</UniqueId>
+                        <StepType>Statement</StepType>
+                        <StepItemGroup>Setup</StepItemGroup>
+                        <Index>14</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
                         <Name>Update Current DUT info</Name>
                         <UniqueId>ID#:Ye/qi0UT7xGdITAvHim4wD</UniqueId>
                         <StepType>SequenceCall</StepType>
                         <StepItemGroup>Setup</StepItemGroup>
-                        <Index>13</Index>
+                        <Index>15</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -13598,7 +13598,7 @@
                         <UniqueId>ID#:tceI+F8R7xGdGjxSoad3JD</UniqueId>
                         <StepType>Action</StepType>
                         <StepItemGroup>Setup</StepItemGroup>
-                        <Index>14</Index>
+                        <Index>16</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -13610,7 +13610,7 @@
                         <UniqueId>ID#:b6slkj7A7hG30dQli0T1uC</UniqueId>
                         <StepType>Action</StepType>
                         <StepItemGroup>Setup</StepItemGroup>
-                        <Index>15</Index>
+                        <Index>17</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -13622,7 +13622,7 @@
                         <UniqueId>ID#:/PJOTkjA7hG30dQli0T1uC</UniqueId>
                         <StepType>Label</StepType>
                         <StepItemGroup>Setup</StepItemGroup>
-                        <Index>16</Index>
+                        <Index>18</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -13634,7 +13634,7 @@
                         <UniqueId>ID#:/fJOTkjA7hG30dQli0T1uC</UniqueId>
                         <StepType>Action</StepType>
                         <StepItemGroup>Setup</StepItemGroup>
-                        <Index>17</Index>
+                        <Index>19</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -13646,7 +13646,7 @@
                         <UniqueId>ID#:gK3USO3A7hG30tQli0T1uC</UniqueId>
                         <StepType>Label</StepType>
                         <StepItemGroup>Setup</StepItemGroup>
-                        <Index>18</Index>
+                        <Index>20</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -13658,7 +13658,7 @@
                         <UniqueId>ID#:roW+o4Tc7hGcyTAvHim4wD</UniqueId>
                         <StepType>Action</StepType>
                         <StepItemGroup>Setup</StepItemGroup>
-                        <Index>19</Index>
+                        <Index>21</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -13670,7 +13670,7 @@
                         <UniqueId>ID#:r4W+o4Tc7hGcyTAvHim4wD</UniqueId>
                         <StepType>Label</StepType>
                         <StepItemGroup>Setup</StepItemGroup>
-                        <Index>20</Index>
+                        <Index>22</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -13682,7 +13682,7 @@
                         <UniqueId>ID#:gq3USO3A7hG30tQli0T1uC</UniqueId>
                         <StepType>Action</StepType>
                         <StepItemGroup>Setup</StepItemGroup>
-                        <Index>21</Index>
+                        <Index>23</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -13743,7 +13743,7 @@
                         </LimitValueItemContainer>
                       </StepItem>
                       <StepItem>
-                        <Name>Wait 20ms</Name>
+                        <Name>Wait 30ms</Name>
                         <UniqueId>ID#:rmJH+9MS7xGdHjAvHim4wD</UniqueId>
                         <StepType>NI_Wait</StepType>
                         <StepItemGroup>Main</StepItemGroup>
@@ -13863,7 +13863,7 @@
                         </LimitValueItemContainer>
                       </StepItem>
                       <StepItem>
-                        <Name>Wait 20ms</Name>
+                        <Name>Wait 30ms</Name>
                         <UniqueId>ID#:2isiBtQS7xGdHjAvHim4wD</UniqueId>
                         <StepType>NI_Wait</StepType>
                         <StepItemGroup>Main</StepItemGroup>
@@ -14663,7 +14663,7 @@
             </SequenceItems>
           </VariantItem>
           <VariantItem>
-            <Name>017163-00-AV</Name>
+            <Name>017163-00-BA</Name>
             <FileGlobalValueItems />
             <SequenceItems>
               <SequenceItem>
@@ -14712,7 +14712,7 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-20-AU</Name>
+            <Name>017163-20-AZ</Name>
             <FileGlobalValueItems />
             <SequenceItems>
               <SequenceItem>
@@ -14761,7 +14761,7 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-40-AF</Name>
+            <Name>017163-40-AW</Name>
             <FileGlobalValueItems />
             <SequenceItems>
               <SequenceItem>
@@ -14896,7 +14896,7 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017375-00-AE</Name>
+            <Name>017375-00-BB</Name>
             <FileGlobalValueItems />
             <SequenceItems>
               <SequenceItem>
@@ -15063,19 +15063,19 @@
             <SequenceItems />
           </VariantItem>
           <VariantItem>
-            <Name>017163-00-AV</Name>
+            <Name>017163-00-BA</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-20-AU</Name>
+            <Name>017163-20-AZ</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-40-AF</Name>
+            <Name>017163-40-AW</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -15093,7 +15093,7 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017375-00-AE</Name>
+            <Name>017375-00-BB</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -15111,19 +15111,19 @@
             <SequenceItems />
           </VariantItem>
           <VariantItem>
-            <Name>017163-00-AV</Name>
+            <Name>017163-00-BA</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-20-AU</Name>
+            <Name>017163-20-AZ</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-40-AF</Name>
+            <Name>017163-40-AW</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -15141,7 +15141,7 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017375-00-AE</Name>
+            <Name>017375-00-BB</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -15159,19 +15159,19 @@
             <SequenceItems />
           </VariantItem>
           <VariantItem>
-            <Name>017163-00-AV</Name>
+            <Name>017163-00-BA</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-20-AU</Name>
+            <Name>017163-20-AZ</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-40-AF</Name>
+            <Name>017163-40-AW</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -15189,7 +15189,7 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017375-00-AE</Name>
+            <Name>017375-00-BB</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -15207,19 +15207,19 @@
             <SequenceItems />
           </VariantItem>
           <VariantItem>
-            <Name>017163-00-AV</Name>
+            <Name>017163-00-BA</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-20-AU</Name>
+            <Name>017163-20-AZ</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-40-AF</Name>
+            <Name>017163-40-AW</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -15237,7 +15237,7 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017375-00-AE</Name>
+            <Name>017375-00-BB</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -15303,19 +15303,19 @@
             </SequenceItems>
           </VariantItem>
           <VariantItem>
-            <Name>017163-00-AV</Name>
+            <Name>017163-00-BA</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-20-AU</Name>
+            <Name>017163-20-AZ</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-40-AF</Name>
+            <Name>017163-40-AW</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -15333,7 +15333,7 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017375-00-AE</Name>
+            <Name>017375-00-BB</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -18135,6 +18135,42 @@
                         <StepType>Action</StepType>
                         <StepItemGroup>Setup</StepItemGroup>
                         <Index>4</Index>
+                        <RunMode>Skip</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
+                        <Name>Get Traceability Number from DUT AtributeSet</Name>
+                        <UniqueId>ID#:ailbPZJC7xGdKzxSoad3JD</UniqueId>
+                        <StepType>Statement</StepType>
+                        <StepItemGroup>Setup</StepItemGroup>
+                        <Index>5</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
+                        <Name>Save the external Barcode content to the DUT AtributeSet</Name>
+                        <UniqueId>ID#:aylbPZJC7xGdKzxSoad3JD</UniqueId>
+                        <StepType>Statement</StepType>
+                        <StepItemGroup>Setup</StepItemGroup>
+                        <Index>6</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
+                        <Name>Update Current DUT info</Name>
+                        <UniqueId>ID#:Jy4Tf5JC7xGdKzxSoad3JD</UniqueId>
+                        <StepType>SequenceCall</StepType>
+                        <StepItemGroup>Setup</StepItemGroup>
+                        <Index>7</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -18146,7 +18182,7 @@
                         <UniqueId>ID#:oKW+Suq57hG3ydQli0T1uC</UniqueId>
                         <StepType>Action</StepType>
                         <StepItemGroup>Setup</StepItemGroup>
-                        <Index>5</Index>
+                        <Index>8</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -18158,7 +18194,7 @@
                         <UniqueId>ID#:SyDvMfC57hG3ydQli0T1uC</UniqueId>
                         <StepType>Action</StepType>
                         <StepItemGroup>Setup</StepItemGroup>
-                        <Index>6</Index>
+                        <Index>9</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -18170,7 +18206,7 @@
                         <UniqueId>ID#:lvkE7RHX7hGcxSiHuqTN1A</UniqueId>
                         <StepType>Action</StepType>
                         <StepItemGroup>Setup</StepItemGroup>
-                        <Index>7</Index>
+                        <Index>10</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -18182,7 +18218,7 @@
                         <UniqueId>ID#:3Fehhuq57hG3ydQli0T1uC</UniqueId>
                         <StepType>Action</StepType>
                         <StepItemGroup>Setup</StepItemGroup>
-                        <Index>8</Index>
+                        <Index>11</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -18909,19 +18945,19 @@
             </SequenceItems>
           </VariantItem>
           <VariantItem>
-            <Name>017163-00-AV</Name>
+            <Name>017163-00-BA</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-20-AU</Name>
+            <Name>017163-20-AZ</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-40-AF</Name>
+            <Name>017163-40-AW</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -18939,7 +18975,7 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017375-00-AE</Name>
+            <Name>017375-00-BB</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -19554,19 +19590,19 @@
             </SequenceItems>
           </VariantItem>
           <VariantItem>
-            <Name>017163-00-AV</Name>
+            <Name>017163-00-BA</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-20-AU</Name>
+            <Name>017163-20-AZ</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-40-AF</Name>
+            <Name>017163-40-AW</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -19584,7 +19620,7 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017375-00-AE</Name>
+            <Name>017375-00-BB</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -21346,19 +21382,19 @@
             </SequenceItems>
           </VariantItem>
           <VariantItem>
-            <Name>017163-00-AV</Name>
+            <Name>017163-00-BA</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-20-AU</Name>
+            <Name>017163-20-AZ</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-40-AF</Name>
+            <Name>017163-40-AW</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -21376,7 +21412,7 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017375-00-AE</Name>
+            <Name>017375-00-BB</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -21396,6 +21432,6 @@
   </AppInfo>
   <AppInfo>
     <Version>9.2.0.0</Version>
-    <LastModification>2024-06-11T06:48:49.9606325-06:00</LastModification>
+    <LastModification>2024-08-07T05:28:07.8713132-06:00</LastModification>
   </AppInfo>
 </ProductConfiguration>

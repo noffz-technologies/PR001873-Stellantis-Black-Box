@@ -4,7 +4,7 @@ PersistedBreakpoint = Obj
 PersistedWatchpointArray = Objs
 
 [PersistedBreakpointArray]
-%HI = [16]
+%HI = [17]
 
 [DEF, PersistedBreakpointArray]
 %[0] = "TYPE, PersistedBreakpoint"
@@ -24,6 +24,7 @@ PersistedWatchpointArray = Objs
 %[14] = "TYPE, PersistedBreakpoint"
 %[15] = "TYPE, PersistedBreakpoint"
 %[16] = "TYPE, PersistedBreakpoint"
+%[17] = "TYPE, PersistedBreakpoint"
 %NAME = ""
 
 [PersistedBreakpointArray[0]]
@@ -82,56 +83,63 @@ StepId = "ID#:3d01aR/H7hG32NQli0T1uC"
 
 [PersistedBreakpointArray[8]]
 Path = "C:\\UTP\\source\\ProductSequences\\EOLA_StellantisBB.seq"
+SequenceName = "14.6.2.2.1 Check of ICT data"
+Group = 0
+StepName = "Get path to HMF"
+StepId = "ID#:wCPDGwXB7hG30tQli0T1uC"
+
+[PersistedBreakpointArray[9]]
+Path = "C:\\UTP\\source\\ProductSequences\\EOLA_StellantisBB.seq"
 SequenceName = "14.6.6.2.1 Check of CRC32 checksum"
 StepIndex = 1
 StepId = "ID#:6qSo/Yjz7hGc8CqHuqTN1A"
 
-[PersistedBreakpointArray[9]]
+[PersistedBreakpointArray[10]]
 Path = "C:\\UTP\\source\\ProductSequences\\EOLA_StellantisBB.seq"
 Group = 0
 StepName = "Send the signal that Parallel sequence needs to start"
 StepId = "ID#:djjWdruz7hG3wNQli0T1uC"
 
-[PersistedBreakpointArray[10]]
+[PersistedBreakpointArray[11]]
 Path = "C:\\UTP\\source\\ProductSequences\\EOLA_StellantisBB.seq"
 Group = 2
 StepName = "Check if Sequence was terminated"
 StepId = "ID#:rT4tqg7B7hG30tQli0T1uC"
 
-[PersistedBreakpointArray[11]]
+[PersistedBreakpointArray[12]]
 Path = "C:\\UTP\\source\\ProductSequences\\EOLB_StellantisBB.seq"
 SequenceName = "14.6.13.2.1 Set \"NVM\" Values"
 Group = 0
 StepIndex = -1
 
-[PersistedBreakpointArray[12]]
+[PersistedBreakpointArray[13]]
 Path = "C:\\UTP\\source\\ProductSequences\\EOLB_StellantisBB.seq"
 SequenceName = "14.6.13.2.1 Set \"NVM\" Values"
 Group = 0
 StepName = "Set parameter GoToCleanup to True"
 StepId = "ID#:InAxtzDH7hG32NQli0T1uC"
 
-[PersistedBreakpointArray[13]]
+[PersistedBreakpointArray[14]]
 Path = "C:\\UTP\\source\\ProductSequences\\EOLB_StellantisBB.seq"
 Group = 0
 StepName = "Send the signal that Parallel sequence needs to start"
 StepId = "ID#:ah2ln7uz7hG3wNQli0T1uC"
 
-[PersistedBreakpointArray[14]]
+[PersistedBreakpointArray[15]]
 Path = "C:\\UTP\\source\\ProductSequences\\LABELING_StellantisBB.seq"
 SequenceName = "PRINT LABEL"
 Group = 0
 StepName = "Get Current DUT on Test Socket"
 StepId = "ID#:X/IaZ6nb7hGcyDAvHim4wD"
 
-[PersistedBreakpointArray[15]]
+[PersistedBreakpointArray[16]]
 Path = "C:\\UTP\\source\\ProductSequences\\LABELING_StellantisBB.seq"
 SequenceName = "PRINT LABEL"
 StepName = "Send command to printer"
 StepIndex = 1
 StepId = "ID#:Pzm1e8WO7hG3m9Qli0T1uC"
 
-[PersistedBreakpointArray[16]]
+[PersistedBreakpointArray[17]]
 Path = "D:\\MES\\UTPTCmes.seq"
 Group = 0
 StepName = "UTPTCmes - Initialize"

@@ -8,5 +8,6 @@
 
 </Property>
 	<Item Name="Convert response payload to ASCII string.vi" Type="VI" URL="../Convert response payload to ASCII string.vi"/>
+	<Item Name="Get ICT flag from i.O or n.i.O byte.vi" Type="VI" URL="../Get ICT flag from i.O or n.i.O byte.vi"/>
 	<Item Name="Get SW version limit.vi" Type="VI" URL="../Get SW version limit.vi"/>
 </Library>
