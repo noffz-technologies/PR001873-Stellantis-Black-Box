@@ -7973,36 +7973,6 @@
                   </GroupItem>
                 </GroupItems>
               </SequenceItem>
-              <SequenceItem>
-                <Name>MainSequence</Name>
-                <GroupItems>
-                  <GroupItem>
-                    <Name>Setup</Name>
-                    <StepItems />
-                  </GroupItem>
-                  <GroupItem>
-                    <Name>Main</Name>
-                    <StepItems>
-                      <StepItem>
-                        <Name>14.6.2 Check of ECU data</Name>
-                        <UniqueId>ID#:s01Z8ByN7hG3mdQli0T1uC</UniqueId>
-                        <StepType>SequenceCall</StepType>
-                        <StepItemGroup>Main</StepItemGroup>
-                        <Index>2</Index>
-                        <RunMode>Skip</RunMode>
-                        <LimitValueItemContainer>
-                          <Name>Limits</Name>
-                          <LimitValueItems />
-                        </LimitValueItemContainer>
-                      </StepItem>
-                    </StepItems>
-                  </GroupItem>
-                  <GroupItem>
-                    <Name>Cleanup</Name>
-                    <StepItems />
-                  </GroupItem>
-                </GroupItems>
-              </SequenceItem>
             </SequenceItems>
             <Description />
           </VariantItem>
@@ -21432,6 +21402,6 @@
   </AppInfo>
   <AppInfo>
     <Version>9.2.0.0</Version>
-    <LastModification>2024-08-07T05:28:07.8713132-06:00</LastModification>
+    <LastModification>2024-08-08T00:53:32.1275483-06:00</LastModification>
   </AppInfo>
 </ProductConfiguration>
