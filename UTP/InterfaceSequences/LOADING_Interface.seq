@@ -15536,7 +15536,7 @@ ItemExpr = "Left(Locals.Loading_SelectedVariant,9)"
 Id = "ID#:V6FsUBls7hG3bNQli0T1uC"
 
 [SF.Seq[4].Main[59]]
-ItemExpr = "{\"017163-00\", \"017163-20\", \"017163-40\", \"017163-60\", \"017163-80\"}"
+ItemExpr = "{\"017163-00\", \"017163-01\", \"017163-20\", \"017163-21\", \"017163-40\", \"017163-60\", \"017163-80\"}"
 
 [DEF, SF.Seq[4].Main[59]]
 %NAME = "Case"
@@ -23078,7 +23078,7 @@ ItemExpr = "Left(Locals.Loading_SelectedVariant,9)"
 Id = "ID#:Kdoufm7n7hGc2yiHuqTN1A"
 
 [SF.Seq[5].Main[59]]
-ItemExpr = "{\"017163-00\", \"017163-20\", \"017163-40\", \"017163-60\", \"017163-80\"}"
+ItemExpr = "{\"017163-00\", \"017163-01\", \"017163-20\", \"017163-21\", \"017163-40\", \"017163-60\", \"017163-80\"}"
 
 [DEF, SF.Seq[5].Main[59]]
 %NAME = "Case"

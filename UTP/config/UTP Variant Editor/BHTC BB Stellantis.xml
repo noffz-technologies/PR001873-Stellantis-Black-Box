@@ -9646,8 +9646,8 @@
                     <Name>Main</Name>
                     <StepItems>
                       <StepItem>
-                        <Name>0621.030.00 Set dutycycle to 100%</Name>
-                        <UniqueId>ID#:nVMaYyiU7hG3odQli0T1uC</UniqueId>
+                        <Name>0621.080.00 Set dutycycle to 100%</Name>
+                        <UniqueId>ID#:2pqyZgF17xGdODAvHim4wD</UniqueId>
                         <StepType>PassFailTest</StepType>
                         <StepItemGroup>Main</StepItemGroup>
                         <Index>0</Index>
@@ -9670,11 +9670,23 @@
                         </LimitValueItemContainer>
                       </StepItem>
                       <StepItem>
+                        <Name>Wait 0.5s</Name>
+                        <UniqueId>ID#:nTZ8iAF17xGdODAvHim4wD</UniqueId>
+                        <StepType>NI_Wait</StepType>
+                        <StepItemGroup>Main</StepItemGroup>
+                        <Index>2</Index>
+                        <RunMode>Normal</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                      <StepItem>
                         <Name>0621.040.00 Measure I1</Name>
                         <UniqueId>ID#:HN4cZHzn7hGc2yiHuqTN1A</UniqueId>
                         <StepType>NumericLimitTest</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>2</Index>
+                        <Index>3</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -9709,7 +9721,7 @@
                         <UniqueId>ID#:AJLT1nzn7hGc2yiHuqTN1A</UniqueId>
                         <StepType>Label</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>3</Index>
+                        <Index>4</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -9721,7 +9733,7 @@
                         <UniqueId>ID#:MlOGOSmU7hG3odQli0T1uC</UniqueId>
                         <StepType>NoffzUTP_IODMMChannelNumericRead</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>4</Index>
+                        <Index>5</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -9733,7 +9745,7 @@
                         <UniqueId>ID#:gu15nCmU7hG3odQli0T1uC</UniqueId>
                         <StepType>NumericLimitTest</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>5</Index>
+                        <Index>6</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -9768,7 +9780,7 @@
                         <UniqueId>ID#:4L+l4SWU7hG3odQli0T1uC</UniqueId>
                         <StepType>Label</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>6</Index>
+                        <Index>7</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -9780,7 +9792,7 @@
                         <UniqueId>ID#:WHim3imU7hG3odQli0T1uC</UniqueId>
                         <StepType>PassFailTest</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>7</Index>
+                        <Index>8</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -9792,7 +9804,7 @@
                         <UniqueId>ID#:WXim3imU7hG3odQli0T1uC</UniqueId>
                         <StepType>NumericLimitTest</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>8</Index>
+                        <Index>9</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -9827,7 +9839,7 @@
                         <UniqueId>ID#:4b+l4SWU7hG3odQli0T1uC</UniqueId>
                         <StepType>Label</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>9</Index>
+                        <Index>10</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -9839,7 +9851,7 @@
                         <UniqueId>ID#:VY8gjCqU7hG3odQli0T1uC</UniqueId>
                         <StepType>PassFailTest</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>10</Index>
+                        <Index>11</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -9851,7 +9863,7 @@
                         <UniqueId>ID#:Vo8gjCqU7hG3odQli0T1uC</UniqueId>
                         <StepType>NumericLimitTest</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>11</Index>
+                        <Index>12</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -9886,7 +9898,7 @@
                         <UniqueId>ID#:4r+l4SWU7hG3odQli0T1uC</UniqueId>
                         <StepType>Label</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>12</Index>
+                        <Index>13</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -9894,11 +9906,11 @@
                         </LimitValueItemContainer>
                       </StepItem>
                       <StepItem>
-                        <Name>0621.080.00 Set dutycycle to 0%</Name>
-                        <UniqueId>ID#:DRS5yyqU7hG3odQli0T1uC</UniqueId>
+                        <Name>0621.030.00 Set dutycycle to 0%</Name>
+                        <UniqueId>ID#:BLvIXgF17xGdODAvHim4wD</UniqueId>
                         <StepType>PassFailTest</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>13</Index>
+                        <Index>14</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -9910,7 +9922,7 @@
                         <UniqueId>ID#:47+l4SWU7hG3odQli0T1uC</UniqueId>
                         <StepType>Label</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>14</Index>
+                        <Index>15</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -9922,7 +9934,7 @@
                         <UniqueId>ID#:Geb7dl8U7xGdJDxSoad3JD</UniqueId>
                         <StepType>NI_Wait</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>15</Index>
+                        <Index>16</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -9934,7 +9946,7 @@
                         <UniqueId>ID#:G+b7dl8U7xGdJDxSoad3JD</UniqueId>
                         <StepType>Label</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>16</Index>
+                        <Index>17</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -9946,7 +9958,7 @@
                         <UniqueId>ID#:LZBJ3yqU7hG3odQli0T1uC</UniqueId>
                         <StepType>NoffzUTP_IODMMChannelNumericRead</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>17</Index>
+                        <Index>18</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -9958,7 +9970,7 @@
                         <UniqueId>ID#:LpBJ3yqU7hG3odQli0T1uC</UniqueId>
                         <StepType>NumericLimitTest</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>18</Index>
+                        <Index>19</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -9993,7 +10005,7 @@
                         <UniqueId>ID#:pgl8MizH7hG32NQli0T1uC</UniqueId>
                         <StepType>Label</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>19</Index>
+                        <Index>20</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -10005,7 +10017,7 @@
                         <UniqueId>ID#:pQl8MizH7hG32NQli0T1uC</UniqueId>
                         <StepType>Statement</StepType>
                         <StepItemGroup>Main</StepItemGroup>
-                        <Index>20</Index>
+                        <Index>21</Index>
                         <RunMode>Normal</RunMode>
                         <LimitValueItemContainer>
                           <Name>Limits</Name>
@@ -21402,6 +21414,6 @@
   </AppInfo>
   <AppInfo>
     <Version>9.2.0.0</Version>
-    <LastModification>2024-08-08T00:53:32.1275483-06:00</LastModification>
+    <LastModification>2024-10-30T03:11:06.766344-06:00</LastModification>
   </AppInfo>
 </ProductConfiguration>

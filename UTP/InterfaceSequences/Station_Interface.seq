@@ -16057,7 +16057,7 @@ ItemExpr = "Left(Parameters.ProductSelectionChangedInfo[0].Variant,9)"
 Id = "ID#:ufFYu73m7hGc2jAvHim4wD"
 
 [SF.Seq[14].Main[5]]
-ItemExpr = "{\"017163-00\", \"017163-20\", \"017163-40\", \"017163-60\", \"017163-80\"}"
+ItemExpr = "{\"017163-00\", \"017163-01\", \"017163-20\", \"017163-21\", \"017163-40\", \"017163-60\", \"017163-80\"}"
 %COMMENT = "STLA"
 
 [DEF, SF.Seq[14].Main[5]]
