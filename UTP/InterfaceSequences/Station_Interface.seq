@@ -15887,7 +15887,7 @@ ProductSelectionChangedInfo = Objs
 [SF.Seq[14]]
 %FLG: Parameters = 4456448
 %FLG: Locals = 4194304
-%HI: Main = [14]
+%HI: Main = [16]
 %FLG: Main = 4194304
 %FLG: Setup = 4194304
 %FLG: Cleanup = 4194304
@@ -15900,6 +15900,8 @@ FailureAction = 2
 
 [DEF, SF.Seq[14].Locals]
 ResultList = Objs
+STLA_array = Strs
+HDCC_array = Strs
 
 [DEF, SF.Seq[14].Locals.ResultList]
 %EPTYPE = TEResult
@@ -15914,27 +15916,31 @@ ResultList = Objs
 %[3] = Step
 %TYPE: %[3] = "Label"
 %[4] = Step
-%TYPE: %[4] = "NI_Flow_Select"
+%TYPE: %[4] = "Action"
 %[5] = Step
-%TYPE: %[5] = "NI_Flow_Case"
+%TYPE: %[5] = "Label"
 %[6] = Step
-%TYPE: %[6] = "NoffzUTP_TEF_UI_Station_Image_Show"
+%TYPE: %[6] = "NI_Flow_Select"
 %[7] = Step
-%TYPE: %[7] = "NI_Flow_End"
+%TYPE: %[7] = "NI_Flow_Case"
 %[8] = Step
-%TYPE: %[8] = "NI_Flow_Case"
+%TYPE: %[8] = "NoffzUTP_TEF_UI_Station_Image_Show"
 %[9] = Step
-%TYPE: %[9] = "NoffzUTP_TEF_UI_Station_Image_Show"
+%TYPE: %[9] = "NI_Flow_End"
 %[10] = Step
-%TYPE: %[10] = "NI_Flow_End"
+%TYPE: %[10] = "NI_Flow_Case"
 %[11] = Step
-%TYPE: %[11] = "NI_Flow_End"
+%TYPE: %[11] = "NoffzUTP_TEF_UI_Station_Image_Show"
 %[12] = Step
 %TYPE: %[12] = "NI_Flow_End"
 %[13] = Step
-%TYPE: %[13] = "Label"
+%TYPE: %[13] = "NI_Flow_End"
 %[14] = Step
-%TYPE: %[14] = "NI_Notification"
+%TYPE: %[14] = "NI_Flow_End"
+%[15] = Step
+%TYPE: %[15] = "Label"
+%[16] = Step
+%TYPE: %[16] = "NI_Notification"
 
 [SF.Seq[14].Main[0].TS]
 Id = "ID#:dQ9OP0lCg0u5tzDPTHi/AB"
@@ -16042,190 +16048,293 @@ StatusExpr = "\"\""
 
 [SF.Seq[14].Main]
 %FLG: %[3] = 67108864
-%FLG: %[13] = 67108864
+%FLG: %[5] = 67108864
+%FLG: %[15] = 67108864
 
 [SF.Seq[14].Main[4].TS]
-Id = "ID#:uPFYu73m7hGc2jAvHim4wD"
+Id = "ID#:CD2nYpOl7xGdPzxSoad3JD"
 
-[SF.Seq[14].Main[4]]
-ItemExpr = "Left(Parameters.ProductSelectionChangedInfo[0].Variant,9)"
+[DEF, SF.Seq[14].Main[4].TS]
+SData = "TYPE, FlexGStepAdditions"
+
+[SF.Seq[14].Main[4].TS.SData.ViCall]
+VIPath = "C:\\stellantis-black-box\\LabVIEW VIs\\0. STATION\\Get STLA and HDCC PN arrays.vi"
+Namespace = "0. STATION.lvlib"
+TDChecksum = 1708476389
+%HI: Parms = [2]
+
+[DEF, SF.Seq[14].Main[4].TS.SData.ViCall.Parms]
+%[0] = "TYPE, VIParameter"
+%[1] = "TYPE, VIParameter"
+%[2] = "TYPE, VIParameter"
+
+[SF.Seq[14].Main[4].TS.SData.ViCall.Parms[0]]
+Label = "STLA array"
+ArgVal = "Locals.STLA_array"
+Type = 5
+WireRequirement = 1
+ArrayType = 51
+DisplayType = "1D Array (ASCII String)"
+Direction = 1
+ConnectorNumber = 3
+
+[DEF, SF.Seq[14].Main[4].TS.SData.ViCall.Parms[0]]
+%NAME = "STLA array"
+
+[SF.Seq[14].Main[4].TS.SData.ViCall.Parms[1]]
+Label = "HDCC array"
+ArgVal = "Locals.HDCC_array"
+Type = 5
+WireRequirement = 1
+ArrayType = 51
+DisplayType = "1D Array (ASCII String)"
+Direction = 1
+ConnectorNumber = 1
+
+[DEF, SF.Seq[14].Main[4].TS.SData.ViCall.Parms[1]]
+%NAME = "HDCC array"
+
+[SF.Seq[14].Main[4].TS.SData.ViCall.Parms[2]]
+Label = "error out"
+ArgVal = "Step.Result.Error"
+Type = 3
+WireRequirement = 1
+DisplayType = "Container"
+%HI: ArrayClusterEls = [2]
+Direction = 1
+ConnectorNumber = 0
+LegacyClusterType = 2
+
+[DEF, SF.Seq[14].Main[4].TS.SData.ViCall.Parms[2].ArrayClusterEls]
+%[0] = "TYPE, VIParameterElement"
+%[1] = "TYPE, VIParameterElement"
+%[2] = "TYPE, VIParameterElement"
+
+[SF.Seq[14].Main[4].TS.SData.ViCall.Parms[2].ArrayClusterEls[0]]
+Label = "status"
+ArgVal = "Step.Result.Error.Occurred"
+Type = 2
+WireRequirement = 1
+DisplayType = "Boolean"
+
+[DEF, SF.Seq[14].Main[4].TS.SData.ViCall.Parms[2].ArrayClusterEls[0]]
+%NAME = "status"
+
+[SF.Seq[14].Main[4].TS.SData.ViCall.Parms[2].ArrayClusterEls[1]]
+Label = "code"
+ArgVal = "Step.Result.Error.Code"
+Type = 0
+WireRequirement = 1
+NumType = 4
+DisplayType = "Number (I32)"
+
+[DEF, SF.Seq[14].Main[4].TS.SData.ViCall.Parms[2].ArrayClusterEls[1]]
+%NAME = "code"
+
+[SF.Seq[14].Main[4].TS.SData.ViCall.Parms[2].ArrayClusterEls[2]]
+Label = "source"
+ArgVal = "Step.Result.Error.Msg"
+Type = 1
+WireRequirement = 1
+DisplayType = "ASCII String"
+
+[DEF, SF.Seq[14].Main[4].TS.SData.ViCall.Parms[2].ArrayClusterEls[2]]
+%NAME = "source"
+
+[DEF, SF.Seq[14].Main[4].TS.SData.ViCall.Parms[2]]
+%NAME = "error out"
 
 [DEF, SF.Seq[14].Main[4]]
-%NAME = "Select"
+%NAME = "Get STLA and HDCC PN arrays"
 
 [SF.Seq[14].Main[5].TS]
-Id = "ID#:ufFYu73m7hGc2jAvHim4wD"
-
-[SF.Seq[14].Main[5]]
-ItemExpr = "{\"017163-00\", \"017163-01\", \"017163-20\", \"017163-21\", \"017163-40\", \"017163-60\", \"017163-80\"}"
-%COMMENT = "STLA"
-
-[DEF, SF.Seq[14].Main[5]]
-%NAME = "Case"
+Id = "ID#:Q1vOeZOl7xGdPzxSoad3JD"
+Icon = "ni_blank.ico"
+StatusExpr = "\"\""
+%FLG: StatusExpr = 1
 
 [SF.Seq[14].Main[6].TS]
+Id = "ID#:uPFYu73m7hGc2jAvHim4wD"
+
+[SF.Seq[14].Main[6]]
+ItemExpr = "Left(Parameters.ProductSelectionChangedInfo[0].Variant,9)"
+
+[DEF, SF.Seq[14].Main[6]]
+%NAME = "Select"
+
+[SF.Seq[14].Main[7].TS]
+Id = "ID#:ufFYu73m7hGc2jAvHim4wD"
+
+[SF.Seq[14].Main[7]]
+ItemExpr = "Locals.STLA_array"
+%COMMENT = "STLA"
+
+[DEF, SF.Seq[14].Main[7]]
+%NAME = "Case"
+
+[SF.Seq[14].Main[8].TS]
 Id = "ID#:uvFYu73m7hGc2jAvHim4wD"
 
-[DEF, SF.Seq[14].Main[6].TS]
+[DEF, SF.Seq[14].Main[8].TS]
 SData = "TYPE, SeqCallStepAdditions"
 
-[SF.Seq[14].Main[6].TS.SData]
+[SF.Seq[14].Main[8].TS.SData]
 SFPath = "Noffz.UTP.TEF.API.seq"
 SeqName = "UI.Station.Image.Show"
 CustomThreadAffinity = "-1"
 Trace = "Off"
 
-[DEF, SF.Seq[14].Main[6].TS.SData]
+[DEF, SF.Seq[14].Main[8].TS.SData]
 ActualArgs = Arguments
 Prototype = Obj
 
-[DEF, SF.Seq[14].Main[6].TS.SData.ActualArgs]
+[DEF, SF.Seq[14].Main[8].TS.SData.ActualArgs]
 ImagePath = "TYPE, SequenceArgument"
 BackColor = "TYPE, SequenceArgument"
 Autosize = "TYPE, SequenceArgument"
 
-[SF.Seq[14].Main[6].TS.SData.ActualArgs.ImagePath]
+[SF.Seq[14].Main[8].TS.SData.ActualArgs.ImagePath]
 UseDef = False
 Expr = "@\"C:\\UTP\\misc\\Pictures\\STLA Picture.jpg\""
 ParamType = 2
 Flags = 0
 
-[SF.Seq[14].Main[6].TS.SData.ActualArgs.BackColor]
+[SF.Seq[14].Main[8].TS.SData.ActualArgs.BackColor]
 ParamType = 4
 ParamRepresentation = 1
 Flags = 0
 
-[SF.Seq[14].Main[6].TS.SData.ActualArgs.Autosize]
+[SF.Seq[14].Main[8].TS.SData.ActualArgs.Autosize]
 ParamType = 16
 Flags = 0
 
-[DEF, SF.Seq[14].Main[6].TS.SData.Prototype]
+[DEF, SF.Seq[14].Main[8].TS.SData.Prototype]
 ImagePath = Str
 BackColor = Num
 Autosize = Bool
 
-[SF.Seq[14].Main[6].TS.SData.Prototype]
+[SF.Seq[14].Main[8].TS.SData.Prototype]
 BackColor = Nan
 Autosize = True
 
-[SF.Seq[14].Main[6].TS.SData.Prototype.BackColor]
+[SF.Seq[14].Main[8].TS.SData.Prototype.BackColor]
 %NUMFMT = "%#x"
 
-[DEF, SF.Seq[14].Main[6]]
+[DEF, SF.Seq[14].Main[8]]
 %NAME = "UI.Station.Image.Show"
 
-[SF.Seq[14].Main[7].TS]
+[SF.Seq[14].Main[9].TS]
 Id = "ID#:u/FYu73m7hGc2jAvHim4wD"
 
-[DEF, SF.Seq[14].Main[7]]
+[DEF, SF.Seq[14].Main[9]]
 %NAME = "End"
 
-[SF.Seq[14].Main[8].TS]
+[SF.Seq[14].Main[10].TS]
 Id = "ID#:vPFYu73m7hGc2jAvHim4wD"
 
-[SF.Seq[14].Main[8]]
-ItemExpr = "\"017375-00\""
+[SF.Seq[14].Main[10]]
+ItemExpr = "Locals.HDCC_array"
 %COMMENT = "HDCC"
 
-[DEF, SF.Seq[14].Main[8]]
+[DEF, SF.Seq[14].Main[10]]
 %NAME = "Case"
 
-[SF.Seq[14].Main[9].TS]
+[SF.Seq[14].Main[11].TS]
 Id = "ID#:vfFYu73m7hGc2jAvHim4wD"
 
-[DEF, SF.Seq[14].Main[9].TS]
+[DEF, SF.Seq[14].Main[11].TS]
 SData = "TYPE, SeqCallStepAdditions"
 
-[SF.Seq[14].Main[9].TS.SData]
+[SF.Seq[14].Main[11].TS.SData]
 SFPath = "Noffz.UTP.TEF.API.seq"
 SeqName = "UI.Station.Image.Show"
 CustomThreadAffinity = "-1"
 Trace = "Off"
 
-[DEF, SF.Seq[14].Main[9].TS.SData]
+[DEF, SF.Seq[14].Main[11].TS.SData]
 ActualArgs = Arguments
 Prototype = Obj
 
-[DEF, SF.Seq[14].Main[9].TS.SData.ActualArgs]
+[DEF, SF.Seq[14].Main[11].TS.SData.ActualArgs]
 ImagePath = "TYPE, SequenceArgument"
 BackColor = "TYPE, SequenceArgument"
 Autosize = "TYPE, SequenceArgument"
 
-[SF.Seq[14].Main[9].TS.SData.ActualArgs.ImagePath]
+[SF.Seq[14].Main[11].TS.SData.ActualArgs.ImagePath]
 UseDef = False
 Expr = "@\"C:\\UTP\\misc\\Pictures\\HDCC Picture.jpg\""
 ParamType = 2
 Flags = 0
 
-[SF.Seq[14].Main[9].TS.SData.ActualArgs.BackColor]
+[SF.Seq[14].Main[11].TS.SData.ActualArgs.BackColor]
 ParamType = 4
 ParamRepresentation = 1
 Flags = 0
 
-[SF.Seq[14].Main[9].TS.SData.ActualArgs.Autosize]
+[SF.Seq[14].Main[11].TS.SData.ActualArgs.Autosize]
 ParamType = 16
 Flags = 0
 
-[DEF, SF.Seq[14].Main[9].TS.SData.Prototype]
+[DEF, SF.Seq[14].Main[11].TS.SData.Prototype]
 ImagePath = Str
 BackColor = Num
 Autosize = Bool
 
-[SF.Seq[14].Main[9].TS.SData.Prototype]
+[SF.Seq[14].Main[11].TS.SData.Prototype]
 BackColor = Nan
 Autosize = True
 
-[SF.Seq[14].Main[9].TS.SData.Prototype.BackColor]
+[SF.Seq[14].Main[11].TS.SData.Prototype.BackColor]
 %NUMFMT = "%#x"
 
-[DEF, SF.Seq[14].Main[9]]
+[DEF, SF.Seq[14].Main[11]]
 %NAME = "UI.Station.Image.Show"
 
-[SF.Seq[14].Main[10].TS]
-Id = "ID#:vvFYu73m7hGc2jAvHim4wD"
-
-[DEF, SF.Seq[14].Main[10]]
-%NAME = "End"
-
-[SF.Seq[14].Main[11].TS]
-Id = "ID#:xfFYu73m7hGc2jAvHim4wD"
-
-[DEF, SF.Seq[14].Main[11]]
-%NAME = "End"
-
 [SF.Seq[14].Main[12].TS]
-Id = "ID#:bjXIcaBVZUO04l7kJ0PCYA"
+Id = "ID#:vvFYu73m7hGc2jAvHim4wD"
 
 [DEF, SF.Seq[14].Main[12]]
 %NAME = "End"
 
 [SF.Seq[14].Main[13].TS]
+Id = "ID#:xfFYu73m7hGc2jAvHim4wD"
+
+[DEF, SF.Seq[14].Main[13]]
+%NAME = "End"
+
+[SF.Seq[14].Main[14].TS]
+Id = "ID#:bjXIcaBVZUO04l7kJ0PCYA"
+
+[DEF, SF.Seq[14].Main[14]]
+%NAME = "End"
+
+[SF.Seq[14].Main[15].TS]
 Id = "ID#:hNgxOwFQs0uP+cVRyOoXXB"
 Icon = "ni_blank.ico"
 StatusExpr = "\"\""
 %FLG: StatusExpr = 1
 
-[SF.Seq[14].Main[14].TS]
+[SF.Seq[14].Main[16].TS]
 Id = "ID#:x9D020OpXk2zG75sdQf2mB"
 %HI: AdditionalResultsHints = [1]
 
-[DEF, SF.Seq[14].Main[14].TS.AdditionalResultsHints]
+[DEF, SF.Seq[14].Main[16].TS.AdditionalResultsHints]
 %[0] = "TYPE, NI_CustomResult"
 %[1] = "TYPE, NI_CustomResult"
 
-[SF.Seq[14].Main[14].TS.AdditionalResultsHints[0]]
+[SF.Seq[14].Main[16].TS.AdditionalResultsHints[0]]
 Name = "ResStr(\"NI_NOTIFICATION_STEP_TYPE\", \"DATA_VALUE_HINT\")"
 ValueToLog = "Evaluate(Step.DataExpr)"
 
-[SF.Seq[14].Main[14].TS.AdditionalResultsHints[1]]
+[SF.Seq[14].Main[16].TS.AdditionalResultsHints[1]]
 Name = "ResStr(\"NI_NOTIFICATION_STEP_TYPE\", \"AUTO_CLEAR_AFTER_NOTIFYING_ONE_THREAD_HINT\")"
 ValueToLog = "Evaluate(Step.AutoClear)"
 
-[SF.Seq[14].Main[14]]
+[SF.Seq[14].Main[16]]
 NameOrRefExpr = "\"Product Selection\""
 Operation = 1
 
-[DEF, SF.Seq[14].Main[14]]
+[DEF, SF.Seq[14].Main[16]]
 %NAME = "Set Product Selection Notification"
 
 [DEF, SF.Seq[14].RTS]
