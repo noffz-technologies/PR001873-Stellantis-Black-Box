@@ -12,7 +12,7 @@
         <Description />
       </VariantName>
       <VariantName>
-        <Name>017163-40-AW</Name>
+        <Name>017163-40-BG</Name>
         <Description />
       </VariantName>
       <VariantName>
@@ -76,7 +76,7 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-40-AW</Name>
+            <Name>017163-40-BG</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -160,7 +160,7 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-40-AW</Name>
+            <Name>017163-40-BG</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -244,7 +244,7 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-40-AW</Name>
+            <Name>017163-40-BG</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -7735,7 +7735,7 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-40-AW</Name>
+            <Name>017163-40-BG</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -10501,7 +10501,7 @@
                             <LimitValueItem>
                               <Name>High</Name>
                               <ValueType>Numeric</ValueType>
-                              <Value>0.5</Value>
+                              <Value>0.75</Value>
                             </LimitValueItem>
                             <LimitValueItem>
                               <Name>Comparison Type</Name>
@@ -15261,7 +15261,7 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-40-AW</Name>
+            <Name>017163-40-BG</Name>
             <FileGlobalValueItems />
             <SequenceItems>
               <SequenceItem>
@@ -15975,7 +15975,7 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-40-AW</Name>
+            <Name>017163-40-BG</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -16059,7 +16059,7 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-40-AW</Name>
+            <Name>017163-40-BG</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -16143,7 +16143,7 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-40-AW</Name>
+            <Name>017163-40-BG</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -16227,7 +16227,7 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-40-AW</Name>
+            <Name>017163-40-BG</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -16359,7 +16359,7 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-40-AW</Name>
+            <Name>017163-40-BG</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -20085,7 +20085,7 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-40-AW</Name>
+            <Name>017163-40-BG</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -20766,7 +20766,7 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-40-AW</Name>
+            <Name>017163-40-BG</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -22607,7 +22607,7 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017163-40-AW</Name>
+            <Name>017163-40-BG</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -22681,6 +22681,6 @@
   </AppInfo>
   <AppInfo>
     <Version>9.2.0.0</Version>
-    <LastModification>2025-01-08T08:53:36.0682652-06:00</LastModification>
+    <LastModification>2025-02-11T01:56:49.1096409-06:00</LastModification>
   </AppInfo>
 </ProductConfiguration>

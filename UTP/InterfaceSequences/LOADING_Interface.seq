@@ -11912,7 +11912,7 @@ DisplayType = "ASCII String"
 Id = "ID#:YoaQyZDR7xGdRTAvHim4wD"
 
 [SF.Seq[3].Main[177]]
-ConditionExpr = "Locals.NOKPrinterErrorHappend && Locals.NOKPrinterErrorHappend > 0"
+ConditionExpr = "Locals.NOKPrinterErrorHappend && Locals.NOKprintCount > 0"
 
 [DEF, SF.Seq[3].Main[177]]
 %NAME = "If"
@@ -12402,7 +12402,7 @@ DisplayType = "ASCII String"
 Id = "ID#:zMBU4ZLR7xGdRTAvHim4wD"
 
 [SF.Seq[3].Main[185]]
-ConditionExpr = "Locals.NOKPrinterErrorHappend && Locals.NOKPrinterErrorHappend > 0"
+ConditionExpr = "Locals.NOKPrinterErrorHappend && Locals.NOKprintCount > 0"
 
 [DEF, SF.Seq[3].Main[185]]
 %NAME = "If"
@@ -32212,7 +32212,7 @@ Actuator_ErrorText = Str
 [SF.Seq[11]]
 %FLG: Parameters = 4456448
 %FLG: Locals = 4194304
-%HI: Main = [11]
+%HI: Main = [12]
 %FLG: Main = 4194304
 %HI: Setup = [0]
 %FLG: Setup = 4194304
@@ -32227,6 +32227,7 @@ FailureAction = 2
 [DEF, SF.Seq[11].Locals]
 ResultList = Objs
 TestSocketName = Str
+ErrorText = Str
 
 [DEF, SF.Seq[11].Locals.ResultList]
 %EPTYPE = TEResult
@@ -32240,25 +32241,27 @@ TestSocketName = Str
 %[1] = Step
 %TYPE: %[1] = "Statement"
 %[2] = Step
-%TYPE: %[2] = "NoffzUTP_TEF_UI_Station_ShowPopupMessageDialog"
+%TYPE: %[2] = "Statement"
 %[3] = Step
-%TYPE: %[3] = "NoffzUTP_TEF_UI_TestSocket_ShowMessage"
+%TYPE: %[3] = "NoffzUTP_TEF_UI_Station_ShowPopupMessageDialog"
 %[4] = Step
-%TYPE: %[4] = "NI_Flow_Select"
+%TYPE: %[4] = "NoffzUTP_TEF_UI_TestSocket_ShowMessage"
 %[5] = Step
-%TYPE: %[5] = "NI_Flow_Case"
+%TYPE: %[5] = "NI_Flow_Select"
 %[6] = Step
-%TYPE: %[6] = "Statement"
+%TYPE: %[6] = "NI_Flow_Case"
 %[7] = Step
-%TYPE: %[7] = "NI_Flow_End"
+%TYPE: %[7] = "Statement"
 %[8] = Step
-%TYPE: %[8] = "NI_Flow_Case"
+%TYPE: %[8] = "NI_Flow_End"
 %[9] = Step
-%TYPE: %[9] = "Statement"
+%TYPE: %[9] = "NI_Flow_Case"
 %[10] = Step
-%TYPE: %[10] = "NI_Flow_End"
+%TYPE: %[10] = "Statement"
 %[11] = Step
 %TYPE: %[11] = "NI_Flow_End"
+%[12] = Step
+%TYPE: %[12] = "NI_Flow_End"
 
 [SF.Seq[11].Main[0].TS]
 Id = "ID#:z1Tl9LOv7hG3utQli0T1uC"
@@ -32268,30 +32271,37 @@ PostExpr = "StationGlobals.SequenceStates[RunState.TestSockets.MyIndex] = Enums.
 %NAME = "Change the Sequence State to ERROR"
 
 [SF.Seq[11].Main[1].TS]
-Id = "ID#:KbtGUrSv7hG3utQli0T1uC"
-PostExpr Line0001 = "StationGlobals.SequenceErrorDescriptions[RunState.TestSockets.MyIndex] = \"ERROR(\"+Str(Parameters.Actuator_ErrorCode)+\"
-PostExpr Line0002 = ""): \" + ResStr(\"SPECIAL_UI_MESSAGES\", \"ERROR_FAIL\")  + \" \" + Parameters.Actuator_Name"
+Id = "ID#:rPdzNMTR7xGdRjxSoad3JD"
+PostExpr = "Locals.ErrorText = Parameters.Actuator_Name == \"EPSON NOK PRINTER\" ? (\" : \" + Parameters.Actuator_ErrorText)  : \"\""
 
 [DEF, SF.Seq[11].Main[1]]
-%NAME = "Configre Sequence Error Description"
+%NAME = "ErrorText for EPSON NOK PRINTER"
 
 [SF.Seq[11].Main[2].TS]
+Id = "ID#:KbtGUrSv7hG3utQli0T1uC"
+PostExpr Line0001 = "StationGlobals.SequenceErrorDescriptions[RunState.TestSockets.MyIndex] = \"ERROR(\"+Str(Parameters.Actuator_ErrorCode)+\"
+PostExpr Line0002 = ""): \" + ResStr(\"SPECIAL_UI_MESSAGES\", \"ERROR_FAIL\")  + \" \" + Parameters.Actuator_Name + Locals.ErrorText"
+
+[DEF, SF.Seq[11].Main[2]]
+%NAME = "Configre Sequence Error Description"
+
+[SF.Seq[11].Main[3].TS]
 Id = "ID#:lEQ3xrSv7hG3utQli0T1uC"
 
-[DEF, SF.Seq[11].Main[2].TS]
+[DEF, SF.Seq[11].Main[3].TS]
 SData = "TYPE, SeqCallStepAdditions"
 
-[SF.Seq[11].Main[2].TS.SData]
+[SF.Seq[11].Main[3].TS.SData]
 SFPath = "Noffz.UTP.TEF.API.seq"
 SeqName = "UI.Station.ShowPopupMessageDialog"
 CustomThreadAffinity = "-1"
 Trace = "Off"
 
-[DEF, SF.Seq[11].Main[2].TS.SData]
+[DEF, SF.Seq[11].Main[3].TS.SData]
 ActualArgs = Arguments
 Prototype = Obj
 
-[DEF, SF.Seq[11].Main[2].TS.SData.ActualArgs]
+[DEF, SF.Seq[11].Main[3].TS.SData.ActualArgs]
 Message = "TYPE, SequenceArgument"
 Title = "TYPE, SequenceArgument"
 CenterPosition = "TYPE, SequenceArgument"
@@ -32304,56 +32314,56 @@ DialogTimeout = "TYPE, SequenceArgument"
 OkButtonPressed = "TYPE, SequenceArgument"
 CancelButtonPressed = "TYPE, SequenceArgument"
 
-[SF.Seq[11].Main[2].TS.SData.ActualArgs.Message]
+[SF.Seq[11].Main[3].TS.SData.ActualArgs.Message]
 UseDef = False
 Expr = "StationGlobals.SequenceErrorDescriptions[RunState.TestSockets.MyIndex]"
 ParamType = 2
 Flags = 0
 
-[SF.Seq[11].Main[2].TS.SData.ActualArgs.Title]
+[SF.Seq[11].Main[3].TS.SData.ActualArgs.Title]
 UseDef = False
 Expr = "Locals.TestSocketName"
 ParamType = 2
 Flags = 0
 
-[SF.Seq[11].Main[2].TS.SData.ActualArgs.CenterPosition]
+[SF.Seq[11].Main[3].TS.SData.ActualArgs.CenterPosition]
 ParamType = 16
 Flags = 0
 
-[SF.Seq[11].Main[2].TS.SData.ActualArgs.XPosition]
+[SF.Seq[11].Main[3].TS.SData.ActualArgs.XPosition]
 ParamType = 4
 ParamRepresentation = 1
 Flags = 0
 
-[SF.Seq[11].Main[2].TS.SData.ActualArgs.YPosition]
+[SF.Seq[11].Main[3].TS.SData.ActualArgs.YPosition]
 ParamType = 4
 ParamRepresentation = 1
 Flags = 0
 
-[SF.Seq[11].Main[2].TS.SData.ActualArgs.IsModal]
+[SF.Seq[11].Main[3].TS.SData.ActualArgs.IsModal]
 ParamType = 16
 Flags = 0
 
-[SF.Seq[11].Main[2].TS.SData.ActualArgs.ShowOkButton]
+[SF.Seq[11].Main[3].TS.SData.ActualArgs.ShowOkButton]
 ParamType = 16
 Flags = 0
 
-[SF.Seq[11].Main[2].TS.SData.ActualArgs.ShowCancelButton]
+[SF.Seq[11].Main[3].TS.SData.ActualArgs.ShowCancelButton]
 ParamType = 16
 Flags = 0
 
-[SF.Seq[11].Main[2].TS.SData.ActualArgs.DialogTimeout]
+[SF.Seq[11].Main[3].TS.SData.ActualArgs.DialogTimeout]
 ParamType = 4
 ParamRepresentation = 1
 Flags = 0
 
-[SF.Seq[11].Main[2].TS.SData.ActualArgs.OkButtonPressed]
+[SF.Seq[11].Main[3].TS.SData.ActualArgs.OkButtonPressed]
 ParamType = 16
 
-[SF.Seq[11].Main[2].TS.SData.ActualArgs.CancelButtonPressed]
+[SF.Seq[11].Main[3].TS.SData.ActualArgs.CancelButtonPressed]
 ParamType = 16
 
-[DEF, SF.Seq[11].Main[2].TS.SData.Prototype]
+[DEF, SF.Seq[11].Main[3].TS.SData.Prototype]
 Message = Str
 Title = Str
 CenterPosition = Bool
@@ -32366,184 +32376,184 @@ DialogTimeout = Num
 OkButtonPressed = Bool
 CancelButtonPressed = Bool
 
-[SF.Seq[11].Main[2].TS.SData.Prototype.Message]
+[SF.Seq[11].Main[3].TS.SData.Prototype.Message]
 %COMMENT = "Message to show."
 
-[SF.Seq[11].Main[2].TS.SData.Prototype.Title]
+[SF.Seq[11].Main[3].TS.SData.Prototype.Title]
 %COMMENT = "Dialog title. (Default: Empty)"
 
-[SF.Seq[11].Main[2].TS.SData.Prototype]
+[SF.Seq[11].Main[3].TS.SData.Prototype]
 CenterPosition = True
 ShowOkButton = True
 %FLG: OkButtonPressed = 4
 %FLG: CancelButtonPressed = 4
 
-[SF.Seq[11].Main[2].TS.SData.Prototype.CenterPosition]
+[SF.Seq[11].Main[3].TS.SData.Prototype.CenterPosition]
 %COMMENT = "If True, the dialog is positioned in the center of the screen. (Default: True)"
 
-[SF.Seq[11].Main[2].TS.SData.Prototype.XPosition]
+[SF.Seq[11].Main[3].TS.SData.Prototype.XPosition]
 %COMMENT = "Position of the dialog, X coordinate. Parameter is ignored, if CenterPosition is True. (Default: 0)."
 
-[SF.Seq[11].Main[2].TS.SData.Prototype.YPosition]
+[SF.Seq[11].Main[3].TS.SData.Prototype.YPosition]
 %COMMENT = "Position of the dialog, Y coordinate. Parameter is ignored, if CenterPosition is True. (Default: 0)."
 
-[SF.Seq[11].Main[2].TS.SData.Prototype.IsModal]
+[SF.Seq[11].Main[3].TS.SData.Prototype.IsModal]
 %COMMENT = "If True, the dialog is modal to UTP TEF or Sequence Editor. (Default: False)"
 
-[SF.Seq[11].Main[2].TS.SData.Prototype.ShowOkButton]
+[SF.Seq[11].Main[3].TS.SData.Prototype.ShowOkButton]
 %COMMENT = "Show OK button in the dialog. (Default: True)"
 
-[SF.Seq[11].Main[2].TS.SData.Prototype.ShowCancelButton]
+[SF.Seq[11].Main[3].TS.SData.Prototype.ShowCancelButton]
 %COMMENT = "Show Cancel button in the dialog. (Default: False)"
 
-[SF.Seq[11].Main[2].TS.SData.Prototype.DialogTimeout]
+[SF.Seq[11].Main[3].TS.SData.Prototype.DialogTimeout]
 %COMMENT Line0001 = "Optional. Dialog timeout in seconds. If 0, the timeout is not used and the dialog is shown until operator press a button"
 %COMMENT Line0002 = ". (Default: 0)"
 
-[SF.Seq[11].Main[2].TS.SData.Prototype.OkButtonPressed]
+[SF.Seq[11].Main[3].TS.SData.Prototype.OkButtonPressed]
 %COMMENT = "Returns True, if OK button was pressed."
 
-[SF.Seq[11].Main[2].TS.SData.Prototype.CancelButtonPressed]
+[SF.Seq[11].Main[3].TS.SData.Prototype.CancelButtonPressed]
 %COMMENT = "Returns True, if Cancel button was pressed."
 
-[DEF, SF.Seq[11].Main[2]]
+[DEF, SF.Seq[11].Main[3]]
 %NAME = "Inform operator about ERROR"
 
-[SF.Seq[11].Main[3].TS]
+[SF.Seq[11].Main[4].TS]
 Id = "ID#:ApiQXsKv7hG3utQli0T1uC"
 
-[DEF, SF.Seq[11].Main[3].TS]
+[DEF, SF.Seq[11].Main[4].TS]
 SData = "TYPE, SeqCallStepAdditions"
 
-[SF.Seq[11].Main[3].TS.SData]
+[SF.Seq[11].Main[4].TS.SData]
 SFPath = "Noffz.UTP.TEF.API.seq"
 SeqName = "UI.TestSocket.ShowMessage"
 CustomThreadAffinity = "-1"
 Trace = "Off"
 
-[DEF, SF.Seq[11].Main[3].TS.SData]
+[DEF, SF.Seq[11].Main[4].TS.SData]
 ActualArgs = Arguments
 Prototype = Obj
 
-[DEF, SF.Seq[11].Main[3].TS.SData.ActualArgs]
+[DEF, SF.Seq[11].Main[4].TS.SData.ActualArgs]
 TestSocket = "TYPE, SequenceArgument"
 Message = "TYPE, SequenceArgument"
 Color = "TYPE, SequenceArgument"
 FontSize = "TYPE, SequenceArgument"
 
-[SF.Seq[11].Main[3].TS.SData.ActualArgs.TestSocket]
+[SF.Seq[11].Main[4].TS.SData.ActualArgs.TestSocket]
 ParamType = 4
 ParamRepresentation = 1
 Flags = 0
 
-[SF.Seq[11].Main[3].TS.SData.ActualArgs.Message]
+[SF.Seq[11].Main[4].TS.SData.ActualArgs.Message]
 UseDef = False
 Expr = "StationGlobals.SequenceErrorDescriptions[RunState.TestSockets.MyIndex]"
 ParamType = 2
 Flags = 0
 
-[SF.Seq[11].Main[3].TS.SData.ActualArgs.Color]
+[SF.Seq[11].Main[4].TS.SData.ActualArgs.Color]
 ParamType = 4
 ParamRepresentation = 1
 Flags = 0
 
-[SF.Seq[11].Main[3].TS.SData.ActualArgs.FontSize]
+[SF.Seq[11].Main[4].TS.SData.ActualArgs.FontSize]
 ParamType = 4
 ParamRepresentation = 1
 Flags = 0
 
-[DEF, SF.Seq[11].Main[3].TS.SData.Prototype]
+[DEF, SF.Seq[11].Main[4].TS.SData.Prototype]
 TestSocket = Num
 Message = Str
 Color = Num
 FontSize = Num
 
-[SF.Seq[11].Main[3].TS.SData.Prototype]
+[SF.Seq[11].Main[4].TS.SData.Prototype]
 TestSocket = Nan
 Color = Nan
 FontSize = Nan
 
-[SF.Seq[11].Main[3].TS.SData.Prototype.TestSocket]
+[SF.Seq[11].Main[4].TS.SData.Prototype.TestSocket]
 %COMMENT = "Test Socket number. (Default: Current Test Socket Index)"
 
-[SF.Seq[11].Main[3].TS.SData.Prototype.Message]
+[SF.Seq[11].Main[4].TS.SData.Prototype.Message]
 %COMMENT = "Message to show."
 
-[SF.Seq[11].Main[3].TS.SData.Prototype.Color]
+[SF.Seq[11].Main[4].TS.SData.Prototype.Color]
 %COMMENT = "Background color of the Test Socket Message Area. (Default: StationGlobals.TEF.Colors.DialogInfo)"
 %NUMFMT = "%#x"
 
-[SF.Seq[11].Main[3].TS.SData.Prototype.FontSize]
+[SF.Seq[11].Main[4].TS.SData.Prototype.FontSize]
 %COMMENT = "Size of the Font. (Default: Configuration parameter 'DialogTextBox' from Noffz.UTP.TEF.config)"
 
-[DEF, SF.Seq[11].Main[3]]
+[DEF, SF.Seq[11].Main[4]]
 %NAME = "Leave message on Test Socket about ERROR"
 
-[SF.Seq[11].Main[4].TS]
+[SF.Seq[11].Main[5].TS]
 Id = "ID#:zVjJgKfm7hGc2jAvHim4wD"
 
-[SF.Seq[11].Main[4]]
+[SF.Seq[11].Main[5]]
 ItemExpr = "Locals.TestSocketName"
 
-[DEF, SF.Seq[11].Main[4]]
+[DEF, SF.Seq[11].Main[5]]
 %NAME = "Select"
 
-[SF.Seq[11].Main[5].TS]
+[SF.Seq[11].Main[6].TS]
 Id = "ID#:DV2DeKfm7hGc2jAvHim4wD"
 
-[SF.Seq[11].Main[5]]
+[SF.Seq[11].Main[6]]
 ItemExpr = "\"LOADING_LEFT\""
 
-[DEF, SF.Seq[11].Main[5]]
+[DEF, SF.Seq[11].Main[6]]
 %NAME = "Case"
 
-[SF.Seq[11].Main[6].TS]
+[SF.Seq[11].Main[7].TS]
 Id = "ID#:Dl2DeKfm7hGc2jAvHim4wD"
 PostExpr = "StationGlobals.SkipUnloading_LEFT = StationGlobals.UNLOADING_DONE_LEFT"
 
-[SF.Seq[11].Main[6]]
+[SF.Seq[11].Main[7]]
 %COMMENT Line0001 = "Whit this we are sure that UNLOADING is done and if there is need for\nretesting this station, we will skip UNLOADING pa"
 %COMMENT Line0002 = "rt"
 
-[DEF, SF.Seq[11].Main[6]]
+[DEF, SF.Seq[11].Main[7]]
 %NAME = "Set SkipUnloindg variable"
 
-[SF.Seq[11].Main[7].TS]
+[SF.Seq[11].Main[8].TS]
 Id = "ID#:D12DeKfm7hGc2jAvHim4wD"
 
-[DEF, SF.Seq[11].Main[7]]
+[DEF, SF.Seq[11].Main[8]]
 %NAME = "End"
 
-[SF.Seq[11].Main[8].TS]
+[SF.Seq[11].Main[9].TS]
 Id = "ID#:EF2DeKfm7hGc2jAvHim4wD"
 
-[SF.Seq[11].Main[8]]
+[SF.Seq[11].Main[9]]
 ItemExpr = "\"LOADING_RIGHT\""
 
-[DEF, SF.Seq[11].Main[8]]
+[DEF, SF.Seq[11].Main[9]]
 %NAME = "Case"
 
-[SF.Seq[11].Main[9].TS]
+[SF.Seq[11].Main[10].TS]
 Id = "ID#:EV2DeKfm7hGc2jAvHim4wD"
 PostExpr = "StationGlobals.SkipUnloading_RIGHT = StationGlobals.UNLOADING_DONE_RIGHT"
 
-[SF.Seq[11].Main[9]]
+[SF.Seq[11].Main[10]]
 %COMMENT Line0001 = "Whit this we are sure that UNLOADING is done and if there is need for\nretesting this station, we will skip UNLOADING pa"
 %COMMENT Line0002 = "rt"
 
-[DEF, SF.Seq[11].Main[9]]
+[DEF, SF.Seq[11].Main[10]]
 %NAME = "Set SkipUnloindg variable"
 
-[SF.Seq[11].Main[10].TS]
+[SF.Seq[11].Main[11].TS]
 Id = "ID#:El2DeKfm7hGc2jAvHim4wD"
 
-[DEF, SF.Seq[11].Main[10]]
+[DEF, SF.Seq[11].Main[11]]
 %NAME = "End"
 
-[SF.Seq[11].Main[11].TS]
+[SF.Seq[11].Main[12].TS]
 Id = "ID#:zljJgKfm7hGc2jAvHim4wD"
 
-[DEF, SF.Seq[11].Main[11]]
+[DEF, SF.Seq[11].Main[12]]
 %NAME = "End"
 
 [DEF, SF.Seq[11].Setup]
