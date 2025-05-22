@@ -44,11 +44,15 @@
         <Description />
       </VariantName>
       <VariantName>
-        <Name>017375-01-BM</Name>
+        <Name>017375-01-BP</Name>
         <Description />
       </VariantName>
       <VariantName>
         <Name>017163-90-AB</Name>
+        <Description />
+      </VariantName>
+      <VariantName>
+        <Name>017163-61-BO</Name>
         <Description />
       </VariantName>
     </VariantIdentifiers>
@@ -124,13 +128,19 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017375-01-BM</Name>
+            <Name>017375-01-BP</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
           </VariantItem>
           <VariantItem>
             <Name>017163-90-AB</Name>
+            <FileGlobalValueItems />
+            <SequenceItems />
+            <Description />
+          </VariantItem>
+          <VariantItem>
+            <Name>017163-61-BO</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -208,13 +218,19 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017375-01-BM</Name>
+            <Name>017375-01-BP</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
           </VariantItem>
           <VariantItem>
             <Name>017163-90-AB</Name>
+            <FileGlobalValueItems />
+            <SequenceItems />
+            <Description />
+          </VariantItem>
+          <VariantItem>
+            <Name>017163-61-BO</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -292,13 +308,19 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017375-01-BM</Name>
+            <Name>017375-01-BP</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
           </VariantItem>
           <VariantItem>
             <Name>017163-90-AB</Name>
+            <FileGlobalValueItems />
+            <SequenceItems />
+            <Description />
+          </VariantItem>
+          <VariantItem>
+            <Name>017163-61-BO</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -3516,7 +3538,7 @@
                             <LimitValueItem>
                               <Name>High</Name>
                               <ValueType>Numeric</ValueType>
-                              <Value>165</Value>
+                              <Value>175</Value>
                             </LimitValueItem>
                             <LimitValueItem>
                               <Name>Comparison Type</Name>
@@ -3551,7 +3573,7 @@
                             <LimitValueItem>
                               <Name>High</Name>
                               <ValueType>Numeric</ValueType>
-                              <Value>145</Value>
+                              <Value>150</Value>
                             </LimitValueItem>
                             <LimitValueItem>
                               <Name>Comparison Type</Name>
@@ -4278,7 +4300,7 @@
                             <LimitValueItem>
                               <Name>High</Name>
                               <ValueType>Numeric</ValueType>
-                              <Value>105</Value>
+                              <Value>110</Value>
                             </LimitValueItem>
                             <LimitValueItem>
                               <Name>Comparison Type</Name>
@@ -4313,7 +4335,7 @@
                             <LimitValueItem>
                               <Name>High</Name>
                               <ValueType>Numeric</ValueType>
-                              <Value>125</Value>
+                              <Value>130</Value>
                             </LimitValueItem>
                             <LimitValueItem>
                               <Name>Comparison Type</Name>
@@ -4348,7 +4370,7 @@
                             <LimitValueItem>
                               <Name>High</Name>
                               <ValueType>Numeric</ValueType>
-                              <Value>105</Value>
+                              <Value>110</Value>
                             </LimitValueItem>
                             <LimitValueItem>
                               <Name>Comparison Type</Name>
@@ -4383,7 +4405,7 @@
                             <LimitValueItem>
                               <Name>High</Name>
                               <ValueType>Numeric</ValueType>
-                              <Value>125</Value>
+                              <Value>130</Value>
                             </LimitValueItem>
                             <LimitValueItem>
                               <Name>Comparison Type</Name>
@@ -4418,7 +4440,7 @@
                             <LimitValueItem>
                               <Name>High</Name>
                               <ValueType>Numeric</ValueType>
-                              <Value>125</Value>
+                              <Value>130</Value>
                             </LimitValueItem>
                             <LimitValueItem>
                               <Name>Comparison Type</Name>
@@ -8133,7 +8155,7 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017375-01-BM</Name>
+            <Name>017375-01-BP</Name>
             <FileGlobalValueItems />
             <SequenceItems>
               <SequenceItem>
@@ -8490,6 +8512,12 @@
           </VariantItem>
           <VariantItem>
             <Name>017163-90-AB</Name>
+            <FileGlobalValueItems />
+            <SequenceItems />
+            <Description />
+          </VariantItem>
+          <VariantItem>
+            <Name>017163-61-BO</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -15747,7 +15775,7 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017375-01-BM</Name>
+            <Name>017375-01-BP</Name>
             <FileGlobalValueItems />
             <SequenceItems>
               <SequenceItem>
@@ -15950,6 +15978,43 @@
             </SequenceItems>
             <Description />
           </VariantItem>
+          <VariantItem>
+            <Name>017163-61-BO</Name>
+            <FileGlobalValueItems />
+            <SequenceItems>
+              <SequenceItem>
+                <Name>MainSequence</Name>
+                <GroupItems>
+                  <GroupItem>
+                    <Name>Setup</Name>
+                    <StepItems />
+                  </GroupItem>
+                  <GroupItem>
+                    <Name>Main</Name>
+                    <StepItems>
+                      <StepItem>
+                        <Name>14.6.10 Check of PTC RELAY  (TB 1 F8/16/32/64)  for HDCC</Name>
+                        <UniqueId>ID#:udVy0B6N7hG3mdQli0T1uC</UniqueId>
+                        <StepType>SequenceCall</StepType>
+                        <StepItemGroup>Main</StepItemGroup>
+                        <Index>6</Index>
+                        <RunMode>Skip</RunMode>
+                        <LimitValueItemContainer>
+                          <Name>Limits</Name>
+                          <LimitValueItems />
+                        </LimitValueItemContainer>
+                      </StepItem>
+                    </StepItems>
+                  </GroupItem>
+                  <GroupItem>
+                    <Name>Cleanup</Name>
+                    <StepItems />
+                  </GroupItem>
+                </GroupItems>
+              </SequenceItem>
+            </SequenceItems>
+            <Description />
+          </VariantItem>
         </VariantItems>
       </SequenceFile>
       <SequenceFile>
@@ -16023,13 +16088,19 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017375-01-BM</Name>
+            <Name>017375-01-BP</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
           </VariantItem>
           <VariantItem>
             <Name>017163-90-AB</Name>
+            <FileGlobalValueItems />
+            <SequenceItems />
+            <Description />
+          </VariantItem>
+          <VariantItem>
+            <Name>017163-61-BO</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -16107,13 +16178,19 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017375-01-BM</Name>
+            <Name>017375-01-BP</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
           </VariantItem>
           <VariantItem>
             <Name>017163-90-AB</Name>
+            <FileGlobalValueItems />
+            <SequenceItems />
+            <Description />
+          </VariantItem>
+          <VariantItem>
+            <Name>017163-61-BO</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -16191,13 +16268,19 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017375-01-BM</Name>
+            <Name>017375-01-BP</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
           </VariantItem>
           <VariantItem>
             <Name>017163-90-AB</Name>
+            <FileGlobalValueItems />
+            <SequenceItems />
+            <Description />
+          </VariantItem>
+          <VariantItem>
+            <Name>017163-61-BO</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -16275,13 +16358,19 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017375-01-BM</Name>
+            <Name>017375-01-BP</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
           </VariantItem>
           <VariantItem>
             <Name>017163-90-AB</Name>
+            <FileGlobalValueItems />
+            <SequenceItems />
+            <Description />
+          </VariantItem>
+          <VariantItem>
+            <Name>017163-61-BO</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -16407,13 +16496,19 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017375-01-BM</Name>
+            <Name>017375-01-BP</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
           </VariantItem>
           <VariantItem>
             <Name>017163-90-AB</Name>
+            <FileGlobalValueItems />
+            <SequenceItems />
+            <Description />
+          </VariantItem>
+          <VariantItem>
+            <Name>017163-61-BO</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -20133,13 +20228,19 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017375-01-BM</Name>
+            <Name>017375-01-BP</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
           </VariantItem>
           <VariantItem>
             <Name>017163-90-AB</Name>
+            <FileGlobalValueItems />
+            <SequenceItems />
+            <Description />
+          </VariantItem>
+          <VariantItem>
+            <Name>017163-61-BO</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -20814,13 +20915,19 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017375-01-BM</Name>
+            <Name>017375-01-BP</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
           </VariantItem>
           <VariantItem>
             <Name>017163-90-AB</Name>
+            <FileGlobalValueItems />
+            <SequenceItems />
+            <Description />
+          </VariantItem>
+          <VariantItem>
+            <Name>017163-61-BO</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -22655,13 +22762,19 @@
             <Description />
           </VariantItem>
           <VariantItem>
-            <Name>017375-01-BM</Name>
+            <Name>017375-01-BP</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
           </VariantItem>
           <VariantItem>
             <Name>017163-90-AB</Name>
+            <FileGlobalValueItems />
+            <SequenceItems />
+            <Description />
+          </VariantItem>
+          <VariantItem>
+            <Name>017163-61-BO</Name>
             <FileGlobalValueItems />
             <SequenceItems />
             <Description />
@@ -22681,6 +22794,6 @@
   </AppInfo>
   <AppInfo>
     <Version>9.2.0.0</Version>
-    <LastModification>2025-02-11T01:56:49.1096409-06:00</LastModification>
+    <LastModification>2025-05-15T11:45:47.0231819-06:00</LastModification>
   </AppInfo>
 </ProductConfiguration>
